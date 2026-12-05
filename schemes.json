@@ -1,3 +1,4 @@
+{
   "about.me": {
     "must_contain": "property=\"og:type\" content=\"profile\"",
     "fields": {
@@ -9,3 +10,4 @@
     }
   }
 }
+
