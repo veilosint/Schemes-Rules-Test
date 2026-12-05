@@ -1,0 +1,11 @@
+  "about.me": {
+    "must_contain": "property=\"og:type\" content=\"profile\"",
+    "fields": {
+      "name": { "type": "meta", "attr": "name", "key": "author" },
+      "first_name": { "type": "meta", "attr": "property", "key": "profile:first_name" },
+      "last_name": { "type": "meta", "attr": "property", "key": "profile:last_name" },
+      "bio": { "type": "meta", "attr": "name", "key": "description" },
+      "avatar": { "type": "meta", "attr": "property", "key": "og:image" }
+    }
+  }
+}
