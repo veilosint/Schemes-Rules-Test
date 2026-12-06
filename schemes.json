@@ -137,6 +137,20 @@
       "contributions": { "type": "json_script", "script_prefix": "cdjs-", "path": "counts.contributions" }
     }
   },
+   "livejournal.com": {
+    "url_template": "https://{username}about:sanitized",
+    "check_type": "status_code",
+    "must_contain": "window.showPremiumUser",
+    "fields": {
+      "avatar": { "type": "js_var", "var_name": "showPremiumUser", "path": "avatarLarge" },
+      "background": { "type": "js_var", "var_name": "showPremiumUser", "path": "background" },
+      "articles_count": { "type": "js_var", "var_name": "showPremiumUser", "path": "articlesCount" },
+      "subscribers": { "type": "js_var", "var_name": "showPremiumUser", "path": "subscribedUsersCount" },
+      "joined": { "type": "js_var", "var_name": "showPremiumUser", "path": "joinedHowLongAgo" },
+      "name": { "type": "meta", "attr": "property", "key": "og:title" },
+      "bio": { "type": "meta", "attr": "property", "key": "og:description" }
+    }
+  },
    "pi.fyi": {
     "must_contain": "\"@type\":\"Person\"",
     "fields": {
