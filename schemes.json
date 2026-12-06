@@ -137,6 +137,18 @@
       "contributions": { "type": "json_script", "script_prefix": "cdjs-", "path": "counts.contributions" }
     }
   },
+   "pi.fyi": {
+    "must_contain": "\"@type\":\"Person\"",
+    "fields": {
+      "name": { "type": "regex", "pattern": "\"mainEntity\"\\s*:\\s*\\{[^}]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "username": { "type": "regex", "pattern": "\"alternateName\"\\s*:\\s*\"@?([^\"]*)\"" },
+      "avatar": { "type": "regex", "pattern": "\"image\"\\s*:\\s*\"([^\"]*)\"" },
+      "location": { "type": "regex", "pattern": "\"homeLocation\"\\s*:\\s*\\{[^}]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "joined": { "type": "regex", "pattern": "\"dateCreated\"\\s*:\\s*\"([^\"]*)\"" },
+      "last_modified": { "type": "regex", "pattern": "\"dateModified\"\\s*:\\s*\"([^\"]*)\"" },
+      "recs_count": { "type": "regex", "pattern": "\"userInteractionCount\"\\s*:\\s*(\\d+)" }
+    }
+  },
    "guns.lol": {
     "url_template": "https://guns.lol/{username}",
     "check_type": "status_code",
@@ -149,18 +161,6 @@
       "avatar": { "type": "regex", "pattern": "\\\\\"image\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
       "created_at": { "type": "regex", "pattern": "\\\\\"account_created\\\\\"\\s*:\\s*(\\d+)" },
       "verified": { "type": "regex", "pattern": "\\\\\"verified\\\\\"\\s*:\\s*(true|false)" }
-    }
-  },
-   "pi.fyi": {
-    "must_contain": "\"@type\":\"Person\"",
-    "fields": {
-      "name": { "type": "regex", "pattern": "\"mainEntity\"\\s*:\\s*\\{[^}]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
-      "username": { "type": "regex", "pattern": "\"alternateName\"\\s*:\\s*\"@?([^\"]*)\"" },
-      "avatar": { "type": "regex", "pattern": "\"image\"\\s*:\\s*\"([^\"]*)\"" },
-      "location": { "type": "regex", "pattern": "\"homeLocation\"\\s*:\\s*\\{[^}]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
-      "joined": { "type": "regex", "pattern": "\"dateCreated\"\\s*:\\s*\"([^\"]*)\"" },
-      "last_modified": { "type": "regex", "pattern": "\"dateModified\"\\s*:\\s*\"([^\"]*)\"" },
-      "recs_count": { "type": "regex", "pattern": "\"userInteractionCount\"\\s*:\\s*(\\d+)" }
     }
   }
 }
