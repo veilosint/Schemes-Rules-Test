@@ -88,7 +88,8 @@ def parse_profile(url: str):
 
                 elif rule["type"] == "regex":
                     match = re.search(rule["pattern"], html)
-                    custom_data[field_name] = match.group(1).strip() if match else None
+                    val = match.group(1) if (match and match.lastindex) else None
+                    custom_data[field_name] = val.strip().replace("\\/", "/") if val is not None else None
 
                 elif rule["type"] == "json_script":
                     script_key = rule.get("script_id") or rule.get("script_prefix", "")
