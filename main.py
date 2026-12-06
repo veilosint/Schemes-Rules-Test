@@ -38,8 +38,8 @@ def get_nested_value(data: dict, path: str):
     return current
 
 def extract_js_var(html: str, var_name: str) -> dict:
-    """Finds 'var VAR_NAME = {...}' and safely decodes the JSON object."""
-    match = re.search(rf"(?:var|let|const|window\.)\s*{re.escape(var_name)}\s*=\s*\{{", html)
+    pattern = r"(?:var|let|const|window\.)\s*" + re.escape(var_name) + r"\s*=\s*\{"
+    match = re.search(pattern, html)
     if not match:
         return {}
     start_idx = match.end() - 1
@@ -96,7 +96,7 @@ def parse_profile(url: str):
                         if "script_id" in rule:
                             script_tag = soup.find("script", attrs={"id": rule["script_id"]})
                         else:
-                            script_tag = soup.find("script", attrs={"id": re.compile(f"^{re.escape(rule['script_prefix'])}")})
+                            script_tag = soup.find("script", attrs={"id": re.compile("^" + re.escape(rule["script_prefix"]))})
                         parsed_scripts[script_key] = json.loads(script_tag.string) if script_tag and script_tag.string else {}
                     custom_data[field_name] = get_nested_value(parsed_scripts[script_key], rule["path"])
 
@@ -145,6 +145,4 @@ def parse_profile(url: str):
                 "type": type(e).__name__,
                 "details": traceback.format_exc().splitlines()[-3:],
             },
-        )
-
         )
