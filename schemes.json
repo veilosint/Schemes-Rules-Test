@@ -9,24 +9,6 @@
       "avatar": { "type": "meta", "attr": "property", "key": "og:image" }
     }
   },
-  "plurk.com": {
-    "must_contain": "page_user",
-    "fields": {
-      "uid": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.id" },
-      "username": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.nick_name" },
-      "display_name": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.display_name" },
-      "full_name": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.full_name" },
-      "bio": { "type": "meta", "attr": "property", "key": "og:description" },
-      "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
-      "location": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.location" },
-      "timezone": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.timezone" },
-      "karma": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.karma" },
-      "verified": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.verified_account" },
-      "premium": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.premium" },
-      "relationship": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.relationship" },
-      "gender": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.gender" }
-    }
-  }
   "musicboard.app": {
     "must_contain": "cdjs-",
     "fields": {
@@ -48,6 +30,25 @@
       "rated_artists": { "type": "json_script", "script_prefix": "cdjs-", "path": "counts.rated_artists" },
       "contributions": { "type": "json_script", "script_prefix": "cdjs-", "path": "counts.contributions" }
     }
+  },
+  "plurk.com": {
+    "must_contain": "page_user",
+    "fields": {
+      "uid": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.id" },
+      "username": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.nick_name" },
+      "display_name": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.display_name" },
+      "full_name": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.full_name" },
+      "bio": { "type": "meta", "attr": "property", "key": "og:description" },
+      "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
+      "location": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.location" },
+      "timezone": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.timezone" },
+      "karma": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.karma" },
+      "verified": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.verified_account" },
+      "premium": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.premium" },
+      "relationship": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.relationship" },
+      "gender": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.gender" }
+    }
   }
 }
+
 
