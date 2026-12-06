@@ -26,7 +26,6 @@ def fetch_html(url: str) -> tuple[int, str]:
         with urllib.request.urlopen(req, timeout=10) as res:
             return res.status, res.read().decode("utf-8", errors="ignore")
     except urllib.error.HTTPError as e:
-        # Still read the HTML body on 403/429/503 so we can diagnose Cloudflare vs IP block
         return e.code, e.read().decode("utf-8", errors="ignore")
 
 def get_nested_value(data: dict, path: str):
@@ -37,6 +36,18 @@ def get_nested_value(data: dict, path: str):
         else:
             return None
     return current
+
+def extract_js_var(html: str, var_name: str) -> dict:
+    """Finds 'var VAR_NAME = {...}' and safely decodes the JSON object."""
+    match = re.search(rf"(?:var|let|const|window\.)\s*{re.escape(var_name)}\s*=\s*\{{", html)
+    if not match:
+        return {}
+    start_idx = match.end() - 1
+    try:
+        obj, _ = json.JSONDecoder().raw_decode(html[start_idx:])
+        return obj if isinstance(obj, dict) else {}
+    except Exception:
+        return {}
 
 @app.get("/")
 def home():
@@ -54,7 +65,6 @@ def parse_profile(url: str):
         schemes = load_schemes()
         domain = urlparse(clean_url).netloc.replace("www.", "")
 
-        # 1. Check if we have a custom scheme for this domain
         matched_scheme = None
         for site_key, rules in schemes.items():
             if site_key.lower() in domain.lower():
@@ -64,6 +74,7 @@ def parse_profile(url: str):
         custom_data = {}
         valid_profile = True
         parsed_scripts = {}
+        parsed_js_vars = {}
 
         if matched_scheme:
             site_name, rules = matched_scheme
@@ -89,14 +100,18 @@ def parse_profile(url: str):
                         parsed_scripts[script_key] = json.loads(script_tag.string) if script_tag and script_tag.string else {}
                     custom_data[field_name] = get_nested_value(parsed_scripts[script_key], rule["path"])
 
-        # 2. Always grab universal Open Graph fallback tags
+                elif rule["type"] == "js_var":
+                    var_name = rule["var_name"]
+                    if var_name not in parsed_js_vars:
+                        parsed_js_vars[var_name] = extract_js_var(html, var_name)
+                    custom_data[field_name] = get_nested_value(parsed_js_vars[var_name], rule["path"])
+
         og_fallback = {}
         for og_key in ["og:title", "og:description", "og:image", "og:url"]:
             tag = soup.find("meta", attrs={"property": og_key})
             if tag and tag.get("content"):
                 og_fallback[og_key] = tag["content"].strip()
 
-        # 3. Auto-diagnose blocking / JS / Cloudflare issues
         lower_html = html.lower()
         page_title = soup.title.string.strip() if soup.title and soup.title.string else None
 
@@ -130,4 +145,6 @@ def parse_profile(url: str):
                 "type": type(e).__name__,
                 "details": traceback.format_exc().splitlines()[-3:],
             },
+        )
+
         )
