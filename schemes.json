@@ -9,6 +9,18 @@
       "avatar": { "type": "meta", "attr": "property", "key": "og:image" }
     }
   },
+    "medal.tv": {
+    "must_contain": "displayName",
+    "fields": {
+      "display_name": { "type": "regex", "pattern": "\\\\\"displayName\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "cover_photo": { "type": "regex", "pattern": "\\\\\"coverPhoto\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "created_at": { "type": "regex", "pattern": "\\\\\"createdAt\\\\\"\\s*:\\s*(\\d+)" },
+      "followers": { "type": "regex", "pattern": "\\\\\"followers\\\\\"\\s*:\\s*(\\d+)" },
+      "following": { "type": "regex", "pattern": "\\\\\"following\\\\\"\\s*:\\s*(\\d+)" },
+      "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
+      "bio": { "type": "meta", "attr": "property", "key": "og:description" }
+    }
+  },
   "musicboard.app": {
     "must_contain": "cdjs-",
     "fields": {
