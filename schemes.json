@@ -78,6 +78,22 @@
       "joined": { "type": "regex", "pattern": "\\\\\"created_date\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" }
     }
   },
+   "myminifactory.com": {
+    "must_contain": "foreign_entity_type: 'profile'",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "foreign_entity_id:\\s*'(\\d+)'" },
+      "name": { "type": "regex", "pattern": "<title>\\s*([^@<]+?)\\s*@" },
+      "username": { "type": "regex", "pattern": "\"userName\"\\s*:\\s*\"([^\"]+)\"" },
+      "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
+      "views": { "type": "regex", "pattern": "<span>\\s*(\\d+)\\s*</span>\\s*Views" },
+      "likes": { "type": "regex", "pattern": "<span>\\s*(\\d+)\\s*</span>\\s*Likes" },
+      "objects": { "type": "regex", "pattern": "Objects\\s*\\((\\d+)\\)" },
+      "prints": { "type": "regex", "pattern": "Prints\\s*\\((\\d+)\\)" },
+      "collections": { "type": "regex", "pattern": "Collections\\s*\\((\\d+)\\)" },
+      "followers": { "type": "regex", "pattern": "Followers\\s*\\((\\d+)\\)" },
+      "following": { "type": "regex", "pattern": "Following\\s*\\((\\d+)\\)" }
+    }
+  },
   "redbubble.com": {
     "must_contain": "\"artistInfo\"",
     "fields": {
