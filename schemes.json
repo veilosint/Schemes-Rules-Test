@@ -9,7 +9,7 @@
       "avatar": { "type": "meta", "attr": "property", "key": "og:image" }
     }
   },
-    "medal.tv": {
+  "medal.tv": {
     "must_contain": "displayName",
     "fields": {
       "display_name": { "type": "regex", "pattern": "\\\\\"displayName\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
@@ -60,7 +60,24 @@
       "relationship": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.relationship" },
       "gender": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.gender" }
     }
+  },
+  "redbubble.com": {
+    "must_contain": "\"artistInfo\"",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"artistInfo\"\\s*:\\s*\\{\"id\"\\s*:\\s*(\\d+)" },
+      "name": { "type": "regex", "pattern": "\"artistInfo\"\\s*:\\s*\\{[^}]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "username": { "type": "regex", "pattern": "\"artistInfo\"\\s*:\\s*\\{[^}]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "shop_name": { "type": "regex", "pattern": "\"shopDisplayName\"\\s*:\\s*\"([^\"]*)\"" },
+      "avatar": { "type": "regex", "pattern": "\"artistInfo\"\\s*:\\s*\\{[^}]*?\"avatar\"\\s*:\\s*\"([^\"]*)\"" },
+      "bio": { "type": "regex", "pattern": "\"artistInfo\"\\s*:\\s*\\{[^}]*?\"bio\"\\s*:\\s*\"([^\"]*)\"" },
+      "joined": { "type": "regex", "pattern": "\"additionalInfo\"\\s*:\\s*\"([^\"]*)\"" },
+      "works_count": { "type": "regex", "pattern": "\"worksCount\"\\s*:\\s*(\\d+)" },
+      "followers": { "type": "regex", "pattern": "\"followerCount\"\\s*:\\s*(\\d+)" },
+      "following": { "type": "regex", "pattern": "\"followingCount\"\\s*:\\s*(\\d+)" },
+      "favorites_received": { "type": "regex", "pattern": "\"favoriteReceivedCount\"\\s*:\\s*(\\d+)" }
+    }
   }
 }
+
 
 
