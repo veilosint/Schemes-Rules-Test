@@ -107,6 +107,20 @@
       "is_pro": { "type": "regex", "pattern": "\\\\\"isActivePro\\\\\"\\s*:\\s*(true|false)" }
     }
   },
+    "poe.com": {
+    "must_contain": "\"__isNode\":\"PoeUser\"",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"uid\"\\s*:\\s*(\\d+)" },
+      "node_id": { "type": "regex", "pattern": "\"id\"\\s*:\\s*\"([^\"]+)\"" },
+      "username": { "type": "regex", "pattern": "\"handle\"\\s*:\\s*\"([^\"]*)\"" },
+      "full_name": { "type": "regex", "pattern": "\"fullName\"\\s*:\\s*\"([^\"]*)\"" },
+      "bio": { "type": "regex", "pattern": "\"bio\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
+      "avatar": { "type": "regex", "pattern": "\"largeProfilePhotoUrl\"\\s*:\\s*\"([^\"]*)\"" },
+      "bots_created": { "type": "regex", "pattern": "\"createdBotCount\"\\s*:\\s*(\\d+)" },
+      "followers": { "type": "regex", "pattern": "\"followerCount\"\\s*:\\s*(\\d+)" },
+      "following": { "type": "regex", "pattern": "\"followeeCount\"\\s*:\\s*(\\d+)" }
+    }
+  },
   "redbubble.com": {
     "must_contain": "\"artistInfo\"",
     "fields": {
