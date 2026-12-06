@@ -137,6 +137,20 @@
       "contributions": { "type": "json_script", "script_prefix": "cdjs-", "path": "counts.contributions" }
     }
   },
+   "guns.lol": {
+    "url_template": "https://guns.lol/{username}",
+    "check_type": "status_code",
+    "must_contain": "account_created",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\\\\\"_id\\\\\"\\s*:\\s*\\\\\"([a-f0-9]+)\\\\\"" },
+      "username": { "type": "regex", "pattern": "\\\\\"username\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "name": { "type": "regex", "pattern": "\\\\\"name\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "bio": { "type": "regex", "pattern": "\\\\\"description\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "avatar": { "type": "regex", "pattern": "\\\\\"image\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "created_at": { "type": "regex", "pattern": "\\\\\"account_created\\\\\"\\s*:\\s*(\\d+)" },
+      "verified": { "type": "regex", "pattern": "\\\\\"verified\\\\\"\\s*:\\s*(true|false)" }
+    }
+  }
    "pi.fyi": {
     "must_contain": "\"@type\":\"Person\"",
     "fields": {
