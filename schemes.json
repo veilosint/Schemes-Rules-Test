@@ -25,6 +25,19 @@
       "joined": { "type": "regex", "pattern": "\"createdOn\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
+    "en.wikipedia.org": {
+    "url_template": "https://en.wikipedia.org/w/api.php?action=query&format=json&list=users&ususers={username}&usprop=registration|editcount|groups|gender&formatversion=2",
+    "check_type": "message",
+    "must_contain": "\"userid\":",
+    "absence_strs": ["\"missing\":true", "\"invalid\":true"],
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "joined": { "type": "regex", "pattern": "\"registration\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"editcount\"\\s*:\\s*(\\d+)" },
+      "gender": { "type": "regex", "pattern": "\"gender\"\\s*:\\s*\"([^\"]*)\"" }
+    }
+  },
   "coddy.tech": {
     "url_template": "https://coddy.tech{username}",
     "check_type": "status_code",
