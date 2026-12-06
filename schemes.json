@@ -8,6 +8,28 @@
       "bio": { "type": "meta", "attr": "name", "key": "description" },
       "avatar": { "type": "meta", "attr": "property", "key": "og:image" }
     }
+  },
+  "musicboard.app": {
+    "must_contain": "cdjs-",
+    "fields": {
+      "uid": { "type": "json_script", "script_prefix": "cdjs-", "path": "uid" },
+      "id": { "type": "json_script", "script_prefix": "cdjs-", "path": "id" },
+      "username": { "type": "json_script", "script_prefix": "cdjs-", "path": "username" },
+      "name": { "type": "json_script", "script_prefix": "cdjs-", "path": "name" },
+      "bio": { "type": "json_script", "script_prefix": "cdjs-", "path": "biography" },
+      "avatar": { "type": "json_script", "script_prefix": "cdjs-", "path": "profile_picture_large" },
+      "background": { "type": "json_script", "script_prefix": "cdjs-", "path": "background" },
+      "website": { "type": "json_script", "script_prefix": "cdjs-", "path": "website" },
+      "twitter": { "type": "json_script", "script_prefix": "cdjs-", "path": "twitter" },
+      "verified": { "type": "json_script", "script_prefix": "cdjs-", "path": "is_verified" },
+      "is_pro": { "type": "json_script", "script_prefix": "cdjs-", "path": "is_pro" },
+      "following": { "type": "json_script", "script_prefix": "cdjs-", "path": "counts.follows" },
+      "followers": { "type": "json_script", "script_prefix": "cdjs-", "path": "counts.followed_by" },
+      "rated_tracks": { "type": "json_script", "script_prefix": "cdjs-", "path": "counts.rated_tracks" },
+      "rated_albums": { "type": "json_script", "script_prefix": "cdjs-", "path": "counts.rated_albums" },
+      "rated_artists": { "type": "json_script", "script_prefix": "cdjs-", "path": "counts.rated_artists" },
+      "contributions": { "type": "json_script", "script_prefix": "cdjs-", "path": "counts.contributions" }
+    }
   }
 }
 
