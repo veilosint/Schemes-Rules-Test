@@ -150,7 +150,7 @@
       "created_at": { "type": "regex", "pattern": "\\\\\"account_created\\\\\"\\s*:\\s*(\\d+)" },
       "verified": { "type": "regex", "pattern": "\\\\\"verified\\\\\"\\s*:\\s*(true|false)" }
     }
-  }
+  },
    "pi.fyi": {
     "must_contain": "\"@type\":\"Person\"",
     "fields": {
