@@ -9,6 +9,22 @@
       "avatar": { "type": "meta", "attr": "property", "key": "og:image" }
     }
   },
+    "learn.microsoft.com": {
+    "url_template": "https://learn.microsoft.com/api/profiles/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"userId\"",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"userId\"\\s*:\\s*\"([^\"]+)\"" },
+      "username": { "type": "regex", "pattern": "\"userName\"\\s*:\\s*\"([^\"]*)\"" },
+      "name": { "type": "regex", "pattern": "\"displayName\"\\s*:\\s*\"([^\"]*)\"" },
+      "is_private": { "type": "regex", "pattern": "\"isPrivate\"\\s*:\\s*(true|false)" },
+      "followers": { "type": "regex", "pattern": "\"followerCount\"\\s*:\\s*(\\d+)" },
+      "following": { "type": "regex", "pattern": "\"followingCount\"\\s*:\\s*(\\d+)" },
+      "answers_accepted": { "type": "regex", "pattern": "\"answersAccepted\"\\s*:\\s*(\\d+)" },
+      "reputation": { "type": "regex", "pattern": "\"reputationPoints\"\\s*:\\s*(\\d+)" },
+      "joined": { "type": "regex", "pattern": "\"createdOn\"\\s*:\\s*\"([^\"]*)\"" }
+    }
+  },
   "coddy.tech": {
     "url_template": "https://coddy.tech{username}",
     "check_type": "status_code",
