@@ -137,8 +137,8 @@
       "contributions": { "type": "json_script", "script_prefix": "cdjs-", "path": "counts.contributions" }
     }
   },
-   "livejournal.com": {
-    "url_template": "https://{username}about:sanitized",
+   "justpaste.it": {
+    "url_template": "https://justpaste.it{username}",
     "check_type": "status_code",
     "must_contain": "window.showPremiumUser",
     "fields": {
