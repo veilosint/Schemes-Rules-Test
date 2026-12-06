@@ -9,6 +9,21 @@
       "avatar": { "type": "meta", "attr": "property", "key": "og:image" }
     }
   },
+  "coddy.tech": {
+    "url_template": "https://coddy.tech{username}",
+    "check_type": "status_code",
+    "must_contain": "\"displayName\"",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"uid\"\\s*:\\s*\"([^\"]+)\"" },
+      "name": { "type": "regex", "pattern": "\"displayName\"\\s*:\\s*\"([^\"]*)\"" },
+      "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "bio": { "type": "regex", "pattern": "\"bio\"\\s*:\\s*\"([^\"]*)\"" },
+      "score": { "type": "regex", "pattern": "\"score\"\\s*:\\s*(\\d+)" },
+      "streak": { "type": "regex", "pattern": "\"streak\"\\s*:\\s*(\\d+)" },
+      "xp": { "type": "regex", "pattern": "\"xp\"\\s*:\\s*(\\d+)" },
+      "avatar": { "type": "meta", "attr": "property", "key": "og:image" }
+    }
+  },
    "plurk.com": {
     "must_contain": "page_user",
     "fields": {
