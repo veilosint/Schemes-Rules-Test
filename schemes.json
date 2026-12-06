@@ -94,6 +94,19 @@
       "following": { "type": "regex", "pattern": "Following\\s*\\((\\d+)\\)" }
     }
   },
+    "9gag.com": {
+    "must_contain": "avatarUrl",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\\\\\"userId\\\\\"\\s*:\\s*\\\\\"(\\d+)\\\\\"" },
+      "account_id": { "type": "regex", "pattern": "\\\\\"accountId\\\\\"\\s*:\\s*\\\\\"(\\d+)\\\\\"" },
+      "username": { "type": "regex", "pattern": "\\\\\"username\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "full_name": { "type": "regex", "pattern": "\\\\\"fullName\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "bio": { "type": "regex", "pattern": "\\\\\"about\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "avatar": { "type": "regex", "pattern": "\\\\\"avatarUrl\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "verified": { "type": "regex", "pattern": "\\\\\"isVerifiedAccount\\\\\"\\s*:\\s*(true|false)" },
+      "is_pro": { "type": "regex", "pattern": "\\\\\"isActivePro\\\\\"\\s*:\\s*(true|false)" }
+    }
+  },
   "redbubble.com": {
     "must_contain": "\"artistInfo\"",
     "fields": {
