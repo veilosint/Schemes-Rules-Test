@@ -121,6 +121,18 @@
       "following": { "type": "regex", "pattern": "\"followeeCount\"\\s*:\\s*(\\d+)" }
     }
   },
+   "pi.fyi": {
+    "must_contain": "\"@type\":\"Person\"",
+    "fields": {
+      "name": { "type": "regex", "pattern": "\"mainEntity\"\\s*:\\s*\\{[^}]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "username": { "type": "regex", "pattern": "\"alternateName\"\\s*:\\s*\"@?([^\"]*)\"" },
+      "avatar": { "type": "regex", "pattern": "\"image\"\\s*:\\s*\"([^\"]*)\"" },
+      "location": { "type": "regex", "pattern": "\"homeLocation\"\\s*:\\s*\\{[^}]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "joined": { "type": "regex", "pattern": "\"dateCreated\"\\s*:\\s*\"([^\"]*)\"" },
+      "last_modified": { "type": "regex", "pattern": "\"dateModified\"\\s*:\\s*\"([^\"]*)\"" },
+      "recs_count": { "type": "regex", "pattern": "\"userInteractionCount\"\\s*:\\s*(\\d+)" }
+    }
+  },
   "redbubble.com": {
     "must_contain": "\"artistInfo\"",
     "fields": {
