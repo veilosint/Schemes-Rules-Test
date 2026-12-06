@@ -61,6 +61,23 @@
       "gender": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.gender" }
     }
   },
+    "geeksforgeeks.org": {
+    "must_contain": "profile_image_url",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\\\\\"handle\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "name": { "type": "regex", "pattern": "\\\\\"name\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "bio": { "type": "regex", "pattern": "\\\\\"bio\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "headline": { "type": "regex", "pattern": "\\\\\"headline\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "avatar": { "type": "regex", "pattern": "\\\\\"profile_image_url\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "linkedin": { "type": "regex", "pattern": "\\\\\"linkedin_link\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "institution": { "type": "regex", "pattern": "\\\\\"institution\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "graduation_year": { "type": "regex", "pattern": "\\\\\"graduationYear\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "followers": { "type": "regex", "pattern": "\\\\\"follower_count\\\\\"\\s*:\\s*(\\d+)" },
+      "following": { "type": "regex", "pattern": "\\\\\"following_count\\\\\"\\s*:\\s*(\\d+)" },
+      "posts": { "type": "regex", "pattern": "\\\\\"post_count\\\\\"\\s*:\\s*(\\d+)" },
+      "joined": { "type": "regex", "pattern": "\\\\\"created_date\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" }
+    }
+  },
   "redbubble.com": {
     "must_contain": "\"artistInfo\"",
     "fields": {
