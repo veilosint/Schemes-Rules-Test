@@ -25,6 +25,27 @@
       "joined": { "type": "regex", "pattern": "\"createdOn\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
+   "stats.fm": {
+    "url_template": "https://api.stats.fm/api/v1/users/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"customId\"",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"item\"\\s*:\\s*\\{\\s*\"id\"\\s*:\\s*\"([^\"]+)\"" },
+      "username": { "type": "regex", "pattern": "\"customId\"\\s*:\\s*\"([^\"]*)\"" },
+      "name": { "type": "regex", "pattern": "\"item\"\\s*:\\s*\\{[^}]*?\"displayName\"\\s*:\\s*\"([^\"]*)\"" },
+      "avatar": { "type": "regex", "pattern": "\"item\"\\s*:\\s*\\{[^}]*?\"image\"\\s*:\\s*\"([^\"]*)\"" },
+      "bio": { "type": "regex", "pattern": "\"bio\"\\s*:\\s*\"([^\"]*)\"" },
+      "pronouns": { "type": "regex", "pattern": "\"pronouns\"\\s*:\\s*\"([^\"]*)\"" },
+      "timezone": { "type": "regex", "pattern": "\"timezone\"\\s*:\\s*\"([^\"]*)\"" },
+      "joined": { "type": "regex", "pattern": "\"createdAt\"\\s*:\\s*\"([^\"]*)\"" },
+      "is_plus": { "type": "regex", "pattern": "\"isPlus\"\\s*:\\s*(true|false)" },
+      "is_pro": { "type": "regex", "pattern": "\"isPro\"\\s*:\\s*(true|false)" },
+      "spotify_id": { "type": "regex", "pattern": "\"platformUserId\"\\s*:\\s*\"([^\"]*)\"" },
+      "spotify_name": { "type": "regex", "pattern": "\"spotifyAuth\"\\s*:\\s*\\{[^}]*?\"displayName\"\\s*:\\s*\"([^\"]*)\"" },
+      "spotify_avatar": { "type": "regex", "pattern": "\"spotifyAuth\"\\s*:\\s*\\{[^}]*?\"image\"\\s*:\\s*\"([^\"]*)\"" },
+      "spotify_plan": { "type": "regex", "pattern": "\"spotifyAuth\"\\s*:\\s*\\{[^}]*?\"product\"\\s*:\\s*\"([^\"]*)\"" }
+    }
+  },
     "en.wikipedia.org": {
     "url_template": "https://en.wikipedia.org/w/api.php?action=query&format=json&list=users&ususers={username}&usprop=registration|editcount|groups|gender&formatversion=2",
     "check_type": "message",
