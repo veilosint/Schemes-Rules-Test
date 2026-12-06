@@ -1,6 +1,7 @@
 import json
 import re
 import traceback
+import urllib.error
 import urllib.request
 from urllib.parse import urlparse
 from bs4 import BeautifulSoup
@@ -21,8 +22,12 @@ def fetch_html(url: str) -> tuple[int, str]:
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         },
     )
-    with urllib.request.urlopen(req, timeout=10) as res:
-        return res.status, res.read().decode("utf-8", errors="ignore")
+    try:
+        with urllib.request.urlopen(req, timeout=10) as res:
+            return res.status, res.read().decode("utf-8", errors="ignore")
+    except urllib.error.HTTPError as e:
+        # Still read the HTML body on 403/429/503 so we can diagnose Cloudflare vs IP block
+        return e.code, e.read().decode("utf-8", errors="ignore")
 
 def get_nested_value(data: dict, path: str):
     current = data
@@ -84,16 +89,33 @@ def parse_profile(url: str):
                         parsed_scripts[script_key] = json.loads(script_tag.string) if script_tag and script_tag.string else {}
                     custom_data[field_name] = get_nested_value(parsed_scripts[script_key], rule["path"])
 
-        # 2. Always grab universal Open Graph fallback tags for comparison
+        # 2. Always grab universal Open Graph fallback tags
         og_fallback = {}
         for og_key in ["og:title", "og:description", "og:image", "og:url"]:
             tag = soup.find("meta", attrs={"property": og_key})
             if tag and tag.get("content"):
                 og_fallback[og_key] = tag["content"].strip()
 
+        # 3. Auto-diagnose blocking / JS / Cloudflare issues
+        lower_html = html.lower()
+        page_title = soup.title.string.strip() if soup.title and soup.title.string else None
+
+        if "cf-browser-verification" in lower_html or "just a moment..." in lower_html or "https://cloudflare.com" in lower_html:
+            diagnosis = "CLOUDFLARE_CHALLENGE (Needs Tier 2 curl_cffi+Proxy or Tier 3 Scraper API)"
+        elif status == 403:
+            diagnosis = "BLOCKED_403 (IP or TLS Fingerprint Blocked -> Test Tier 2)"
+        elif status == 429:
+            diagnosis = "RATE_LIMITED_429 (Needs Rotating Proxy)"
+        elif "enable javascript" in lower_html or (not og_fallback and not custom_data and len(html) < 5000):
+            diagnosis = "JS_REQUIRED (Look for hidden JSON API or use Tier 3 Scraper API)"
+        else:
+            diagnosis = "CLEAN_HTML (Ready for Tier 1 Free Extraction)"
+
         return {
             "url": clean_url,
             "http_status": status,
+            "diagnosis": diagnosis,
+            "page_title": page_title,
             "matched_scheme": matched_scheme[0] if matched_scheme else None,
             "valid_profile": valid_profile,
             "extracted": custom_data,
