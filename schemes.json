@@ -25,6 +25,23 @@
       "joined": { "type": "regex", "pattern": "\"createdOn\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
+  "calendly.com": {
+    "url_template": "https://calendly.com/api/booking/profiles/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"slug\"",
+    "fields": {
+      "profile_id": { "type": "regex", "pattern": "^\\{\"id\"\\s*:\\s*(\\d+)" },
+      "uid": { "type": "regex", "pattern": "\"owning_user\"\\s*:\\s*\\{\"id\"\\s*:\\s*(\\d+)" },
+      "uuid": { "type": "regex", "pattern": "\"owning_user\"\\s*:\\s*\\{[^}]*?\"uuid\"\\s*:\\s*\"([^\"]+)\"" },
+      "username": { "type": "regex", "pattern": "\"slug\"\\s*:\\s*\"([^\"]*)\"" },
+      "name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "bio": { "type": "regex", "pattern": "\"description\"\\s*:\\s*\"([^\"]*)\"" },
+      "avatar": { "type": "regex", "pattern": "\"avatar_url\"\\s*:\\s*\"([^\"]*)\"" },
+      "timezone": { "type": "regex", "pattern": "\"timezone\"\\s*:\\s*\"([^\"]*)\"" },
+      "locale": { "type": "regex", "pattern": "\"locale\"\\s*:\\s*\"([^\"]*)\"" },
+      "owner_type": { "type": "regex", "pattern": "\"owner_type\"\\s*:\\s*\"([^\"]*)\"" }
+    }
+  },
    "stats.fm": {
     "url_template": "https://api.stats.fm/api/v1/users/{username}",
     "check_type": "status_code",
