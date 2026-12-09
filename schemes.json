@@ -63,6 +63,19 @@
       "spotify_plan": { "type": "regex", "pattern": "\"spotifyAuth\"\\s*:\\s*\\{[^}]*?\"product\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
+   "fandom.com": {
+    "url_template": "https://fandom.com{username}&usprop=registration|editcount|groups|gender&format=json",
+    "check_type": "message",
+    "must_contain": "\"userid\":",
+    "absence_strs": ["\"missing\":", "\"invalid\":"],
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "joined": { "type": "regex", "pattern": "\"registration\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"editcount\"\\s*:\\s*(\\d+)" },
+      "gender": { "type": "regex", "pattern": "\"gender\"\\s*:\\s*\"([^\"]*)\"" }
+    }
+  },
     "en.wikipedia.org": {
     "url_template": "https://en.wikipedia.org/w/api.php?action=query&format=json&list=users&ususers={username}&usprop=registration|editcount|groups|gender&formatversion=2",
     "check_type": "message",
