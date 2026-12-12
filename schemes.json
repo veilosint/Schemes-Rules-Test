@@ -25,6 +25,16 @@
       "joined": { "type": "regex", "pattern": "\"createdOn\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
+    "vine.co": {
+    "url_template": "https://vine.co/api/users/profiles/vanity/{username}",
+    "check_type": "message",
+    "must_contain": "\"success\": true",
+    "absence_strs": ["\"success\": false"],
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"userIdStr\"\\s*:\\s*\"(\\d+)\"" },
+      "username": { "type": "regex", "pattern": "\"vanityUrls\"\\s*:\\s*\\[\\s*\"([^\"]*)\"" }
+    }
+  },
    "mixlr.com": {
     "url_template": "https://api.mixlr.com/users/{username}",
     "check_type": "status_code",
