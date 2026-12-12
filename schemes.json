@@ -25,6 +25,25 @@
       "joined": { "type": "regex", "pattern": "\"createdOn\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
+    "sooplive.co.kr": {
+    "url_template": "https://api-channel.sooplive.co.kr/v1.1/channel/{username}/station",
+    "check_type": "status_code",
+    "must_contain": "\"stationNo\"",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"stationNo\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"userId\"\\s*:\\s*\"([^\"]*)\"" },
+      "name": { "type": "regex", "pattern": "\"userNick\"\\s*:\\s*\"([^\"]*)\"" },
+      "station_name": { "type": "regex", "pattern": "\"stationName\"\\s*:\\s*\"([^\"]*)\"" },
+      "bio": { "type": "regex", "pattern": "\"stationTitle\"\\s*:\\s*\"([^\"]*)\"" },
+      "avatar": { "type": "regex", "pattern": "\"profileImage\"\\s*:\\s*\"([^\"]*)\"" },
+      "country": { "type": "regex", "pattern": "\"country\"\\s*:\\s*\"([^\"]*)\"" },
+      "joined": { "type": "regex", "pattern": "\"joinTime\"\\s*:\\s*\"([^\"]*)\"" },
+      "broad_time_sec": { "type": "regex", "pattern": "\"totalBroadTime\"\\s*:\\s*(\\d+)" },
+      "followers": { "type": "regex", "pattern": "\"fanCnt\"\\s*:\\s*(\\d+)" },
+      "subscribers": { "type": "regex", "pattern": "\"totalCnt\"\\s*:\\s*(\\d+)" },
+      "linked_url": { "type": "regex", "pattern": "\"link\"\\s*:\\s*\\[\\s*\\{[^}]*?\"url\"\\s*:\\s*\"([^\"]*)\"" }
+    }
+  },
     "topcoder.com": {
     "url_template": "https://api.topcoder.com/v6/members/{username}",
     "check_type": "status_code",
