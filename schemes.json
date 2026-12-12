@@ -44,6 +44,25 @@
       "linkedin": { "type": "regex", "pattern": "\"linkedin\"\\s*:\\s*\\{\"value\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
+    "boosty.to": {
+    "url_template": "https://api.boosty.to/v1/blog/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"blogUrl\"",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"owner\"\\s*:\\s*\\{[^}]*?\"id\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"blogUrl\"\\s*:\\s*\"([^\"]*)\"" },
+      "name": { "type": "regex", "pattern": "\"owner\"\\s*:\\s*\\{[^}]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "title": { "type": "regex", "pattern": "\"title\"\\s*:\\s*\"([^\"]*)\"" },
+      "avatar": { "type": "regex", "pattern": "\"owner\"\\s*:\\s*\\{[^}]*?\"avatarUrl\"\\s*:\\s*\"([^\"]*)\"" },
+      "cover_photo": { "type": "regex", "pattern": "\"coverUrl\"\\s*:\\s*\"([^\"]*)\"" },
+      "subscribers": { "type": "regex", "pattern": "\"subscribers\"\\s*:\\s*(\\d+)" },
+      "posts": { "type": "regex", "pattern": "\"posts\"\\s*:\\s*(\\d+)" },
+      "telegram": { "type": "regex", "pattern": "\"telegram\"\\s*:\\s*\\{\"hasAccount\"\\s*:\\s*true\\s*,\\s*\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "discord": { "type": "regex", "pattern": "\"discord\"\\s*:\\s*\\{[^}]*?\"hasAccount\"\\s*:\\s*true[^}]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "youtube": { "type": "regex", "pattern": "\"type\"\\s*:\\s*\"youtube\"\\s*,\\s*\"url\"\\s*:\\s*\"([^\"]*)\"" },
+      "website": { "type": "regex", "pattern": "\"type\"\\s*:\\s*\"website\"\\s*,\\s*\"url\"\\s*:\\s*\"([^\"]*)\"" }
+    }
+  },
    "diigo.com": {
     "url_template": "https://www.diigo.com/interact_api/load_profile_info?name={username}",
     "check_type": "message",
