@@ -35,6 +35,28 @@
       "username": { "type": "regex", "pattern": "\"vanityUrls\"\\s*:\\s*\\[\\s*\"([^\"]*)\"" }
     }
   },
+    "discords.com": {
+    "url_template": "https://discords.com/api-v2/bio/details/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"customURL\"",
+    "fields": {
+      "discord_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*?\"id\"\\s*:\\s*\"(\\d+)\"" },
+      "discord_username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "custom_url": { "type": "regex", "pattern": "\"customURL\"\\s*:\\s*\"([^\"]*)\"" },
+      "uuid": { "type": "regex", "pattern": "\"uuid\"\\s*:\\s*\"([a-f0-9-]{36})\"" },
+      "avatar": { "type": "regex", "pattern": "\"avatar\"\\s*:\\s*\"([^\"]*)\"" },
+      "banner": { "type": "regex", "pattern": "\"banner\"\\s*:\\s*\"([^\"]*)\"" },
+      "bio": { "type": "regex", "pattern": "\"about\"\\s*:\\s*\"([^\"]*)\"" },
+      "occupation": { "type": "regex", "pattern": "\"occupation\"\\s*:\\s*\"([^\"]*)\"" },
+      "location": { "type": "regex", "pattern": "\"location\"\\s*:\\s*\"([^\"]*)\"" },
+      "gender": { "type": "regex", "pattern": "\"gender\"\\s*:\\s*\"([^\"]*)\"" },
+      "pronouns": { "type": "regex", "pattern": "\"pronouns\"\\s*:\\s*\"([^\"]*)\"" },
+      "birthday": { "type": "regex", "pattern": "\"birthday\"\\s*:\\s*\"([^\"]*)\"" },
+      "upvotes": { "type": "regex", "pattern": "\"upvoteCount\"\\s*:\\s*(\\d+)" },
+      "premium": { "type": "regex", "pattern": "\"premium\"\\s*:\\s*(true|false)" },
+      "socials": { "type": "regex", "pattern": "\"socials\"\\s*:\\s*(\\{[^}]*\\})" }
+    }
+  },
    "mixlr.com": {
     "url_template": "https://api.mixlr.com/users/{username}",
     "check_type": "status_code",
