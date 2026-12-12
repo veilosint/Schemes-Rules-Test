@@ -25,6 +25,27 @@
       "joined": { "type": "regex", "pattern": "\"createdOn\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
+   "bandlab.com": {
+    "url_template": "https://www.bandlab.com/api/v1.3/users/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"username\"",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"id\"\\s*:\\s*\"([a-f0-9-]{36})\"" },
+      "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "name": { "type": "regex", "pattern": "\"modifiedOn\"\\s*:\\s*\"[^\"]*\"\\s*,\\s*\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "bio": { "type": "regex", "pattern": "\"about\"\\s*:\\s*\"([^\"]*)\"" },
+      "avatar": { "type": "regex", "pattern": "\"picture\"\\s*:\\s*\\{[^}]*?\"url\"\\s*:\\s*\"([^\"]*)\"" },
+      "cover_photo": { "type": "regex", "pattern": "\"backgroundPicture\"\\s*:\\s*\\{[^}]*?\"url\"\\s*:\\s*\"([^\"]*)\"" },
+      "location": { "type": "regex", "pattern": "\"place\"\\s*:\\s*\"([^\"]*)\"" },
+      "joined": { "type": "regex", "pattern": "\"createdOn\"\\s*:\\s*\"([^\"]*)\"" },
+      "modified_on": { "type": "regex", "pattern": "\"modifiedOn\"\\s*:\\s*\"([^\"]*)\"" },
+      "verified": { "type": "regex", "pattern": "\"isVerified\"\\s*:\\s*(true|false)" },
+      "followers": { "type": "regex", "pattern": "\"followers\"\\s*:\\s*(\\d+)" },
+      "following": { "type": "regex", "pattern": "\"following\"\\s*:\\s*(\\d+)" },
+      "plays": { "type": "regex", "pattern": "\"plays\"\\s*:\\s*(\\d+)" },
+      "bands": { "type": "regex", "pattern": "\"bands\"\\s*:\\s*(\\d+)" }
+    }
+  },
     "sports-tracker.com": {
     "url_template": "https://api.sports-tracker.com/apiserver/v1/user/name/{username}",
     "check_type": "message",
