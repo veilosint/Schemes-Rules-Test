@@ -35,6 +35,19 @@
       "username": { "type": "regex", "pattern": "\"vanityUrls\"\\s*:\\s*\\[\\s*\"([^\"]*)\"" }
     }
   },
+    "revolut.me": {
+    "url_template": "https://revolut.me{username}",
+    "check_type": "status_code",
+    "must_contain": "\"username\"",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "first_name": { "type": "regex", "pattern": "\"firstName\"\\s*:\\s*\"([^\"]*)\"" },
+      "last_name": { "type": "regex", "pattern": "\"lastName\"\\s*:\\s*\"([^\"]*)\"" },
+      "country": { "type": "regex", "pattern": "\"country\"\\s*:\\s*\"([^\"]*)\"" },
+      "currency": { "type": "regex", "pattern": "\"baseCurrency\"\\s*:\\s*\"([^\"]*)\"" },
+      "plan": { "type": "regex", "pattern": "\"plan\"\\s*:\\s*\"([^\"]*)\"" }
+    }
+  },
     "discords.com": {
     "url_template": "https://discords.com/api-v2/bio/details/{username}",
     "check_type": "status_code",
