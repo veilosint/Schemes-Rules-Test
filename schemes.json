@@ -57,6 +57,15 @@
       "is_teacher": { "type": "regex", "pattern": "\"teacher\"\\s*:\\s*(true|false)" }
     }
   },
+   "mojang.com": {
+    "url_template": "https://api.mojang.com/users/profiles/minecraft/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"id\"",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"id\"\\s*:\\s*\"([a-f0-9]+)\"" },
+      "username": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"([^\"]*)\"" }
+    }
+  },
   "calendly.com": {
     "url_template": "https://calendly.com/api/booking/profiles/{username}",
     "check_type": "status_code",
