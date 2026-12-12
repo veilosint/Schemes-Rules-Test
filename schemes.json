@@ -81,6 +81,23 @@
       "updated_at": { "type": "regex", "pattern": "\"updatedAt\"\\s*:\\s*(\\d+)" }
     }
   },
+    "monkeytype.com": {
+    "url_template": "https://api.monkeytype.com/users/{username}/profile",
+    "check_type": "status_code",
+    "must_contain": "\"Profile retrieved\"",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"uid\"\\s*:\\s*\"([^\"]+)\"" },
+      "username": { "type": "regex", "pattern": "\"data\"\\s*:\\s*\\{\\s*\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "joined": { "type": "regex", "pattern": "\"addedAt\"\\s*:\\s*(\\d+)" },
+      "completed_tests": { "type": "regex", "pattern": "\"completedTests\"\\s*:\\s*(\\d+)" },
+      "started_tests": { "type": "regex", "pattern": "\"startedTests\"\\s*:\\s*(\\d+)" },
+      "time_typing_sec": { "type": "regex", "pattern": "\"timeTyping\"\\s*:\\s*([\\d.]+)" },
+      "xp": { "type": "regex", "pattern": "\"xp\"\\s*:\\s*(\\d+)" },
+      "streak": { "type": "regex", "pattern": "\"streak\"\\s*:\\s*(\\d+)" },
+      "max_streak": { "type": "regex", "pattern": "\"maxStreak\"\\s*:\\s*(\\d+)" },
+      "is_premium": { "type": "regex", "pattern": "\"isPremium\"\\s*:\\s*(true|false)" }
+    }
+  },
     "w3spaces.com": {
     "url_template": "https://pathfinder-api.kai.w3spaces.com/public-profile-api/{username}",
     "check_type": "status_code",
