@@ -25,6 +25,25 @@
       "joined": { "type": "regex", "pattern": "\"createdOn\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
+    "w3spaces.com": {
+    "url_template": "https://pathfinder-api.kai.w3spaces.com/public-profile-api/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"nickname\"",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"nickname\"\\s*:\\s*\"([^\"]*)\"" },
+      "first_name": { "type": "regex", "pattern": "\"firstName\"\\s*:\\s*\"([^\"]*)\"" },
+      "last_name": { "type": "regex", "pattern": "\"lastName\"\\s*:\\s*\"([^\"]*)\"" },
+      "bio": { "type": "regex", "pattern": "\"aboutMe\"\\s*:\\s*\"([^\"]*)\"" },
+      "avatar": { "type": "regex", "pattern": "\"profilePicture\"\\s*:\\s*\"([^\"]*)\"" },
+      "joined": { "type": "regex", "pattern": "\"createdAt\"\\s*:\\s*(\\d+)" },
+      "updated_at": { "type": "regex", "pattern": "\"updatedAt\"\\s*:\\s*(\\d+)" },
+      "xp": { "type": "regex", "pattern": "\"xp\"\\s*:\\s*(\\d+)" },
+      "plan": { "type": "regex", "pattern": "\"subscriptionLevel\"\\s*:\\s*\"([^\"]*)\"" },
+      "twitter": { "type": "regex", "pattern": "\"twitter\"\\s*:\\s*\\{\"value\"\\s*:\\s*\"([^\"]*)\"" },
+      "github": { "type": "regex", "pattern": "\"github\"\\s*:\\s*\\{\"value\"\\s*:\\s*\"([^\"]*)\"" },
+      "linkedin": { "type": "regex", "pattern": "\"linkedin\"\\s*:\\s*\\{\"value\"\\s*:\\s*\"([^\"]*)\"" }
+    }
+  },
   "calendly.com": {
     "url_template": "https://calendly.com/api/booking/profiles/{username}",
     "check_type": "status_code",
