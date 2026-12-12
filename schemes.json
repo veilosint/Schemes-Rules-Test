@@ -25,6 +25,25 @@
       "joined": { "type": "regex", "pattern": "\"createdOn\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
+    "topcoder.com": {
+    "url_template": "https://api.topcoder.com/v6/members/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"userId\"",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"userId\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"handle\"\\s*:\\s*\"([^\"]*)\"" },
+      "first_name": { "type": "regex", "pattern": "\"firstName\"\\s*:\\s*\"([^\"]*)\"" },
+      "last_name": { "type": "regex", "pattern": "\"lastName\"\\s*:\\s*\"([^\"]*)\"" },
+      "bio": { "type": "regex", "pattern": "\"description\"\\s*:\\s*\"([^\"]*)\"" },
+      "avatar": { "type": "regex", "pattern": "\"photoURL\"\\s*:\\s*\"([^\"]*)\"" },
+      "city": { "type": "regex", "pattern": "\"city\"\\s*:\\s*\"([^\"]*)\"" },
+      "country": { "type": "regex", "pattern": "\"(?:homeCountryCode|competitionCountryCode)\"\\s*:\\s*\"([^\"]*)\"" },
+      "verified": { "type": "regex", "pattern": "\"verified\"\\s*:\\s*(true|false)" },
+      "max_rating": { "type": "regex", "pattern": "\"rating\"\\s*:\\s*(\\d+)" },
+      "joined": { "type": "regex", "pattern": "\"createdAt\"\\s*:\\s*(\\d+)" },
+      "updated_at": { "type": "regex", "pattern": "\"updatedAt\"\\s*:\\s*(\\d+)" }
+    }
+  },
     "w3spaces.com": {
     "url_template": "https://pathfinder-api.kai.w3spaces.com/public-profile-api/{username}",
     "check_type": "status_code",
