@@ -35,6 +35,21 @@
       "username": { "type": "regex", "pattern": "\"vanityUrls\"\\s*:\\s*\\[\\s*\"([^\"]*)\"" }
     }
   },
+   "community.spotify.com": {
+    "url_template": "https://community.spotify.com/forum/en/api/v2/users/by-names?name={username}",
+    "check_type": "message",
+    "must_contain": "\"userID\"",
+    "absence_strs": ["[]"],
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"userID\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "profile_url": { "type": "regex", "pattern": "\"url\"\\s*:\\s*\"([^\"]*)\"" },
+      "avatar": { "type": "regex", "pattern": "\"photoUrl\"\\s*:\\s*\"([^\"]*)\"" },
+      "last_active": { "type": "regex", "pattern": "\"dateLastActive\"\\s*:\\s*\"([^\"]*)\"" },
+      "banned": { "type": "regex", "pattern": "\"banned\"\\s*:\\s*(\\d+)" },
+      "private": { "type": "regex", "pattern": "\"private\"\\s*:\\s*(true|false)" }
+    }
+  },
     "revolut.me": {
     "url_template": "https://revolut.me{username}",
     "check_type": "status_code",
