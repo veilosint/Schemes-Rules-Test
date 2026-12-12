@@ -76,6 +76,26 @@
       "is_teacher": { "type": "regex", "pattern": "\"teacher\"\\s*:\\s*(true|false)" }
     }
   },
+   "picsart.com": {
+    "url_template": "https://api.picsart.com/users/show/{username}.json",
+    "check_type": "status_code",
+    "must_contain": "\"status\":\"success\"",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"id\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "bio": { "type": "regex", "pattern": "\"status_message\"\\s*:\\s*\"([^\"]*)\"" },
+      "avatar": { "type": "regex", "pattern": "\"photo\"\\s*:\\s*\"([^\"]*)\"" },
+      "followers": { "type": "regex", "pattern": "\"followers_count\"\\s*:\\s*(\\d+)" },
+      "following": { "type": "regex", "pattern": "\"following_count\"\\s*:\\s*(\\d+)" },
+      "likes": { "type": "regex", "pattern": "\"likes_count\"\\s*:\\s*(\\d+)" },
+      "photos": { "type": "regex", "pattern": "\"photos_count\"\\s*:\\s*(\\d+)" },
+      "stickers": { "type": "regex", "pattern": "\"stickers_count\"\\s*:\\s*(\\d+)" },
+      "videos": { "type": "regex", "pattern": "\"video_count\"\\s*:\\s*(\\d+)" },
+      "verified": { "type": "regex", "pattern": "\"is_verified\"\\s*:\\s*(true|false)" },
+      "plan": { "type": "regex", "pattern": "\"tier_id\"\\s*:\\s*\"([^\"]*)\"" }
+    }
+  },
    "mojang.com": {
     "url_template": "https://api.mojang.com/users/profiles/minecraft/{username}",
     "check_type": "status_code",
