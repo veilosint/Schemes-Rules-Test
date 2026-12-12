@@ -44,6 +44,19 @@
       "linkedin": { "type": "regex", "pattern": "\"linkedin\"\\s*:\\s*\\{\"value\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
+   "diigo.com": {
+    "url_template": "https://www.diigo.com/interact_api/load_profile_info?name={username}",
+    "check_type": "message",
+    "must_contain": "\"user_id\"",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"user_id\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "name": { "type": "regex", "pattern": "\"real_name\"\\s*:\\s*\"([^\"]*)\"" },
+      "avatar": { "type": "regex", "pattern": "\"avatar_url\"\\s*:\\s*\"([^\"]*)\"" },
+      "joined": { "type": "regex", "pattern": "\"regist_at\"\\s*:\\s*(\\d+)" },
+      "is_teacher": { "type": "regex", "pattern": "\"teacher\"\\s*:\\s*(true|false)" }
+    }
+  },
   "calendly.com": {
     "url_template": "https://calendly.com/api/booking/profiles/{username}",
     "check_type": "status_code",
