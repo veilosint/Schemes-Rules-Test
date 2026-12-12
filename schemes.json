@@ -25,6 +25,24 @@
       "joined": { "type": "regex", "pattern": "\"createdOn\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
+    "sports-tracker.com": {
+    "url_template": "https://api.sports-tracker.com/apiserver/v1/user/name/{username}",
+    "check_type": "message",
+    "must_contain": "\"uuid\"",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"uuid\"\\s*:\\s*\"([^\"]+)\"" },
+      "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "name": { "type": "regex", "pattern": "\"realName\"\\s*:\\s*\"([^\"]*)\"" },
+      "country": { "type": "regex", "pattern": "\"country\"\\s*:\\s*\"([^\"]*)\"" },
+      "city": { "type": "regex", "pattern": "\"city\"\\s*:\\s*\"([^\"]*)\"" },
+      "gender": { "type": "regex", "pattern": "\"gender\"\\s*:\\s*\"([^\"]*)\"" },
+      "followers": { "type": "regex", "pattern": "\"followersCount\"\\s*:\\s*(\\d+)" },
+      "following": { "type": "regex", "pattern": "\"followingCount\"\\s*:\\s*(\\d+)" },
+      "joined": { "type": "regex", "pattern": "\"createdDate\"\\s*:\\s*(\\d+)" },
+      "last_login": { "type": "regex", "pattern": "\"lastLogin\"\\s*:\\s*(\\d+)" },
+      "last_modified": { "type": "regex", "pattern": "\"lastModified\"\\s*:\\s*(\\d+)" }
+    }
+  },
     "sooplive.co.kr": {
     "url_template": "https://api-channel.sooplive.co.kr/v1.1/channel/{username}/station",
     "check_type": "status_code",
