@@ -25,6 +25,24 @@
       "joined": { "type": "regex", "pattern": "\"createdOn\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
+    "fotka.com": {
+    "url_template": "https://api.fotka.com/v2/user/dataStatic?login={username}",
+    "check_type": "message",
+    "must_contain": "\"login\"",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"login\"\\s*:\\s*\"[^\"]*\"\\s*,\\s*\"id\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"login\"\\s*:\\s*\"([^\"]*)\"" },
+      "first_name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "last_name": { "type": "regex", "pattern": "\"surname\"\\s*:\\s*\"([^\"]*)\"" },
+      "gender": { "type": "regex", "pattern": "\"sex\"\\s*:\\s*\"([^\"]*)\"" },
+      "age": { "type": "regex", "pattern": "\"age\"\\s*:\\s*(\\d+)" },
+      "birth_date": { "type": "regex", "pattern": "\"birthDate\"\\s*:\\s*\"([^\"]*)\"" },
+      "joined": { "type": "regex", "pattern": "\"createdDate\"\\s*:\\s*\"([^\"]*)\"" },
+      "city": { "type": "regex", "pattern": "\"city\"\\s*:\\s*\"([^\"]*)\"" },
+      "photos_count": { "type": "regex", "pattern": "\"photosNumber\"\\s*:\\s*(\\d+)" },
+      "avatar": { "type": "regex", "pattern": "\"av_url_64\"\\s*:\\s*\"([^\"]*)\"" }
+    }
+  },
    "bandlab.com": {
     "url_template": "https://www.bandlab.com/api/v1.3/users/{username}",
     "check_type": "status_code",
