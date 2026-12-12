@@ -1,3 +1,4 @@
+import html as html_lib
 import json
 import re
 import traceback
@@ -19,7 +20,7 @@ def fetch_html(url: str) -> tuple[int, str]:
         url,
         headers={
             "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept": "application/json, text/html, application/xhtml+xml, */*;q=0.8",
         },
     )
     try:
@@ -61,6 +62,7 @@ def parse_profile(url: str):
             clean_url = "https://" + clean_url
 
         status, html = fetch_html(clean_url)
+        unescaped_html = html_lib.unescape(html)
         soup = BeautifulSoup(html, "html.parser")
         schemes = load_schemes()
         domain = urlparse(clean_url).netloc.replace("www.", "")
@@ -78,7 +80,7 @@ def parse_profile(url: str):
 
         if matched_scheme:
             site_name, rules = matched_scheme
-            if "must_contain" in rules and rules["must_contain"] not in html:
+            if "must_contain" in rules and rules["must_contain"] not in html and rules["must_contain"] not in unescaped_html:
                 valid_profile = False
 
             for field_name, rule in rules.get("fields", {}).items():
@@ -87,7 +89,7 @@ def parse_profile(url: str):
                     custom_data[field_name] = tag["content"].strip() if tag and tag.get("content") else None
 
                 elif rule["type"] == "regex":
-                    match = re.search(rule["pattern"], html)
+                    match = re.search(rule["pattern"], unescaped_html)
                     val = match.group(1) if (match and match.lastindex) else None
                     custom_data[field_name] = val.strip().replace("\\/", "/") if val is not None else None
 
