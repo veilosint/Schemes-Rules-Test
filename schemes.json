@@ -42,6 +42,16 @@
       "channel_url": { "type": "regex", "pattern": "\"channel\"\\s*:\\s*\\{[^}]*?\"url\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
+  "pollev.com": {
+    "url_template": "https://pollev.com/proxy/api/users/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"login\"",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"id\"\\s*:\\s*(\\d+)" },
+      "name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "username": { "type": "regex", "pattern": "\"login\"\\s*:\\s*\"([^\"]*)\"" }
+    }
+  },
     "fotka.com": {
     "url_template": "https://api.fotka.com/v2/user/dataStatic?login={username}",
     "check_type": "message",
