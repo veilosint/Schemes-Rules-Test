@@ -44,6 +44,22 @@
       "linkedin": { "type": "regex", "pattern": "\"linkedin\"\\s*:\\s*\\{\"value\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
+    "niftygateway.com": {
+    "url_template": "https://api.niftygateway.com/user/profile-and-offchain-nifties-by-url/?profile_url={username}",
+    "check_type": "message",
+    "must_contain": "\"didSucceed\": true",
+    "absence_strs": ["\"didSucceed\": false"],
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"user_id\"\\s*:\\s*(\\d+)" },
+      "profile_id": { "type": "regex", "pattern": "\"userProfileAndNifties\"\\s*:\\s*\\{[^}]*?\"id\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"profile_url\"\\s*:\\s*\"([^\"]*)\"" },
+      "name": { "type": "regex", "pattern": "\"userProfileAndNifties\"\\s*:\\s*\\{[^}]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "bio": { "type": "regex", "pattern": "\"bio\"\\s*:\\s*\"([^\"]*)\"" },
+      "avatar": { "type": "regex", "pattern": "\"profile_pic_url\"\\s*:\\s*\"([^\"]*)\"" },
+      "nifties_count": { "type": "regex", "pattern": "\"total_results\"\\s*:\\s*(\\d+)" },
+      "can_create_stores": { "type": "regex", "pattern": "\"userCanCreateNiftyStores\"\\s*:\\s*(true|false)" }
+    }
+  },
     "boosty.to": {
     "url_template": "https://api.boosty.to/v1/blog/{username}",
     "check_type": "status_code",
