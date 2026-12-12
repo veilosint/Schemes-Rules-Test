@@ -43,6 +43,24 @@
       "last_modified": { "type": "regex", "pattern": "\"lastModified\"\\s*:\\s*(\\d+)" }
     }
   },
+    "warframe.market": {
+    "url_template": "https://api.warframe.market/v2/user/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"ingameName\"",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"id\"\\s*:\\s*\"([a-f0-9]+)\"" },
+      "username": { "type": "regex", "pattern": "\"slug\"\\s*:\\s*\"([^\"]*)\"" },
+      "ingame_name": { "type": "regex", "pattern": "\"ingameName\"\\s*:\\s*\"([^\"]*)\"" },
+      "bio": { "type": "regex", "pattern": "\"about\"\\s*:\\s*\"([^\"]*)\"" },
+      "reputation": { "type": "regex", "pattern": "\"reputation\"\\s*:\\s*(-?\\d+)" },
+      "mastery_rank": { "type": "regex", "pattern": "\"masteryRank\"\\s*:\\s*(\\d+)" },
+      "role": { "type": "regex", "pattern": "\"role\"\\s*:\\s*\"([^\"]*)\"" },
+      "tier": { "type": "regex", "pattern": "\"tier\"\\s*:\\s*\"([^\"]*)\"" },
+      "platform": { "type": "regex", "pattern": "\"platform\"\\s*:\\s*\"([^\"]*)\"" },
+      "locale": { "type": "regex", "pattern": "\"locale\"\\s*:\\s*\"([^\"]*)\"" },
+      "last_seen": { "type": "regex", "pattern": "\"lastSeen\"\\s*:\\s*\"([^\"]*)\"" }
+    }
+  },
     "sooplive.co.kr": {
     "url_template": "https://api-channel.sooplive.co.kr/v1.1/channel/{username}/station",
     "check_type": "status_code",
