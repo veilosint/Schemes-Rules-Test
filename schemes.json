@@ -603,6 +603,18 @@
       "bio": { "type": "meta", "attr": "property", "key": "og:description" }
     }
   },
+   "clubhouse.com": {
+    "url_template": "https://www.clubhouse.com/@{username}",
+    "check_type": "status_code",
+    "must_contain": "og_canonical_url",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"og_canonical_url\"\\s*:\\s*\"https://www\\.clubhouse\\.com/@([^\"]*)\"" },
+      "name": { "type": "meta", "attr": "property", "key": "og:title" },
+      "bio": { "type": "meta", "attr": "property", "key": "og:description" },
+      "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
+      "no_index": { "type": "regex", "pattern": "\"no_index\"\\s*:\\s*(true|false)" }
+    }
+  },
   "musicboard.app": {
     "must_contain": "cdjs-",
     "fields": {
