@@ -495,6 +495,23 @@
       "following": { "type": "regex", "pattern": "\"followeeCount\"\\s*:\\s*(\\d+)" }
     }
   },
+   "webtoons.com": {
+    "url_template": "https://www.webtoons.com/p/community/en/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\\\"profileUrl\\\"",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\\\\\"profileUrl\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "name": { "type": "regex", "pattern": "\\\\\"nickname\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "bio": { "type": "regex", "pattern": "\\\\\"bio\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
+      "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
+      "language": { "type": "regex", "pattern": "\\\\\"language\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "status": { "type": "regex", "pattern": "\\\\\"status\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "last_post_at": { "type": "regex", "pattern": "\\\\\"lastPostCreatedAt\\\\\"\\s*:\\s*(\\d+)" },
+      "instagram": { "type": "regex", "pattern": "\\\\\"snsType\\\\\"\\s*:\\s*\\\\\"INSTAGRAM\\\\\"\\s*,\\s*\\\\\"linkUrl\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "twitter": { "type": "regex", "pattern": "\\\\\"snsType\\\\\"\\s*:\\s*\\\\\"TWITTER\\\\\"\\s*,\\s*\\\\\"linkUrl\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "website": { "type": "regex", "pattern": "\\\\\"promotionUrlList\\\\\"\\s*:\\s*\\[\\s*\\{\\s*\\\\\"linkUrl\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" }
+    }
+  },
   "redbubble.com": {
     "must_contain": "\"artistInfo\"",
     "fields": {
