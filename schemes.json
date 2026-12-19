@@ -508,6 +508,24 @@
       "following": { "type": "regex", "pattern": "Following\\s*\\((\\d+)\\)" }
     }
   },
+    "zepeto.me": {
+    "url_template": "https://web.zepeto.me/share/user/profile/{username}?language=en",
+    "check_type": "message",
+    "must_contain": "hashCode:",
+    "absence_strs": ["isSuccess:false"],
+    "fields": {
+      "hash_code": { "type": "regex", "pattern": "hashCode\\s*:\\s*\"([^\"]*)\"" },
+      "name": { "type": "regex", "pattern": "userProfile\\s*:\\s*\\{[^}]*?name\\s*:\\s*\"([^\"]*)\"" },
+      "avatar": { "type": "regex", "pattern": "profilePic\\s*:\\s*\"([^\"]*)\"" },
+      "bio": { "type": "meta", "attr": "property", "key": "og:description" },
+      "job": { "type": "regex", "pattern": "job\\s*:\\s*\"([^\"]*)\"" },
+      "nationality": { "type": "regex", "pattern": "nationality\\s*:\\s*\"([^\"]*)\"" },
+      "followers": { "type": "regex", "pattern": "followerCount\\s*:\\s*(\\d+)" },
+      "following": { "type": "regex", "pattern": "followingCount\\s*:\\s*(\\d+)" },
+      "is_creator": { "type": "regex", "pattern": "isCreator\\s*:\\s*(true|false)" },
+      "verified": { "type": "regex", "pattern": "isOfficialAccount\\s*:\\s*(true|false)" }
+    }
+  },
   "9gag.com": {
     "must_contain": "avatarUrl",
     "fields": {
