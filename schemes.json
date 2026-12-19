@@ -508,6 +508,34 @@
       "joined": { "type": "regex", "pattern": "\\\\\"created_date\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" }
     }
   },
+    "audius.co": {
+    "url_template": "https://api.audius.co/v1/users/handle/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"handle\"",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"user_id\"\\s*:\\s*(\\d+)" },
+      "encoded_id": { "type": "regex", "pattern": "\"id\"\\s*:\\s*\"([^\"]+)\"" },
+      "username": { "type": "regex", "pattern": "\"handle\"\\s*:\\s*\"([^\"]*)\"" },
+      "name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
+      "bio": { "type": "regex", "pattern": "\"bio\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
+      "avatar": { "type": "regex", "pattern": "\"profile_picture\"\\s*:\\s*\\{[^}]*?\"1000x1000\"\\s*:\\s*\"([^\"]+)\"" },
+      "location": { "type": "regex", "pattern": "\"location\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
+      "website": { "type": "regex", "pattern": "\"website\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
+      "joined": { "type": "regex", "pattern": "\"created_at\"\\s*:\\s*\"([^\"]*)\"" },
+      "updated_at": { "type": "regex", "pattern": "\"updated_at\"\\s*:\\s*\"([^\"]*)\"" },
+      "is_verified": { "type": "regex", "pattern": "\"is_verified\"\\s*:\\s*(true|false)" },
+      "is_deactivated": { "type": "regex", "pattern": "\"is_deactivated\"\\s*:\\s*(true|false)" },
+      "erc_wallet": { "type": "regex", "pattern": "\"erc_wallet\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
+      "spl_wallet": { "type": "regex", "pattern": "\"spl_wallet\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
+      "instagram": { "type": "regex", "pattern": "\"instagram_handle\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
+      "tiktok": { "type": "regex", "pattern": "\"tiktok_handle\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
+      "twitter": { "type": "regex", "pattern": "\"twitter_handle\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
+      "followers": { "type": "regex", "pattern": "\"follower_count\"\\s*:\\s*(\\d+)" },
+      "following": { "type": "regex", "pattern": "\"followee_count\"\\s*:\\s*(\\d+)" },
+      "tracks": { "type": "regex", "pattern": "\"track_count\"\\s*:\\s*(\\d+)" },
+      "playlists": { "type": "regex", "pattern": "\"playlist_count\"\\s*:\\s*(\\d+)" }
+    }
+  },
    "myminifactory.com": {
     "must_contain": "foreign_entity_type: 'profile'",
     "fields": {
