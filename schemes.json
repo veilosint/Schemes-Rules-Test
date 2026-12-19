@@ -389,6 +389,24 @@
       "gender": { "type": "regex", "pattern": "\"gender\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
+    "poshmark.com": {
+    "url_template": "https://poshmark.com/closet/{username}",
+    "check_type": "status_code",
+    "must_contain": "seller_orders_shipped",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "name": { "type": "meta", "attr": "property", "key": "og:title" },
+      "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
+      "followers": { "type": "regex", "pattern": "\"followers\"\\s*:\\s*(\\d+)" },
+      "posts": { "type": "regex", "pattern": "\"posts\"\\s*:\\s*(\\d+)" },
+      "shares": { "type": "regex", "pattern": "\"shares\"\\s*:\\s*(\\d+)" },
+      "likes": { "type": "regex", "pattern": "\"likes\"\\s*:\\s*(\\d+)" },
+      "items_sold": { "type": "regex", "pattern": "\"items_sold_display\"\\s*:\\s*\"([^\"]*)\"" },
+      "orders_shipped": { "type": "regex", "pattern": "\"seller_orders_shipped\"\\s*:\\s*(\\d+)" },
+      "five_star_ratings": { "type": "regex", "pattern": "\"seller_5_star_rating_comment_count\"\\s*:\\s*(\\d+)" },
+      "vacation_hold": { "type": "regex", "pattern": "\"vacation_hold_enabled\"\\s*:\\s*(true|false)" }
+    }
+  },
     "en.wikipedia.org": {
     "url_template": "https://en.wikipedia.org/w/api.php?action=query&format=json&list=users&ususers={username}&usprop=registration|editcount|groups|gender&formatversion=2",
     "check_type": "message",
