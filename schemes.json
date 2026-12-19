@@ -338,6 +338,28 @@
       "username": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
+  "zora.engineering": {
+    "url_template": "https://api-sdk.zora.engineering/profile?identifier={username}",
+    "check_type": "message",
+    "must_contain": "\"GraphQLAccountProfile\"",
+    "absence_strs": ["\"profile\":null"],
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\"GraphQLAccountProfile\"\\s*,\\s*\"id\"\\s*:\\s*\"([^\"]+)\"" },
+      "username": { "type": "regex", "pattern": "\"handle\"\\s*:\\s*\"([^\"]*)\"" },
+      "name": { "type": "regex", "pattern": "\"displayName\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
+      "bio": { "type": "regex", "pattern": "\"bio\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
+      "avatar": { "type": "regex", "pattern": "\"avatar\"\\s*:\\s*\\{.*?\"medium\"\\s*:\\s*\"([^\"]+)\"" },
+      "website": { "type": "regex", "pattern": "\"website\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
+      "joined": { "type": "regex", "pattern": "\"createdAt\"\\s*:\\s*\"([^\"]*)\"" },
+      "platform_blocked": { "type": "regex", "pattern": "\"platformBlocked\"\\s*:\\s*(true|false)" },
+      "wallet_address": { "type": "regex", "pattern": "\"publicWallet\"\\s*:\\s*\\{[^}]*?\"walletAddress\"\\s*:\\s*\"([^\"]+)\"" },
+      "wallet_type": { "type": "regex", "pattern": "\"publicWallet\"\\s*:\\s*\\{[^}]*?\"walletType\"\\s*:\\s*\"([^\"]+)\"" },
+      "instagram": { "type": "regex", "pattern": "\"instagram\"\\s*:\\s*\\{[^}]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "tiktok": { "type": "regex", "pattern": "\"tiktok\"\\s*:\\s*\\{[^}]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "twitter": { "type": "regex", "pattern": "\"twitter\"\\s*:\\s*\\{[^}]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "farcaster": { "type": "regex", "pattern": "\"farcaster\"\\s*:\\s*\\{[^}]*?\"username\"\\s*:\\s*\"([^\"]*)\"" }
+    }
+  },
   "calendly.com": {
     "url_template": "https://calendly.com/api/booking/profiles/{username}",
     "check_type": "status_code",
