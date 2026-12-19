@@ -702,6 +702,26 @@
       "is_banned": { "type": "regex", "pattern": "%22isBannedAccount%22%3A(true|false)" }
     }
   },
+    "mojapp.in": {
+    "url_template": "https://mojapp.in/@{username}",
+    "check_type": "status_code",
+    "must_contain": "creatorBadgeDetails",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\\\\\"h\\\\\"\\s*:\\s*\\\\\"[^\\\\\"]*\\\\\"\\s*,\\s*\\\\\"i\\\\\"\\s*:\\s*\\\\\"(\\d+)\\\\\"" },
+      "username": { "type": "regex", "pattern": "\\\\\"h\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"\\s*,\\s*\\\\\"i\\\\\"\\s*:\\s*\\\\\"\\d+\\\\\"" },
+      "name": { "type": "meta", "attr": "property", "key": "og:title" },
+      "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
+      "bio": { "type": "regex", "pattern": "\\\\\"creatorGrade\\\\\"\\s*:\\s*(?:\\\\\"[^\\\\\"]*\\\\\"|null)\\s*,\\s*\\\\\"d\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "email": { "type": "regex", "pattern": "\\\\\"email\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "gender": { "type": "regex", "pattern": "\\\\\"gender\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "instagram": { "type": "regex", "pattern": "\\\\\"igHandle\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "followers": { "type": "regex", "pattern": "\\\\\"email\\\\\"\\s*:\\s*\\\\\"[^\\\\\"]*\\\\\"\\s*,\\s*\\\\\"f\\\\\"\\s*:\\s*\\\\\"(\\d+)\\\\\"" },
+      "following": { "type": "regex", "pattern": "\\\\\"f\\\\\"\\s*:\\s*\\\\\"\\d+\\\\\"\\s*,\\s*\\\\\"fb\\\\\"\\s*:\\s*\\\\\"(\\d+)\\\\\"" },
+      "likes": { "type": "regex", "pattern": "\\\\\"likeCount\\\\\"\\s*:\\s*(\\d+)" },
+      "verified": { "type": "regex", "pattern": "\\\\\"mbv\\\\\"\\s*:\\s*(true|false)" },
+      "featured": { "type": "regex", "pattern": "\\\\\"isFeatured\\\\\"\\s*:\\s*(true|false)" }
+    }
+  },
    "pexels.com": {
     "url_template": "https://www.pexels.com/@{username}/",
     "check_type": "status_code",
