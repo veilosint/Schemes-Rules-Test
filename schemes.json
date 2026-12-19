@@ -571,6 +571,27 @@
       "recs_count": { "type": "regex", "pattern": "\"userInteractionCount\"\\s*:\\s*(\\d+)" }
     }
   },
+    "lemon8-app.com": {
+    "url_template": "https://www.lemon8-app.com/@{username}?region=us",
+    "check_type": "status_code",
+    "must_contain": "UserDetailV2",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "%22userId%22%3A%22(\\d+)%22" },
+      "username": { "type": "regex", "pattern": "%22linkName%22%3A%22([^%]*)%22" },
+      "name": { "type": "regex", "pattern": "%22nickName%22%3A%22([^%]*)%22" },
+      "bio": { "type": "regex", "pattern": "%22description%22%3A%22([^%]*)%22" },
+      "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
+      "location": { "type": "regex", "pattern": "%22location%22%3A%22([^%]*)%22" },
+      "gender": { "type": "regex", "pattern": "%22gender%22%3A(\\d+)" },
+      "followers": { "type": "regex", "pattern": "%22followerCount%22%3A(\\d+)" },
+      "following": { "type": "regex", "pattern": "%22followingCount%22%3A(\\d+)" },
+      "likes": { "type": "regex", "pattern": "%22diggCount%22%3A(\\d+)" },
+      "posts": { "type": "regex", "pattern": "%22postCount%22%3A(\\d+)" },
+      "verified": { "type": "regex", "pattern": "%22showAuthSymbol%22%3A(true|false)" },
+      "privacy_status": { "type": "regex", "pattern": "%22privacyStatus%22%3A(\\d+)" },
+      "is_banned": { "type": "regex", "pattern": "%22isBannedAccount%22%3A(true|false)" }
+    }
+  },
    "pexels.com": {
     "url_template": "https://www.pexels.com/@{username}/",
     "check_type": "status_code",
