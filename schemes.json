@@ -571,6 +571,32 @@
       "recs_count": { "type": "regex", "pattern": "\"userInteractionCount\"\\s*:\\s*(\\d+)" }
     }
   },
+   "pexels.com": {
+    "url_template": "https://www.pexels.com/@{username}/",
+    "check_type": "status_code",
+    "must_contain": "image_views_all_time",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\\\\\"id\\\\\"\\s*:\\s*(\\d+)\\s*,\\s*\\\\\"first_name\\\\\"" },
+      "username": { "type": "regex", "pattern": "\\\\\"username\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "first_name": { "type": "regex", "pattern": "\\\\\"first_name\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
+      "last_name": { "type": "regex", "pattern": "\\\\\"last_name\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
+      "bio": { "type": "regex", "pattern": "\\\\\"bio\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
+      "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
+      "instagram": { "type": "regex", "pattern": "\\\\\"instagram\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
+      "twitter": { "type": "regex", "pattern": "\\\\\"twitter\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
+      "youtube": { "type": "regex", "pattern": "\\\\\"youtube\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
+      "tiktok": { "type": "regex", "pattern": "\\\\\"tiktok\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
+      "website": { "type": "regex", "pattern": "\\\\\"website\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
+      "joined": { "type": "regex", "pattern": "\\\\\"first_uploaded_on\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
+      "last_active": { "type": "regex", "pattern": "\\\\\"last_uploaded_at\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
+      "staff": { "type": "regex", "pattern": "\\\\\"staff\\\\\"\\s*:\\s*(true|false)" },
+      "followers": { "type": "regex", "pattern": "\\\\\"followers_count\\\\\"\\s*:\\s*(\\d+)" },
+      "following": { "type": "regex", "pattern": "\\\\\"followings_count\\\\\"\\s*:\\s*(\\d+)" },
+      "total_views": { "type": "regex", "pattern": "\\\\\"image_views_all_time\\\\\"\\s*:\\s*(\\d+)" },
+      "photos_count": { "type": "regex", "pattern": "\\\\\"photos_count\\\\\"\\s*:\\s*(\\d+)" },
+      "collections_count": { "type": "regex", "pattern": "\\\\\"collections_count\\\\\"\\s*:\\s*(\\d+)" }
+    }
+  },
    "guns.lol": {
     "url_template": "https://guns.lol/{username}",
     "check_type": "status_code",
