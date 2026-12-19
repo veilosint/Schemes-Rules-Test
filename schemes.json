@@ -411,6 +411,22 @@
       "gender": { "type": "regex", "pattern": "\"gender\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
+   "whatnot.com": {
+    "url_template": "https://www.whatnot.com/user/{username}",
+    "check_type": "status_code",
+    "must_contain": "PublicUserNode",
+    "fields": {
+      "uid": { "type": "regex", "pattern": "\\\\\"__typename\\\\\"\\s*:\\s*\\\\\"PublicUserNode\\\\\"\\s*,\\s*\\\\\"id\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]+)\\\\\"" },
+      "username": { "type": "meta", "attr": "property", "key": "og:url" },
+      "name": { "type": "regex", "pattern": "\\\\\"displayName\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
+      "bio": { "type": "regex", "pattern": "\\\\\"bio\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
+      "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
+      "followers": { "type": "regex", "pattern": "\\\\\"followerCount\\\\\"\\s*:\\s*(\\d+)" },
+      "following": { "type": "regex", "pattern": "\\\\\"followingCount\\\\\"\\s*:\\s*(\\d+)" },
+      "can_go_live": { "type": "regex", "pattern": "\\\\\"canGoLive\\\\\"\\s*:\\s*(true|false)" },
+      "avg_ship_days": { "type": "regex", "pattern": "\\\\\"averageShipDays\\\\\"\\s*:\\s*(?:(\\d+(?:\\.\\d+)?)|null)" }
+    }
+  },
     "poshmark.com": {
     "url_template": "https://poshmark.com/closet/{username}",
     "check_type": "status_code",
