@@ -27,6 +27,7 @@ TEST_SITES = [
     "mojang.com",
     "mastodon.social",
     "audius.co",
+    "whatnot.com",
     "learn.microsoft.com",
 ]
 
