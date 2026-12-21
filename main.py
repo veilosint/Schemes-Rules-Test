@@ -1,151 +1,360 @@
+import asyncio
 import html as html_lib
 import json
 import re
-import traceback
-import urllib.error
-import urllib.request
-from urllib.parse import urlparse
+import time
+from pathlib import Path
+from urllib.parse import quote
+
 from bs4 import BeautifulSoup
-from fastapi import FastAPI
-from fastapi.responses import JSONResponse
+from curl_cffi.requests import AsyncSession
+from fastapi import FastAPI, Query
+from fastapi.responses import HTMLResponse, StreamingResponse
 
-app = FastAPI(title="Profile Rule Tester")
+app = FastAPI(title="Username Scheme Scanner")
 
-def load_schemes():
-    with open("schemes.json", "r", encoding="utf-8") as f:
-        return json.load(f)
+# ---------------------------------------------------------------- settings
+BASE_DIR = Path(__file__).parent
+SCHEMES_FILE = BASE_DIR / "schemes.json"   # your big file (optional)
+SCHEMES_DIR = BASE_DIR / "schemes"         # drop one .json per site in here
+CONCURRENCY = 20                           # parallel requests
+TIMEOUT = 12                               # seconds per request
+IMPERSONATE = "chrome"                     # curl_cffi TLS fingerprint
 
-def fetch_html(url: str) -> tuple[int, str]:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-            "Accept": "application/json, text/html, application/xhtml+xml, */*;q=0.8",
-        },
-    )
+# "Test set" checkbox in the UI scans only these (keys must match scheme names)
+TEST_SITES = [
+    "en.wikipedia.org",
+    "mojang.com",
+    "mastodon.social",
+    "audius.co",
+    "learn.microsoft.com",
+]
+
+# Strong Cloudflare challenge-page markers (not the harmless injected scripts)
+CF_MARKERS = (
+    "just a moment...",
+    "cf-browser-verification",
+    "attention required! | cloudflare",
+    "enable javascript and cookies to continue",
+    "_cf_chl_opt",
+)
+
+
+# ---------------------------------------------------------------- scheme loading
+def _parse_fragment(text: str) -> dict:
+    """Accepts a full JSON object OR a pasted fragment like  "site.com": {...}"""
+    text = text.strip()
     try:
-        with urllib.request.urlopen(req, timeout=10) as res:
-            return res.status, res.read().decode("utf-8", errors="ignore")
-    except urllib.error.HTTPError as e:
-        return e.code, e.read().decode("utf-8", errors="ignore")
+        obj = json.loads(text)
+    except json.JSONDecodeError:
+        obj = json.loads("{" + text.rstrip().rstrip(",") + "}")
+    if not isinstance(obj, dict):
+        raise ValueError("top level is not a JSON object")
+    return obj
 
-def get_nested_value(data: dict, path: str):
+
+def load_schemes() -> tuple[dict, list[str]]:
+    """Returns (schemes, warnings). Never raises on a bad file."""
+    schemes: dict = {}
+    warnings: list[str] = []
+    sources = []
+    if SCHEMES_FILE.exists():
+        sources.append(SCHEMES_FILE)
+    if SCHEMES_DIR.is_dir():
+        sources.extend(sorted(SCHEMES_DIR.glob("*.json")))
+
+    for path in sources:
+        try:
+            obj = _parse_fragment(path.read_text(encoding="utf-8"))
+        except Exception as e:
+            warnings.append(f"{path.name}: could not parse ({e})")
+            continue
+        # a bare block with no site name -> use the file name as the site key
+        if isinstance(obj.get("fields"), dict):
+            obj = {path.stem: obj}
+        for site, scheme in obj.items():
+            problem = validate_scheme(scheme)
+            if problem:
+                warnings.append(f"{site} ({path.name}): {problem}")
+                scheme = dict(scheme) if isinstance(scheme, dict) else {}
+                scheme["_problem"] = problem
+            schemes[site] = scheme
+    return schemes, warnings
+
+
+def validate_scheme(scheme) -> str | None:
+    if not isinstance(scheme, dict):
+        return "scheme is not an object"
+    if not isinstance(scheme.get("fields"), dict) or not scheme["fields"]:
+        return "missing 'fields'"
+    tpl = scheme.get("url_template")
+    if not tpl:
+        return "no url_template (site skipped)"
+    if "{username}" not in tpl:
+        return "url_template has no {username} (site skipped)"
+    if not re.match(r"^https?://[^/{]+/", tpl):
+        return "url_template has no '/' after the domain, looks truncated (site skipped)"
+    for name, rule in scheme["fields"].items():
+        if rule.get("type") not in ("meta", "regex", "json_script", "js_var"):
+            return f"field '{name}' has unknown type '{rule.get('type')}'"
+    return None
+
+
+def usable(scheme) -> bool:
+    return isinstance(scheme, dict) and "_problem" not in scheme and not validate_scheme(scheme)
+
+
+# ---------------------------------------------------------------- extraction
+def get_nested_value(data, path: str):
     current = data
     for part in path.split("."):
         if isinstance(current, dict) and part in current:
             current = current[part]
+        elif isinstance(current, list) and part.isdigit() and int(part) < len(current):
+            current = current[int(part)]
         else:
             return None
     return current
+
 
 def extract_js_var(html: str, var_name: str) -> dict:
     pattern = r"(?:var|let|const|window\.)\s*" + re.escape(var_name) + r"\s*=\s*\{"
     match = re.search(pattern, html)
     if not match:
         return {}
-    start_idx = match.end() - 1
     try:
-        obj, _ = json.JSONDecoder().raw_decode(html[start_idx:])
+        obj, _ = json.JSONDecoder().raw_decode(html[match.end() - 1:])
         return obj if isinstance(obj, dict) else {}
     except Exception:
         return {}
 
-@app.get("/")
-def home():
-    return {"status": "online", "docs": "Go to /docs to test URLs"}
 
-@app.get("/parse")
-def parse_profile(url: str):
+def extract_fields(scheme: dict, html: str, unescaped: str) -> dict:
+    out: dict = {}
+    soup = None
+    scripts: dict = {}
+    js_vars: dict = {}
+
+    for field, rule in scheme["fields"].items():
+        try:
+            t = rule["type"]
+            val = None
+            if t == "meta":
+                if soup is None:
+                    soup = BeautifulSoup(html, "html.parser")
+                tag = soup.find("meta", attrs={rule["attr"]: rule["key"]})
+                val = tag["content"].strip() if tag and tag.get("content") else None
+
+            elif t == "regex":
+                m = re.search(rule["pattern"], unescaped)
+                if m and m.lastindex:
+                    val = m.group(1).strip().replace("\\/", "/")
+
+            elif t == "json_script":
+                if soup is None:
+                    soup = BeautifulSoup(html, "html.parser")
+                key = rule.get("script_id") or rule.get("script_prefix", "")
+                if key not in scripts:
+                    if "script_id" in rule:
+                        tag = soup.find("script", attrs={"id": rule["script_id"]})
+                    else:
+                        tag = soup.find("script", attrs={"id": re.compile("^" + re.escape(rule["script_prefix"]))})
+                    try:
+                        scripts[key] = json.loads(tag.string) if tag and tag.string else {}
+                    except Exception:
+                        scripts[key] = {}
+                val = get_nested_value(scripts[key], rule["path"])
+
+            elif t == "js_var":
+                name = rule["var_name"]
+                if name not in js_vars:
+                    js_vars[name] = extract_js_var(html, name)
+                val = get_nested_value(js_vars[name], rule["path"])
+
+            if val not in (None, "", [], {}):
+                out[field] = val
+        except Exception:
+            continue  # one bad rule never kills the site
+    return out
+
+
+# ---------------------------------------------------------------- checking
+def build_url(template: str, username: str) -> str:
+    return template.replace("{username}", quote(username, safe="")).replace("|", "%7C")
+
+
+def detect_block(status: int, body_lower: str, headers: dict) -> str | None:
+    is_cf = (
+        headers.get("server", "").lower().startswith("cloudflare")
+        or "cf-ray" in headers
+        or "cf-mitigated" in headers
+    )
+    marker = any(m in body_lower for m in CF_MARKERS)
+    if headers.get("cf-mitigated") == "challenge" or marker:
+        return "cloudflare_challenge"
+    if status in (403, 429, 503) and is_cf:
+        return f"cloudflare_block_{status}"
+    if status == 429:
+        return "rate_limited_429"
+    if status == 403:
+        return "http_403_blocked (IP or TLS fingerprint)"
+    if status == 503:
+        return "http_503"
+    return None
+
+
+async def check_site(session, sem, site: str, scheme: dict, username: str) -> dict:
+    url = build_url(scheme["url_template"], username)
+    base = {"site": site, "url": url}
     try:
-        clean_url = url.strip()
-        if not clean_url.startswith(("http://", "https://")):
-            clean_url = "https://" + clean_url
-
-        status, html = fetch_html(clean_url)
-        unescaped_html = html_lib.unescape(html)
-        soup = BeautifulSoup(html, "html.parser")
-        schemes = load_schemes()
-        domain = urlparse(clean_url).netloc.replace("www.", "")
-
-        matched_scheme = None
-        for site_key, rules in schemes.items():
-            if site_key.lower() in domain.lower():
-                matched_scheme = (site_key, rules)
-                break
-
-        custom_data = {}
-        valid_profile = True
-        parsed_scripts = {}
-        parsed_js_vars = {}
-
-        if matched_scheme:
-            site_name, rules = matched_scheme
-            if "must_contain" in rules and rules["must_contain"] not in html and rules["must_contain"] not in unescaped_html:
-                valid_profile = False
-
-            for field_name, rule in rules.get("fields", {}).items():
-                if rule["type"] == "meta":
-                    tag = soup.find("meta", attrs={rule["attr"]: rule["key"]})
-                    custom_data[field_name] = tag["content"].strip() if tag and tag.get("content") else None
-
-                elif rule["type"] == "regex":
-                    match = re.search(rule["pattern"], unescaped_html)
-                    val = match.group(1) if (match and match.lastindex) else None
-                    custom_data[field_name] = val.strip().replace("\\/", "/") if val is not None else None
-
-                elif rule["type"] == "json_script":
-                    script_key = rule.get("script_id") or rule.get("script_prefix", "")
-                    if script_key not in parsed_scripts:
-                        if "script_id" in rule:
-                            script_tag = soup.find("script", attrs={"id": rule["script_id"]})
-                        else:
-                            script_tag = soup.find("script", attrs={"id": re.compile("^" + re.escape(rule["script_prefix"]))})
-                        parsed_scripts[script_key] = json.loads(script_tag.string) if script_tag and script_tag.string else {}
-                    custom_data[field_name] = get_nested_value(parsed_scripts[script_key], rule["path"])
-
-                elif rule["type"] == "js_var":
-                    var_name = rule["var_name"]
-                    if var_name not in parsed_js_vars:
-                        parsed_js_vars[var_name] = extract_js_var(html, var_name)
-                    custom_data[field_name] = get_nested_value(parsed_js_vars[var_name], rule["path"])
-
-        og_fallback = {}
-        for og_key in ["og:title", "og:description", "og:image", "og:url"]:
-            tag = soup.find("meta", attrs={"property": og_key})
-            if tag and tag.get("content"):
-                og_fallback[og_key] = tag["content"].strip()
-
-        lower_html = html.lower()
-        page_title = soup.title.string.strip() if soup.title and soup.title.string else None
-
-        if "cf-browser-verification" in lower_html or "just a moment..." in lower_html or "https://cloudflare.com" in lower_html:
-            diagnosis = "CLOUDFLARE_CHALLENGE (Needs Tier 2 curl_cffi+Proxy or Tier 3 Scraper API)"
-        elif status == 403:
-            diagnosis = "BLOCKED_403 (IP or TLS Fingerprint Blocked -> Test Tier 2)"
-        elif status == 429:
-            diagnosis = "RATE_LIMITED_429 (Needs Rotating Proxy)"
-        elif "enable javascript" in lower_html or (not og_fallback and not custom_data and len(html) < 5000):
-            diagnosis = "JS_REQUIRED (Look for hidden JSON API or use Tier 3 Scraper API)"
-        else:
-            diagnosis = "CLEAN_HTML (Ready for Tier 1 Free Extraction)"
-
-        return {
-            "url": clean_url,
-            "http_status": status,
-            "diagnosis": diagnosis,
-            "page_title": page_title,
-            "matched_scheme": matched_scheme[0] if matched_scheme else None,
-            "valid_profile": valid_profile,
-            "extracted": custom_data,
-            "og_fallback": og_fallback,
-        }
-
+        async with sem:
+            r = await session.get(
+                url,
+                timeout=TIMEOUT,
+                allow_redirects=True,
+                headers={"Accept": "application/json, text/html;q=0.9, */*;q=0.8"},
+            )
+        status = r.status_code
+        body = r.content.decode("utf-8", errors="ignore")
+        headers = {k.lower(): v for k, v in r.headers.items()}
     except Exception as e:
-        return JSONResponse(
-            status_code=500,
-            content={
-                "error": str(e),
-                "type": type(e).__name__,
-                "details": traceback.format_exc().splitlines()[-3:],
-            },
-        )
+        return {**base, "status": "error", "reason": f"{type(e).__name__}: {str(e)[:120]}"}
+
+    unescaped = html_lib.unescape(body)
+    must = scheme.get("must_contain")
+    has_must = (not must) or must in body or must in unescaped
+    has_absent = any(a in body or a in unescaped for a in scheme.get("absence_strs", []))
+    if scheme.get("check_type", "status_code") == "status_code":
+        status_ok = 200 <= status < 300
+    else:
+        status_ok = status < 400
+
+    if has_must and not has_absent and status_ok:
+        fields = await asyncio.to_thread(extract_fields, scheme, body, unescaped)
+        if fields:
+            return {**base, "status": "hit", "http": status, "fields": fields}
+        return {**base, "status": "found_no_metadata", "http": status,
+                "reason": "profile exists but no field matched, check the scheme"}
+
+    reason = detect_block(status, body.lower(), headers)
+    if reason:
+        return {**base, "status": "blocked", "http": status, "reason": reason}
+    return {**base, "status": "not_found", "http": status}
+
+
+def sse(event: str, data: dict) -> str:
+    return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+
+@app.get("/scan")
+async def scan(username: str = Query(..., min_length=1, max_length=64),
+               test: bool = True, sites: str = ""):
+    schemes, warnings = load_schemes()
+    username = username.strip()
+
+    if sites.strip():
+        wanted = [s.strip() for s in sites.split(",") if s.strip()]
+    elif test:
+        wanted = TEST_SITES
+    else:
+        wanted = list(schemes)
+
+    missing = [s for s in wanted if s not in schemes]
+    skipped = [s for s in wanted if s in schemes and not usable(schemes[s])]
+    run = [s for s in wanted if s in schemes and usable(schemes[s])]
+
+    async def gen():
+        t0 = time.time()
+        yield sse("start", {"total": len(run), "skipped": skipped,
+                            "unknown_sites": missing, "warnings": warnings})
+        sem = asyncio.Semaphore(CONCURRENCY)
+        tasks = []
+        try:
+            async with AsyncSession(impersonate=IMPERSONATE) as session:
+                tasks = [asyncio.create_task(check_site(session, sem, s, schemes[s], username)) for s in run]
+                for fut in asyncio.as_completed(tasks):
+                    res = await fut
+                    yield sse(res["status"], res)
+            yield sse("done", {"seconds": round(time.time() - t0, 1)})
+        finally:
+            for t in tasks:
+                t.cancel()
+
+    return StreamingResponse(gen(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+@app.get("/schemes")
+def schemes_status():
+    schemes, warnings = load_schemes()
+    return {
+        "loaded": len(schemes),
+        "usable": sum(usable(s) for s in schemes.values()),
+        "warnings": warnings,
+        "test_sites": {s: (s in schemes and usable(schemes[s])) for s in TEST_SITES},
+    }
+
+
+# ---------------------------------------------------------------- UI
+INDEX_HTML = """<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Username Scanner</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:860px;margin:24px auto;padding:0 14px;background:#0f1115;color:#e6e6e6}
+input[type=text]{padding:8px;border-radius:6px;border:1px solid #333;background:#1a1d24;color:#eee}
+button{padding:8px 16px;border:0;border-radius:6px;background:#3b82f6;color:#fff;cursor:pointer}
+.card{background:#1a1d24;border:1px solid #2a2f3a;border-radius:8px;padding:10px 14px;margin:10px 0}
+.card h3{margin:0 0 6px;font-size:16px}.card a{color:#7db3ff;word-break:break-all;font-size:12px}
+table{border-collapse:collapse;width:100%;margin-top:6px}td{border-top:1px solid #2a2f3a;padding:4px 6px;font-size:13px;vertical-align:top;word-break:break-word}
+td:first-child{color:#9aa4b5;white-space:nowrap;width:1%}
+.muted{color:#8a93a3;font-size:13px}.warn{color:#f0b429;font-size:13px}
+details{margin:10px 0}summary{cursor:pointer;color:#9aa4b5}
+</style></head><body>
+<h2>Username Scanner</h2>
+<div>
+ <input id="u" type="text" placeholder="username" size="24">
+ <button onclick="go()">Scan</button>
+ <label class="muted"><input id="test" type="checkbox" checked> test set only</label>
+ <input id="sites" type="text" placeholder="or specific sites: a.com,b.com" size="28">
+</div>
+<p id="stat" class="muted"></p><div id="warns" class="warn"></div>
+<h3>Hits</h3><div id="hits"></div>
+<details><summary id="sb">Blocked (0)</summary><div id="blocked"></div></details>
+<details><summary id="sn">Found but no metadata (0)</summary><div id="nometa"></div></details>
+<details><summary id="se">Errors (0)</summary><div id="errors"></div></details>
+<script>
+const $=id=>document.getElementById(id);let es=null,c={};
+function row(parent,text){const d=document.createElement('div');d.className='muted';d.textContent=text;parent.append(d)}
+function upd(){$('stat').textContent=`checked ${c.done}/${c.total} · ${c.hit} hits · ${c.blocked} blocked · ${c.not_found} not found`;
+ $('sb').textContent=`Blocked (${c.blocked})`;$('sn').textContent=`Found but no metadata (${c.found_no_metadata})`;$('se').textContent=`Errors (${c.error})`}
+function card(r){const d=document.createElement('div');d.className='card';
+ const h=document.createElement('h3');h.textContent=r.site;d.append(h);
+ const a=document.createElement('a');a.textContent=r.url;a.href=r.url;a.target='_blank';a.rel='noopener';d.append(a);
+ const t=document.createElement('table');
+ for(const [k,v] of Object.entries(r.fields)){const tr=t.insertRow();tr.insertCell().textContent=k;tr.insertCell().textContent=typeof v==='object'?JSON.stringify(v):v}
+ d.append(t);$('hits').append(d)}
+function go(){const u=$('u').value.trim();if(!u)return;if(es)es.close();
+ c={done:0,total:0,hit:0,blocked:0,not_found:0,found_no_metadata:0,error:0};
+ for(const id of ['hits','blocked','nometa','errors','warns'])$(id).replaceChildren();
+ const q=new URLSearchParams({username:u,test:$('test').checked,sites:$('sites').value.trim()});
+ es=new EventSource('/scan?'+q);
+ es.addEventListener('start',e=>{const s=JSON.parse(e.data);c.total=s.total;upd();
+  if(s.skipped.length)row($('warns'),'Skipped (bad/missing url_template): '+s.skipped.join(', '));
+  if(s.unknown_sites.length)row($('warns'),'Not in schemes: '+s.unknown_sites.join(', '));
+  s.warnings.forEach(w=>row($('warns'),w))});
+ for(const ev of ['hit','blocked','found_no_metadata','not_found','error']){
+  es.addEventListener(ev,e=>{const r=JSON.parse(e.data);c.done++;c[ev]++;
+   if(ev==='hit')card(r);
+   else if(ev==='blocked')row($('blocked'),`${r.site}: ${r.reason} (HTTP ${r.http})`);
+   else if(ev==='found_no_metadata')row($('nometa'),`${r.site}: ${r.url}`);
+   else if(ev==='error')row($('errors'),`${r.site}: ${r.reason}`);
+   upd()})}
+ es.addEventListener('done',e=>{es.close();$('stat').textContent+=` · done in ${JSON.parse(e.data).seconds}s`});
+ es.onerror=()=>{es.close()}}
+$('u').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+</script></body></html>"""
+
+
+@app.get("/", response_class=HTMLResponse)
+def home():
+    return INDEX_HTML
