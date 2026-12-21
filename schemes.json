@@ -830,17 +830,16 @@
     }
   },
    "guns.lol": {
-    "url_template": "https://guns.lol/{username}",
-    "check_type": "status_code",
-    "must_contain": "account_created",
-    "fields": {
-      "uid": { "type": "regex", "pattern": "\\\\\"_id\\\\\"\\s*:\\s*\\\\\"([a-f0-9]+)\\\\\"" },
-      "username": { "type": "regex", "pattern": "\\\\\"username\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "name": { "type": "regex", "pattern": "\\\\\"name\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "bio": { "type": "regex", "pattern": "\\\\\"description\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "avatar": { "type": "regex", "pattern": "\\\\\"image\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "created_at": { "type": "regex", "pattern": "\\\\\"account_created\\\\\"\\s*:\\s*(\\d+)" },
-      "verified": { "type": "regex", "pattern": "\\\\\"verified\\\\\"\\s*:\\s*(true|false)" }
+  "url_template": "https://guns.lol/{username}",
+  "check_type": "status_code",
+  "must_contain": "\"@type\":\"ProfilePage\"",
+  "fields": {
+    "name": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[^}]*?\"name\"\\s*:\\s*\"([^\"]*)\""},
+    "handle": {"type": "regex", "pattern": "\"alternateName\"\\s*:\\s*\"([^\"]*)\""},
+    "identifier": {"type": "regex", "pattern": "\"identifier\"\\s*:\\s*\"([^\"]*)\""},
+    "profile_url": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[^}]*?\"url\"\\s*:\\s*\"([^\"]*)\""},
+    "bio": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[^}]*?\"description\"\\s*:\\s*\"([^\"]*)\""},
+    "avatar": {"type": "regex", "pattern": "\"image\"\\s*:\\s*\"([^\"]*)\""} 
     }
   }
 }
