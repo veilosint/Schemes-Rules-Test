@@ -51,7 +51,7 @@
     }
   },
     "revolut.me": {
-    "url_template": "https://revolut.me{username}",
+    "url_template": "https://revolut.me/{username}",
     "check_type": "status_code",
     "must_contain": "\"username\"",
     "fields": {
