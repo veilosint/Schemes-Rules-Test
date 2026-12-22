@@ -451,6 +451,7 @@
     }
   },
    "myminifactory.com": {
+     "url_template": "https://www.myminifactory.com/users/{username}", 
     "must_contain": "foreign_entity_type: 'profile'",
     "fields": {
       "uid": { "type": "regex", "pattern": "foreign_entity_id:\\s*'(\\d+)'" },
