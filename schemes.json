@@ -379,7 +379,7 @@
     }
   },
   "coddy.tech": {
-    "url_template": "https://coddy.tech/{username}",
+    "url_template": "https://coddy.tech/user/{username}",
     "check_type": "status_code",
     "must_contain": "\"displayName\"",
     "fields": {
