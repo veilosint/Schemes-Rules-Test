@@ -291,23 +291,6 @@
       "userId": { "type": "regex", "pattern": "\"query\"\\s*:\\s*\\{\\s*\"userId\"\\s*:\\s*\"([^\"\\\\]*)\"" }
     }
   },
-  "savee.com": {
-    "url_template": "https://savee.com/{username}",
-    "check_type": "status_code",
-    "must_contain": "\"avatarURL\":\"https://savee-cdn.com",
-    "verify_field": "username",
-    "fields": {
-      "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"([^\"\\\\]*)\"" },
-      "name": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,\\s*\"name\"\\s*:\\s*(?:\"([^\"\\\\]*)\"|null)" },
-      "company": { "type": "regex", "pattern": "\"company\"\\s*:\\s*(?:\"([^\"\\\\]*)\"|null)" },
-      "instagram": { "type": "regex", "pattern": "\"instagram\"\\s*:\\s*(?:\"([^\"\\\\]*)\"|null)" },
-      "twitter": { "type": "regex", "pattern": "\"twitter\"\\s*:\\s*(?:\"([^\"\\\\]*)\"|null)" },
-      "url": { "type": "regex", "pattern": "\"twitter\"\\s*:\\s*(?:\"[^\"\\\\]*\"|null)\\s*,\\s*\"url\"\\s*:\\s*\"([^\"\\\\]*)\"" },
-      "avatarURL": { "type": "regex", "pattern": "\"avatarURL\"\\s*:\\s*(?:\"([^\"\\\\]*)\"|null)" },
-      "followingCount": { "type": "regex", "pattern": "\"followingCount\"\\s*:\\s*(\\d+)" },
-      "followersCount": { "type": "regex", "pattern": "\"followersCount\"\\s*:\\s*(\\d+)" }
-    }
-  },
     "dailykos.com": {
     "url_template": "https://www.dailykos.com/user/{username}",
     "check_type": "status_code",
@@ -321,7 +304,7 @@
   },
   "liberapay.com": {
     "url_template": "https://liberapay.com/{username}/public.json",
-     "profile_url_template": "liberapay.com/{username}",
+     "profile_url_template": "https://liberapay.com/{username}",
     "check_type": "status_code",
     "must_contain": "\"npatrons\":",
     "verify_field": "username",
