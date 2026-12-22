@@ -175,12 +175,9 @@
     "fields": {
       "uid": { "type": "regex", "pattern": "\"id\"\\s*:\\s*\"([a-f0-9]+)\"" },
       "username": { "type": "regex", "pattern": "\"slug\"\\s*:\\s*\"([^\"]*)\"" },
-      "ingame_name": { "type": "regex", "pattern": "\"ingameName\"\\s*:\\s*\"([^\"]*)\"" },
       "bio": { "type": "regex", "pattern": "\"about\"\\s*:\\s*\"([^\"]*)\"" },
       "reputation": { "type": "regex", "pattern": "\"reputation\"\\s*:\\s*(-?\\d+)" },
       "mastery_rank": { "type": "regex", "pattern": "\"masteryRank\"\\s*:\\s*(\\d+)" },
-      "role": { "type": "regex", "pattern": "\"role\"\\s*:\\s*\"([^\"]*)\"" },
-      "platform": { "type": "regex", "pattern": "\"platform\"\\s*:\\s*\"([^\"]*)\"" },
       "last_seen": { "type": "regex", "pattern": "\"lastSeen\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
@@ -197,8 +194,7 @@
       "country": { "type": "regex", "pattern": "\"country\"\\s*:\\s*\"([^\"]*)\"" },
       "joined": { "type": "regex", "pattern": "\"joinTime\"\\s*:\\s*\"([^\"]*)\"" },
       "followers": { "type": "regex", "pattern": "\"fanCnt\"\\s*:\\s*(\\d+)" },
-      "subscribers": { "type": "regex", "pattern": "\"totalCnt\"\\s*:\\s*(\\d+)" },
-      "linked_url": { "type": "regex", "pattern": "\"link\"\\s*:\\s*\\[\\s*\\{[^}]*?\"url\"\\s*:\\s*\"([^\"]*)\"" }
+      "subscribers": { "type": "regex", "pattern": "\"totalCnt\"\\s*:\\s*(\\d+)" }
     }
   },
     "topcoder.com": {
@@ -208,8 +204,6 @@
     "fields": {
       "uid": { "type": "regex", "pattern": "\"userId\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"handle\"\\s*:\\s*\"([^\"]*)\"" },
-      "first_name": { "type": "regex", "pattern": "\"firstName\"\\s*:\\s*\"([^\"]*)\"" },
-      "last_name": { "type": "regex", "pattern": "\"lastName\"\\s*:\\s*\"([^\"]*)\"" },
       "bio": { "type": "regex", "pattern": "\"description\"\\s*:\\s*\"([^\"]*)\"" },
       "avatar": { "type": "regex", "pattern": "\"photoURL\"\\s*:\\s*\"([^\"]*)\"" },
       "country": { "type": "regex", "pattern": "\"(?:homeCountryCode|competitionCountryCode)\"\\s*:\\s*\"([^\"]*)\"" },
