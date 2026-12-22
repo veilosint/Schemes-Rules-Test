@@ -416,7 +416,6 @@
      "profile_url_template": "https://sourceforge.net/u/{username}/profile/",
     "check_type": "status_code",
     "must_contain": "<title>Activity for ",
-    "verify_field": "title",
     "fields": {
       "title": { "type": "regex", "pattern": "<title>([^<]*)</title>" },
       "description": { "type": "regex", "pattern": "<description>([^<]*)</description>" },
