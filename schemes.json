@@ -410,7 +410,7 @@
     }
   },
   "geeksforgeeks.org": {
-    "url_template": "https://geeksforgeeks.org{username}/",
+    "url_template": "https://www.geeksforgeeks.org/profile/{username}",
     "must_contain": "profile_image_url",
     "fields": {
       "username": { "type": "regex", "pattern": "\\\\\"handle\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
