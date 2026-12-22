@@ -193,7 +193,6 @@
    "hackster.io": {
     "url_template": "https://hackster.io/{username}",
     "check_type": "status_code",
-    "must_contain": "\"profile\":{\"avatar_url\":",
     "verify_field": "name",
     "fields": {
       "avatar_url": { "type": "regex", "pattern": "\"profile\"\\s*:\\s*\\{\\s*\"avatar_url\"\\s*:\\s*\"([^\"\\\\]*)\"" },
