@@ -386,7 +386,7 @@
       "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^{}]*\"avatar_template\"\\s*:\\s*(?:\"([^\"\\\\]*)\"|null)" }
     }
   },
-  "TetriO": {
+  "ch.tetr.io": {
     "url_template": "https://ch.tetr.io/api/users/{username}",
     "profile_url_template": "https://ch.tetr.io/u/{username}",
     "check_type": "status_code",
