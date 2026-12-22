@@ -191,7 +191,7 @@
   },
     "topcoder.com": {
     "url_template": "https://api.topcoder.com/v6/members/{username}",
-      "profile_url_template": "https://www.topcoder.com/members/{username}",
+      "profile_url_template": "https://profiles.topcoder.com/{username}",
     "check_type": "status_code",
     "must_contain": "\"userId\"",
     "fields": {
