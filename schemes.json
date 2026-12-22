@@ -355,7 +355,7 @@
     }
   },
    "fandom.com": {
-    "url_template": "https://fandom.com{username}&usprop=registration|editcount|groups|gender&format=json",
+    "url_template": "https://fandom.com/{username}&usprop=registration|editcount|groups|gender&format=json",
     "check_type": "message",
     "must_contain": "\"userid\":",
     "absence_strs": ["\"missing\":", "\"invalid\":"],
@@ -412,7 +412,7 @@
     }
   },
   "coddy.tech": {
-    "url_template": "https://coddy.tech{username}",
+    "url_template": "https://coddy.tech/{username}",
     "check_type": "status_code",
     "must_contain": "\"displayName\"",
     "fields": {
