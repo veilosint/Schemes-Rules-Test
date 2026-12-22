@@ -247,7 +247,7 @@
       "followers_count": { "type": "regex", "pattern": "\"raw\"\\s*:\\s*\\{[^{}]*\"followers_count\"\\s*:\\s*(\\d+)" },
       "connections_count": { "type": "regex", "pattern": "\"raw\"\\s*:\\s*\\{[^{}]*\"connections_count\"\\s*:\\s*(\\d+)" },
       "following_count": { "type": "regex", "pattern": "\"raw\"\\s*:\\s*\\{[^{}]*\"following_count\"\\s*:\\s*(\\d+)" },
-      "about_myself": { "type": "regex", "pattern": "\"raw\"\\s*:\\s*\\{[^{}]*\"about_myself\"\\s*:\\s*\"([^\"\\\\]*)\"" },
+      "about_myself": { "type": "regex", "pattern": "\"raw\"\\s*:\\s*\\{[^{}]*\"about_myself\"\\s*:\\s*\"([^\"\\\\]*)\"" }
     }
   },
     "rive.app": {
