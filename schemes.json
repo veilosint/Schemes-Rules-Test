@@ -54,18 +54,6 @@
       "private": { "type": "regex", "pattern": "\"private\"\\s*:\\s*(true|false)" }
     }
   },
-    "revolut.me": {
-    "url_template": "https://revolut.me/{username}",
-    "check_type": "status_code",
-    "must_contain": "\"username\"",
-    "fields": {
-      "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"([^\"]*)\"" },
-      "first_name": { "type": "regex", "pattern": "\"firstName\"\\s*:\\s*\"([^\"]*)\"" },
-      "last_name": { "type": "regex", "pattern": "\"lastName\"\\s*:\\s*\"([^\"]*)\"" },
-      "country": { "type": "regex", "pattern": "\"country\"\\s*:\\s*\"([^\"]*)\"" },
-      "currency": { "type": "regex", "pattern": "\"baseCurrency\"\\s*:\\s*\"([^\"]*)\"" }
-    }
-  },
     "discords.com": {
     "url_template": "https://discords.com/api-v2/bio/details/{username}",
     "check_type": "status_code",
@@ -232,10 +220,7 @@
       "avatar": { "type": "regex", "pattern": "\"profilePicture\"\\s*:\\s*\"([^\"]*)\"" },
       "joined": { "type": "regex", "pattern": "\"createdAt\"\\s*:\\s*(\\d+)" },
       "updated_at": { "type": "regex", "pattern": "\"updatedAt\"\\s*:\\s*(\\d+)" },
-      "xp": { "type": "regex", "pattern": "\"xp\"\\s*:\\s*(\\d+)" },
-      "twitter": { "type": "regex", "pattern": "\"twitter\"\\s*:\\s*\\{\"value\"\\s*:\\s*\"([^\"]*)\"" },
-      "github": { "type": "regex", "pattern": "\"github\"\\s*:\\s*\\{\"value\"\\s*:\\s*\"([^\"]*)\"" },
-      "linkedin": { "type": "regex", "pattern": "\"linkedin\"\\s*:\\s*\\{\"value\"\\s*:\\s*\"([^\"]*)\"" }
+      "xp": { "type": "regex", "pattern": "\"xp\"\\s*:\\s*(\\d+)" }
     }
   },
     "niftygateway.com": {
