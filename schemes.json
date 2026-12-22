@@ -414,8 +414,6 @@
   "check_type": "status_code",
   "must_contain": "\\\"follower_count\\\":",
   "fields": {
-    "handle": {"type": "regex", "pattern": "\\\\\"handle\\\\\":\\\\\"([^\"\\\\]*)\\\\\""},
-    "name": {"type": "regex", "pattern": "\\\\\"handle\\\\\":\\\\\"[^\"\\\\]*\\\\\",\\\\\"name\\\\\":\\\\\"([^\"\\\\]*)\\\\\""},
     "bio": {"type": "regex", "pattern": "\\\\\"bio\\\\\":\\\\\"([^\"\\\\]*)\\\\\""},
     "phone": {"type": "regex", "pattern": "\\\\\"phone\\\\\":\\\\\"([^\"\\\\]*)\\\\\""},
     "email": {"type": "regex", "pattern": "\\\\\"email\\\\\":\\\\\"([^\"\\\\]*)\\\\\""},
