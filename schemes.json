@@ -427,6 +427,7 @@
     }
   },
    "plurk.com": {
+     "url_template": "https://www.plurk.com/{username}",
     "must_contain": "page_user",
     "fields": {
       "uid": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.id" },
@@ -442,6 +443,7 @@
     }
   },
   "geeksforgeeks.org": {
+    "url_template": "https://geeksforgeeks.org{username}/",
     "must_contain": "profile_image_url",
     "fields": {
       "username": { "type": "regex", "pattern": "\\\\\"handle\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
@@ -500,7 +502,6 @@
       "hash_code": { "type": "regex", "pattern": "hashCode\\s*:\\s*\"([^\"]*)\"" },
       "name": { "type": "regex", "pattern": "userProfile\\s*:\\s*\\{[^}]*?name\\s*:\\s*\"([^\"]*)\"" },
       "avatar": { "type": "regex", "pattern": "profilePic\\s*:\\s*\"([^\"]*)\"" },
-      "bio": { "type": "meta", "attr": "property", "key": "og:description" },
       "nationality": { "type": "regex", "pattern": "nationality\\s*:\\s*\"([^\"]*)\"" },
       "followers": { "type": "regex", "pattern": "followerCount\\s*:\\s*(\\d+)" },
       "following": { "type": "regex", "pattern": "followingCount\\s*:\\s*(\\d+)" },
@@ -508,6 +509,7 @@
     }
   },
   "9gag.com": {
+    "url_template": "https://9gag.com/u/{username}",
     "must_contain": "avatarUrl",
     "fields": {
       "uid": { "type": "regex", "pattern": "\\\\\"userId\\\\\"\\s*:\\s*\\\\\"(\\d+)\\\\\"" },
@@ -519,6 +521,7 @@
     }
   },
    "poe.com": {
+     "url_template": "https://poe.com/{username}", 
     "must_contain": "\"__isNode\":\"PoeUser\"",
     "fields": {
       "uid": { "type": "regex", "pattern": "\"uid\"\\s*:\\s*(\\d+)" },
@@ -586,6 +589,7 @@
     }
   },
   "redbubble.com": {
+    "url_template": "https://www.redbubble.com/people/{username}/shop",
     "must_contain": "\"artistInfo\"",
     "fields": {
       "uid": { "type": "regex", "pattern": "\"artistInfo\"\\s*:\\s*\\{\"id\"\\s*:\\s*(\\d+)" },
@@ -599,6 +603,7 @@
     }
   },
   "medal.tv": {
+    "url_template": "https://medal.tv/u/{username}",
     "must_contain": "displayName",
     "fields": {
       "display_name": { "type": "regex", "pattern": "\\\\\"displayName\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
@@ -622,6 +627,7 @@
     }
   },
   "musicboard.app": {
+    "url_template": "https://musicboard.app/{username}",
     "must_contain": "cdjs-",
     "fields": {
       "id": { "type": "json_script", "script_prefix": "cdjs-", "path": "id" },
