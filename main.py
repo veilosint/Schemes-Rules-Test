@@ -50,7 +50,6 @@ TEST_SITES = [
     "mastodon.social",
     "medal.tv",
     "clubhouse.com",
-    "medal.tv",
     "musicboard.app",
     "lemon8-app.com",
     "guns.lol",
