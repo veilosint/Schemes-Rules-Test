@@ -742,7 +742,7 @@
       "followers": { "type": "regex", "pattern": "\\\\\"followers_count\\\\\"\\s*:\\s*(\\d+)" },
       "following": { "type": "regex", "pattern": "\\\\\"followings_count\\\\\"\\s*:\\s*(\\d+)" },
       "total_views": { "type": "regex", "pattern": "\\\\\"image_views_all_time\\\\\"\\s*:\\s*(\\d+)" },
-      "photos_count": { "type": "regex", "pattern": "\\\\\"photos_count\\\\\"\\s*:\\s*(\\d+)" },
+      "photos_count": { "type": "regex", "pattern": "\\\\\"photos_count\\\\\"\\s*:\\s*(\\d+)" }
     }
   },
    "guns.lol": {
