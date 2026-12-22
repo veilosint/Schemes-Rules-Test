@@ -89,7 +89,6 @@
       "birthday": { "type": "regex", "pattern": "\"birthday\"\\s*:\\s*\"([^\"]*)\"" },
       "upvotes": { "type": "regex", "pattern": "\"upvoteCount\"\\s*:\\s*(\\d+)" },
       "premium": { "type": "regex", "pattern": "\"premium\"\\s*:\\s*(true|false)" },
-      "socials": { "type": "regex", "pattern": "\"socials\"\\s*:\\s*(\\{[^}]*\\})" }
     }
   },
    "mixlr.com": {
