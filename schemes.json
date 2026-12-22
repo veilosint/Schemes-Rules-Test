@@ -558,7 +558,7 @@
       "uid": { "type": "regex", "pattern": "^\\{\"id\"\\s*:\\s*\"(\\d+)\"" },
       "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"([^\"]*)\"" },
       "name": { "type": "regex", "pattern": "\"display_name\"\\s*:\\s*\"([^\"]*)\"" },
-      "bio": { "type": "regex", "pattern": "\"note\"\\s*:\\s*\"((?:\\\\.|[^\"])*)\"" },
+      "bio": { "type": "regex", "pattern": "\"note\"\\s*:\\s*\"((?:\\\\.|[^\"])*)\"" "strip_html": true}, },
       "profile_url": { "type": "regex", "pattern": "\"url\"\\s*:\\s*\"([^\"]*)\"" },
       "avatar": { "type": "regex", "pattern": "\"avatar_static\"\\s*:\\s*\"([^\"]*)\"" },
       "cover_photo": { "type": "regex", "pattern": "\"header_static\"\\s*:\\s*\"([^\"]*)\"" },
