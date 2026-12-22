@@ -354,7 +354,6 @@
     "check_type": "status_code",
     "must_contain": "seller_orders_shipped",
     "fields": {
-      "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"([^\"]*)\"" },
       "name": { "type": "meta", "attr": "property", "key": "og:title" },
       "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
       "followers": { "type": "regex", "pattern": "\"followers\"\\s*:\\s*(\\d+)" },
