@@ -582,7 +582,6 @@
       "bio": { "type": "regex", "pattern": "\\\\\"bio\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
       "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
       "language": { "type": "regex", "pattern": "\\\\\"language\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "status": { "type": "regex", "pattern": "\\\\\"status\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
       "instagram": { "type": "regex", "pattern": "\\\\\"snsType\\\\\"\\s*:\\s*\\\\\"INSTAGRAM\\\\\"\\s*,\\s*\\\\\"linkUrl\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
       "twitter": { "type": "regex", "pattern": "\\\\\"snsType\\\\\"\\s*:\\s*\\\\\"TWITTER\\\\\"\\s*,\\s*\\\\\"linkUrl\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" }
     }
@@ -642,7 +641,7 @@
     }
   },
    "justpaste.it": {
-    "url_template": "https://justpaste.it{username}",
+    "url_template": "https://justpaste.it/{username}",
     "check_type": "status_code",
     "must_contain": "window.showPremiumUser",
     "fields": {
