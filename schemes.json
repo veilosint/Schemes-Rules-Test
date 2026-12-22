@@ -264,7 +264,7 @@
       "twitter": { "type": "regex", "pattern": "\"social\"\\s*:\\s*\\{[^{}]*\"twitter\"\\s*:\\s*(?:\"([^\"\\\\]*)\"|null)" },
       "instagram": { "type": "regex", "pattern": "\"social\"\\s*:\\s*\\{[^{}]*\"instagram\"\\s*:\\s*(?:\"([^\"\\\\]*)\"|null)" },
       "github": { "type": "regex", "pattern": "\"social\"\\s*:\\s*\\{[^{}]*\"github\"\\s*:\\s*(?:\"([^\"\\\\]*)\"|null)" },
-      "linkedin": { "type": "regex", "pattern": "\"social\"\\s*:\\s*\\{[^{}]*\"linkedin\"\\s*:\\s*(?:\"([^\"\\\\]*)\"|null)" },
+      "linkedin": { "type": "regex", "pattern": "\"social\"\\s*:\\s*\\{[^{}]*\"linkedin\"\\s*:\\s*(?:\"([^\"\\\\]*)\"|null)" }
     }
   },
     "gofundme.com": {
@@ -277,7 +277,7 @@
       "bio": { "type": "regex", "pattern": "\"initialProfile\"\\s*:\\s*\\{[^{}]*\"bio\"\\s*:\\s*\"([^\"\\\\]*)\"" },
       "status": { "type": "regex", "pattern": "\"backgroundImageUrl\"\\s*:\\s*(?:\"[^\"\\\\]*\"|null)\\s*,\\s*\"status\"\\s*:\\s*\"([^\"\\\\]*)\"" },
       "followerCount": { "type": "regex", "pattern": "\"followerCount\"\\s*:\\s*(\\d+)" },
-      "followingCount": { "type": "regex", "pattern": "\"followingCount\"\\s*:\\s*(\\d+)" },
+      "followingCount": { "type": "regex", "pattern": "\"followingCount\"\\s*:\\s*(\\d+)" }
     }
   },
   "daily.dev": {
@@ -384,7 +384,7 @@
     "fields": {
       "id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{\\s*\"id\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^{}]*\"username\"\\s*:\\s*\"([^\"\\\\]*)\"" },
-      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^{}]*\"avatar_template\"\\s*:\\s*(?:\"([^\"\\\\]*)\"|null)" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^{}]*\"avatar_template\"\\s*:\\s*(?:\"([^\"\\\\]*)\"|null)" }
     }
   },
   "TetriO": {
