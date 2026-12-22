@@ -638,7 +638,7 @@
     }
   },
    "justpaste.it": {
-    "url_template": "https://justpaste.it/{username}",
+    "url_template": "https://justpaste.it/u/{username}",
     "check_type": "status_code",
     "must_contain": "window.showPremiumUser",
     "fields": {
