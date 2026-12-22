@@ -14,8 +14,6 @@
     "avatar": {"type": "regex", "pattern": "\"images\"\\s*:\\s*\\[\\s*\\{\\s*\"url\"\\s*:\\s*\"([^\"]*)\""},
     "profile_url": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"ProfilePage\"\\s*,\\s*\"url\"\\s*:\\s*\"([^\"]*)\""},
     "display_name": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"\\s*,\\s*\"name\"\\s*:\\s*\"([^\"]*)\""},
-    "job_title": {"type": "regex", "pattern": "\"jobTitle\"\\s*:\\s*\"([^\"]*)\""},
-    "interests": {"type": "regex", "pattern": "\"knowsAbout\"\\s*:\\s*\\[([^\\]]*)\\]"}
     }
   },
     "learn.microsoft.com": {
