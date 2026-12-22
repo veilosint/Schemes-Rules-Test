@@ -161,13 +161,11 @@
       "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"([^\"]*)\"" },
       "name": { "type": "regex", "pattern": "\"realName\"\\s*:\\s*\"([^\"]*)\"" },
       "country": { "type": "regex", "pattern": "\"country\"\\s*:\\s*\"([^\"]*)\"" },
-      "city": { "type": "regex", "pattern": "\"city\"\\s*:\\s*\"([^\"]*)\"" },
       "gender": { "type": "regex", "pattern": "\"gender\"\\s*:\\s*\"([^\"]*)\"" },
       "followers": { "type": "regex", "pattern": "\"followersCount\"\\s*:\\s*(\\d+)" },
       "following": { "type": "regex", "pattern": "\"followingCount\"\\s*:\\s*(\\d+)" },
       "joined": { "type": "regex", "pattern": "\"createdDate\"\\s*:\\s*(\\d+)" },
-      "last_login": { "type": "regex", "pattern": "\"lastLogin\"\\s*:\\s*(\\d+)" },
-      "last_modified": { "type": "regex", "pattern": "\"lastModified\"\\s*:\\s*(\\d+)" }
+      "last_login": { "type": "regex", "pattern": "\"lastLogin\"\\s*:\\s*(\\d+)" }
     }
   },
     "warframe.market": {
@@ -182,9 +180,7 @@
       "reputation": { "type": "regex", "pattern": "\"reputation\"\\s*:\\s*(-?\\d+)" },
       "mastery_rank": { "type": "regex", "pattern": "\"masteryRank\"\\s*:\\s*(\\d+)" },
       "role": { "type": "regex", "pattern": "\"role\"\\s*:\\s*\"([^\"]*)\"" },
-      "tier": { "type": "regex", "pattern": "\"tier\"\\s*:\\s*\"([^\"]*)\"" },
       "platform": { "type": "regex", "pattern": "\"platform\"\\s*:\\s*\"([^\"]*)\"" },
-      "locale": { "type": "regex", "pattern": "\"locale\"\\s*:\\s*\"([^\"]*)\"" },
       "last_seen": { "type": "regex", "pattern": "\"lastSeen\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
@@ -196,12 +192,10 @@
       "uid": { "type": "regex", "pattern": "\"stationNo\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"userId\"\\s*:\\s*\"([^\"]*)\"" },
       "name": { "type": "regex", "pattern": "\"userNick\"\\s*:\\s*\"([^\"]*)\"" },
-      "station_name": { "type": "regex", "pattern": "\"stationName\"\\s*:\\s*\"([^\"]*)\"" },
       "bio": { "type": "regex", "pattern": "\"stationTitle\"\\s*:\\s*\"([^\"]*)\"" },
       "avatar": { "type": "regex", "pattern": "\"profileImage\"\\s*:\\s*\"([^\"]*)\"" },
       "country": { "type": "regex", "pattern": "\"country\"\\s*:\\s*\"([^\"]*)\"" },
       "joined": { "type": "regex", "pattern": "\"joinTime\"\\s*:\\s*\"([^\"]*)\"" },
-      "broad_time_sec": { "type": "regex", "pattern": "\"totalBroadTime\"\\s*:\\s*(\\d+)" },
       "followers": { "type": "regex", "pattern": "\"fanCnt\"\\s*:\\s*(\\d+)" },
       "subscribers": { "type": "regex", "pattern": "\"totalCnt\"\\s*:\\s*(\\d+)" },
       "linked_url": { "type": "regex", "pattern": "\"link\"\\s*:\\s*\\[\\s*\\{[^}]*?\"url\"\\s*:\\s*\"([^\"]*)\"" }
@@ -218,7 +212,6 @@
       "last_name": { "type": "regex", "pattern": "\"lastName\"\\s*:\\s*\"([^\"]*)\"" },
       "bio": { "type": "regex", "pattern": "\"description\"\\s*:\\s*\"([^\"]*)\"" },
       "avatar": { "type": "regex", "pattern": "\"photoURL\"\\s*:\\s*\"([^\"]*)\"" },
-      "city": { "type": "regex", "pattern": "\"city\"\\s*:\\s*\"([^\"]*)\"" },
       "country": { "type": "regex", "pattern": "\"(?:homeCountryCode|competitionCountryCode)\"\\s*:\\s*\"([^\"]*)\"" },
       "verified": { "type": "regex", "pattern": "\"verified\"\\s*:\\s*(true|false)" },
       "max_rating": { "type": "regex", "pattern": "\"rating\"\\s*:\\s*(\\d+)" },
@@ -235,12 +228,9 @@
       "username": { "type": "regex", "pattern": "\"data\"\\s*:\\s*\\{\\s*\"name\"\\s*:\\s*\"([^\"]*)\"" },
       "joined": { "type": "regex", "pattern": "\"addedAt\"\\s*:\\s*(\\d+)" },
       "completed_tests": { "type": "regex", "pattern": "\"completedTests\"\\s*:\\s*(\\d+)" },
-      "started_tests": { "type": "regex", "pattern": "\"startedTests\"\\s*:\\s*(\\d+)" },
       "time_typing_sec": { "type": "regex", "pattern": "\"timeTyping\"\\s*:\\s*([\\d.]+)" },
       "xp": { "type": "regex", "pattern": "\"xp\"\\s*:\\s*(\\d+)" },
-      "streak": { "type": "regex", "pattern": "\"streak\"\\s*:\\s*(\\d+)" },
-      "max_streak": { "type": "regex", "pattern": "\"maxStreak\"\\s*:\\s*(\\d+)" },
-      "is_premium": { "type": "regex", "pattern": "\"isPremium\"\\s*:\\s*(true|false)" }
+      "streak": { "type": "regex", "pattern": "\"streak\"\\s*:\\s*(\\d+)" }
     }
   },
     "w3spaces.com": {
@@ -256,7 +246,6 @@
       "joined": { "type": "regex", "pattern": "\"createdAt\"\\s*:\\s*(\\d+)" },
       "updated_at": { "type": "regex", "pattern": "\"updatedAt\"\\s*:\\s*(\\d+)" },
       "xp": { "type": "regex", "pattern": "\"xp\"\\s*:\\s*(\\d+)" },
-      "plan": { "type": "regex", "pattern": "\"subscriptionLevel\"\\s*:\\s*\"([^\"]*)\"" },
       "twitter": { "type": "regex", "pattern": "\"twitter\"\\s*:\\s*\\{\"value\"\\s*:\\s*\"([^\"]*)\"" },
       "github": { "type": "regex", "pattern": "\"github\"\\s*:\\s*\\{\"value\"\\s*:\\s*\"([^\"]*)\"" },
       "linkedin": { "type": "regex", "pattern": "\"linkedin\"\\s*:\\s*\\{\"value\"\\s*:\\s*\"([^\"]*)\"" }
@@ -274,8 +263,7 @@
       "name": { "type": "regex", "pattern": "\"userProfileAndNifties\"\\s*:\\s*\\{[^}]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
       "bio": { "type": "regex", "pattern": "\"bio\"\\s*:\\s*\"([^\"]*)\"" },
       "avatar": { "type": "regex", "pattern": "\"profile_pic_url\"\\s*:\\s*\"([^\"]*)\"" },
-      "nifties_count": { "type": "regex", "pattern": "\"total_results\"\\s*:\\s*(\\d+)" },
-      "can_create_stores": { "type": "regex", "pattern": "\"userCanCreateNiftyStores\"\\s*:\\s*(true|false)" }
+      "nifties_count": { "type": "regex", "pattern": "\"total_results\"\\s*:\\s*(\\d+)" }
     }
   },
     "boosty.to": {
@@ -286,7 +274,6 @@
       "uid": { "type": "regex", "pattern": "\"owner\"\\s*:\\s*\\{[^}]*?\"id\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"blogUrl\"\\s*:\\s*\"([^\"]*)\"" },
       "name": { "type": "regex", "pattern": "\"owner\"\\s*:\\s*\\{[^}]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
-      "title": { "type": "regex", "pattern": "\"title\"\\s*:\\s*\"([^\"]*)\"" },
       "avatar": { "type": "regex", "pattern": "\"owner\"\\s*:\\s*\\{[^}]*?\"avatarUrl\"\\s*:\\s*\"([^\"]*)\"" },
       "cover_photo": { "type": "regex", "pattern": "\"coverUrl\"\\s*:\\s*\"([^\"]*)\"" },
       "subscribers": { "type": "regex", "pattern": "\"subscribers\"\\s*:\\s*(\\d+)" },
@@ -306,8 +293,7 @@
       "username": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"([^\"]*)\"" },
       "name": { "type": "regex", "pattern": "\"real_name\"\\s*:\\s*\"([^\"]*)\"" },
       "avatar": { "type": "regex", "pattern": "\"avatar_url\"\\s*:\\s*\"([^\"]*)\"" },
-      "joined": { "type": "regex", "pattern": "\"regist_at\"\\s*:\\s*(\\d+)" },
-      "is_teacher": { "type": "regex", "pattern": "\"teacher\"\\s*:\\s*(true|false)" }
+      "joined": { "type": "regex", "pattern": "\"regist_at\"\\s*:\\s*(\\d+)" }
     }
   },
    "picsart.com": {
@@ -322,12 +308,7 @@
       "avatar": { "type": "regex", "pattern": "\"photo\"\\s*:\\s*\"([^\"]*)\"" },
       "followers": { "type": "regex", "pattern": "\"followers_count\"\\s*:\\s*(\\d+)" },
       "following": { "type": "regex", "pattern": "\"following_count\"\\s*:\\s*(\\d+)" },
-      "likes": { "type": "regex", "pattern": "\"likes_count\"\\s*:\\s*(\\d+)" },
-      "photos": { "type": "regex", "pattern": "\"photos_count\"\\s*:\\s*(\\d+)" },
-      "stickers": { "type": "regex", "pattern": "\"stickers_count\"\\s*:\\s*(\\d+)" },
-      "videos": { "type": "regex", "pattern": "\"video_count\"\\s*:\\s*(\\d+)" },
-      "verified": { "type": "regex", "pattern": "\"is_verified\"\\s*:\\s*(true|false)" },
-      "plan": { "type": "regex", "pattern": "\"tier_id\"\\s*:\\s*\"([^\"]*)\"" }
+      "likes": { "type": "regex", "pattern": "\"likes_count\"\\s*:\\s*(\\d+)" }
     }
   },
    "mojang.com": {
@@ -350,15 +331,11 @@
       "name": { "type": "regex", "pattern": "\"displayName\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
       "bio": { "type": "regex", "pattern": "\"bio\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
       "avatar": { "type": "regex", "pattern": "\"avatar\"\\s*:\\s*\\{.*?\"medium\"\\s*:\\s*\"([^\"]+)\"" },
-      "website": { "type": "regex", "pattern": "\"website\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
       "joined": { "type": "regex", "pattern": "\"createdAt\"\\s*:\\s*\"([^\"]*)\"" },
-      "platform_blocked": { "type": "regex", "pattern": "\"platformBlocked\"\\s*:\\s*(true|false)" },
       "wallet_address": { "type": "regex", "pattern": "\"publicWallet\"\\s*:\\s*\\{[^}]*?\"walletAddress\"\\s*:\\s*\"([^\"]+)\"" },
-      "wallet_type": { "type": "regex", "pattern": "\"publicWallet\"\\s*:\\s*\\{[^}]*?\"walletType\"\\s*:\\s*\"([^\"]+)\"" },
       "instagram": { "type": "regex", "pattern": "\"instagram\"\\s*:\\s*\\{[^}]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
       "tiktok": { "type": "regex", "pattern": "\"tiktok\"\\s*:\\s*\\{[^}]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
-      "twitter": { "type": "regex", "pattern": "\"twitter\"\\s*:\\s*\\{[^}]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
-      "farcaster": { "type": "regex", "pattern": "\"farcaster\"\\s*:\\s*\\{[^}]*?\"username\"\\s*:\\s*\"([^\"]*)\"" }
+      "twitter": { "type": "regex", "pattern": "\"twitter\"\\s*:\\s*\\{[^}]*?\"username\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
   "calendly.com": {
@@ -368,14 +345,11 @@
     "fields": {
       "profile_id": { "type": "regex", "pattern": "^\\{\"id\"\\s*:\\s*(\\d+)" },
       "uid": { "type": "regex", "pattern": "\"owning_user\"\\s*:\\s*\\{\"id\"\\s*:\\s*(\\d+)" },
-      "uuid": { "type": "regex", "pattern": "\"owning_user\"\\s*:\\s*\\{[^}]*?\"uuid\"\\s*:\\s*\"([^\"]+)\"" },
       "username": { "type": "regex", "pattern": "\"slug\"\\s*:\\s*\"([^\"]*)\"" },
       "name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"([^\"]*)\"" },
       "bio": { "type": "regex", "pattern": "\"description\"\\s*:\\s*\"([^\"]*)\"" },
       "avatar": { "type": "regex", "pattern": "\"avatar_url\"\\s*:\\s*\"([^\"]*)\"" },
-      "timezone": { "type": "regex", "pattern": "\"timezone\"\\s*:\\s*\"([^\"]*)\"" },
-      "locale": { "type": "regex", "pattern": "\"locale\"\\s*:\\s*\"([^\"]*)\"" },
-      "owner_type": { "type": "regex", "pattern": "\"owner_type\"\\s*:\\s*\"([^\"]*)\"" }
+      "timezone": { "type": "regex", "pattern": "\"timezone\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
    "stats.fm": {
@@ -390,13 +364,7 @@
       "bio": { "type": "regex", "pattern": "\"bio\"\\s*:\\s*\"([^\"]*)\"" },
       "pronouns": { "type": "regex", "pattern": "\"pronouns\"\\s*:\\s*\"([^\"]*)\"" },
       "timezone": { "type": "regex", "pattern": "\"timezone\"\\s*:\\s*\"([^\"]*)\"" },
-      "joined": { "type": "regex", "pattern": "\"createdAt\"\\s*:\\s*\"([^\"]*)\"" },
-      "is_plus": { "type": "regex", "pattern": "\"isPlus\"\\s*:\\s*(true|false)" },
-      "is_pro": { "type": "regex", "pattern": "\"isPro\"\\s*:\\s*(true|false)" },
-      "spotify_id": { "type": "regex", "pattern": "\"platformUserId\"\\s*:\\s*\"([^\"]*)\"" },
-      "spotify_name": { "type": "regex", "pattern": "\"spotifyAuth\"\\s*:\\s*\\{[^}]*?\"displayName\"\\s*:\\s*\"([^\"]*)\"" },
-      "spotify_avatar": { "type": "regex", "pattern": "\"spotifyAuth\"\\s*:\\s*\\{[^}]*?\"image\"\\s*:\\s*\"([^\"]*)\"" },
-      "spotify_plan": { "type": "regex", "pattern": "\"spotifyAuth\"\\s*:\\s*\\{[^}]*?\"product\"\\s*:\\s*\"([^\"]*)\"" }
+      "joined": { "type": "regex", "pattern": "\"createdAt\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
    "fandom.com": {
@@ -423,9 +391,7 @@
       "bio": { "type": "regex", "pattern": "\\\\\"bio\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
       "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
       "followers": { "type": "regex", "pattern": "\\\\\"followerCount\\\\\"\\s*:\\s*(\\d+)" },
-      "following": { "type": "regex", "pattern": "\\\\\"followingCount\\\\\"\\s*:\\s*(\\d+)" },
-      "can_go_live": { "type": "regex", "pattern": "\\\\\"canGoLive\\\\\"\\s*:\\s*(true|false)" },
-      "avg_ship_days": { "type": "regex", "pattern": "\\\\\"averageShipDays\\\\\"\\s*:\\s*(?:(\\d+(?:\\.\\d+)?)|null)" }
+      "following": { "type": "regex", "pattern": "\\\\\"followingCount\\\\\"\\s*:\\s*(\\d+)" }
     }
   },
     "poshmark.com": {
@@ -442,8 +408,7 @@
       "likes": { "type": "regex", "pattern": "\"likes\"\\s*:\\s*(\\d+)" },
       "items_sold": { "type": "regex", "pattern": "\"items_sold_display\"\\s*:\\s*\"([^\"]*)\"" },
       "orders_shipped": { "type": "regex", "pattern": "\"seller_orders_shipped\"\\s*:\\s*(\\d+)" },
-      "five_star_ratings": { "type": "regex", "pattern": "\"seller_5_star_rating_comment_count\"\\s*:\\s*(\\d+)" },
-      "vacation_hold": { "type": "regex", "pattern": "\"vacation_hold_enabled\"\\s*:\\s*(true|false)" }
+      "five_star_ratings": { "type": "regex", "pattern": "\"seller_5_star_rating_comment_count\"\\s*:\\s*(\\d+)" }
     }
   },
     "en.wikipedia.org": {
@@ -479,7 +444,6 @@
     "fields": {
       "uid": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.id" },
       "username": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.nick_name" },
-      "display_name": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.display_name" },
       "full_name": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.full_name" },
       "bio": { "type": "meta", "attr": "property", "key": "og:description" },
       "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
@@ -487,8 +451,6 @@
       "timezone": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.timezone" },
       "karma": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.karma" },
       "verified": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.verified_account" },
-      "premium": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.premium" },
-      "relationship": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.relationship" },
       "gender": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.gender" }
     }
   },
@@ -498,11 +460,8 @@
       "username": { "type": "regex", "pattern": "\\\\\"handle\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
       "name": { "type": "regex", "pattern": "\\\\\"name\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
       "bio": { "type": "regex", "pattern": "\\\\\"bio\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "headline": { "type": "regex", "pattern": "\\\\\"headline\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
       "avatar": { "type": "regex", "pattern": "\\\\\"profile_image_url\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
       "linkedin": { "type": "regex", "pattern": "\\\\\"linkedin_link\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "institution": { "type": "regex", "pattern": "\\\\\"institution\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "graduation_year": { "type": "regex", "pattern": "\\\\\"graduationYear\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
       "followers": { "type": "regex", "pattern": "\\\\\"follower_count\\\\\"\\s*:\\s*(\\d+)" },
       "following": { "type": "regex", "pattern": "\\\\\"following_count\\\\\"\\s*:\\s*(\\d+)" },
       "posts": { "type": "regex", "pattern": "\\\\\"post_count\\\\\"\\s*:\\s*(\\d+)" },
@@ -515,26 +474,21 @@
     "must_contain": "\"handle\"",
     "fields": {
       "uid": { "type": "regex", "pattern": "\"user_id\"\\s*:\\s*(\\d+)" },
-      "encoded_id": { "type": "regex", "pattern": "\"id\"\\s*:\\s*\"([^\"]+)\"" },
       "username": { "type": "regex", "pattern": "\"handle\"\\s*:\\s*\"([^\"]*)\"" },
       "name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
       "bio": { "type": "regex", "pattern": "\"bio\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
       "avatar": { "type": "regex", "pattern": "\"profile_picture\"\\s*:\\s*\\{[^}]*?\"1000x1000\"\\s*:\\s*\"([^\"]+)\"" },
       "location": { "type": "regex", "pattern": "\"location\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
-      "website": { "type": "regex", "pattern": "\"website\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
       "joined": { "type": "regex", "pattern": "\"created_at\"\\s*:\\s*\"([^\"]*)\"" },
       "updated_at": { "type": "regex", "pattern": "\"updated_at\"\\s*:\\s*\"([^\"]*)\"" },
       "is_verified": { "type": "regex", "pattern": "\"is_verified\"\\s*:\\s*(true|false)" },
-      "is_deactivated": { "type": "regex", "pattern": "\"is_deactivated\"\\s*:\\s*(true|false)" },
       "erc_wallet": { "type": "regex", "pattern": "\"erc_wallet\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
       "spl_wallet": { "type": "regex", "pattern": "\"spl_wallet\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
       "instagram": { "type": "regex", "pattern": "\"instagram_handle\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
       "tiktok": { "type": "regex", "pattern": "\"tiktok_handle\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
       "twitter": { "type": "regex", "pattern": "\"twitter_handle\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
       "followers": { "type": "regex", "pattern": "\"follower_count\"\\s*:\\s*(\\d+)" },
-      "following": { "type": "regex", "pattern": "\"followee_count\"\\s*:\\s*(\\d+)" },
-      "tracks": { "type": "regex", "pattern": "\"track_count\"\\s*:\\s*(\\d+)" },
-      "playlists": { "type": "regex", "pattern": "\"playlist_count\"\\s*:\\s*(\\d+)" }
+      "following": { "type": "regex", "pattern": "\"followee_count\"\\s*:\\s*(\\d+)" }
     }
   },
    "myminifactory.com": {
@@ -546,9 +500,6 @@
       "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
       "views": { "type": "regex", "pattern": "<span>\\s*(\\d+)\\s*</span>\\s*Views" },
       "likes": { "type": "regex", "pattern": "<span>\\s*(\\d+)\\s*</span>\\s*Likes" },
-      "objects": { "type": "regex", "pattern": "Objects\\s*\\((\\d+)\\)" },
-      "prints": { "type": "regex", "pattern": "Prints\\s*\\((\\d+)\\)" },
-      "collections": { "type": "regex", "pattern": "Collections\\s*\\((\\d+)\\)" },
       "followers": { "type": "regex", "pattern": "Followers\\s*\\((\\d+)\\)" },
       "following": { "type": "regex", "pattern": "Following\\s*\\((\\d+)\\)" }
     }
@@ -563,11 +514,9 @@
       "name": { "type": "regex", "pattern": "userProfile\\s*:\\s*\\{[^}]*?name\\s*:\\s*\"([^\"]*)\"" },
       "avatar": { "type": "regex", "pattern": "profilePic\\s*:\\s*\"([^\"]*)\"" },
       "bio": { "type": "meta", "attr": "property", "key": "og:description" },
-      "job": { "type": "regex", "pattern": "job\\s*:\\s*\"([^\"]*)\"" },
       "nationality": { "type": "regex", "pattern": "nationality\\s*:\\s*\"([^\"]*)\"" },
       "followers": { "type": "regex", "pattern": "followerCount\\s*:\\s*(\\d+)" },
       "following": { "type": "regex", "pattern": "followingCount\\s*:\\s*(\\d+)" },
-      "is_creator": { "type": "regex", "pattern": "isCreator\\s*:\\s*(true|false)" },
       "verified": { "type": "regex", "pattern": "isOfficialAccount\\s*:\\s*(true|false)" }
     }
   },
@@ -575,20 +524,17 @@
     "must_contain": "avatarUrl",
     "fields": {
       "uid": { "type": "regex", "pattern": "\\\\\"userId\\\\\"\\s*:\\s*\\\\\"(\\d+)\\\\\"" },
-      "account_id": { "type": "regex", "pattern": "\\\\\"accountId\\\\\"\\s*:\\s*\\\\\"(\\d+)\\\\\"" },
       "username": { "type": "regex", "pattern": "\\\\\"username\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
       "full_name": { "type": "regex", "pattern": "\\\\\"fullName\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
       "bio": { "type": "regex", "pattern": "\\\\\"about\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
       "avatar": { "type": "regex", "pattern": "\\\\\"avatarUrl\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "verified": { "type": "regex", "pattern": "\\\\\"isVerifiedAccount\\\\\"\\s*:\\s*(true|false)" },
-      "is_pro": { "type": "regex", "pattern": "\\\\\"isActivePro\\\\\"\\s*:\\s*(true|false)" }
+      "verified": { "type": "regex", "pattern": "\\\\\"isVerifiedAccount\\\\\"\\s*:\\s*(true|false)" }
     }
   },
    "poe.com": {
     "must_contain": "\"__isNode\":\"PoeUser\"",
     "fields": {
       "uid": { "type": "regex", "pattern": "\"uid\"\\s*:\\s*(\\d+)" },
-      "node_id": { "type": "regex", "pattern": "\"id\"\\s*:\\s*\"([^\"]+)\"" },
       "username": { "type": "regex", "pattern": "\"handle\"\\s*:\\s*\"([^\"]*)\"" },
       "full_name": { "type": "regex", "pattern": "\"fullName\"\\s*:\\s*\"([^\"]*)\"" },
       "bio": { "type": "regex", "pattern": "\"bio\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
@@ -610,15 +556,12 @@
       "bio": { "type": "regex", "pattern": "\"descr\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
       "avatar": { "type": "regex", "pattern": "\"pic_b\"\\s*:\\s*\"([^\"]*)\"" },
       "cover_photo": { "type": "regex", "pattern": "\"cover_src\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
-      "website": { "type": "regex", "pattern": "\"url\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
       "followers": { "type": "regex", "pattern": "\"follower_cnt\"\\s*:\\s*\"?(\\d+)\"?" },
       "following": { "type": "regex", "pattern": "\"followed_cnt\"\\s*:\\s*\"?(\\d+)\"?" },
       "videos": { "type": "regex", "pattern": "\"video_cnt\"\\s*:\\s*\"?(\\d+)\"?" },
       "verified": { "type": "regex", "pattern": "\"official\"\\s*:\\s*\"([^\"]*)\"" },
       "facebook": { "type": "regex", "pattern": "\"facebook\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
-      "twitter": { "type": "regex", "pattern": "\"twitter\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
-      "cloob": { "type": "regex", "pattern": "\"cloob\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
-      "lenzor": { "type": "regex", "pattern": "\"lenzor\"\\s*:\\s*(?:\"([^\"]*)\"|null)" }
+      "twitter": { "type": "regex", "pattern": "\"twitter\"\\s*:\\s*(?:\"([^\"]*)\"|null)" }
     }
   },
     "mastodon.social": {
@@ -635,13 +578,9 @@
       "cover_photo": { "type": "regex", "pattern": "\"header_static\"\\s*:\\s*\"([^\"]*)\"" },
       "joined": { "type": "regex", "pattern": "\"created_at\"\\s*:\\s*\"([^\"]*)\"" },
       "last_active": { "type": "regex", "pattern": "\"last_status_at\"\\s*:\\s*(?:\"([^\"]*)\"|null)" },
-      "is_locked": { "type": "regex", "pattern": "\"locked\"\\s*:\\s*(true|false)" },
-      "is_bot": { "type": "regex", "pattern": "\"bot\"\\s*:\\s*(true|false)" },
-      "is_group": { "type": "regex", "pattern": "\"group\"\\s*:\\s*(true|false)" },
       "followers": { "type": "regex", "pattern": "\"followers_count\"\\s*:\\s*(\\d+)" },
       "following": { "type": "regex", "pattern": "\"following_count\"\\s*:\\s*(\\d+)" },
-      "posts": { "type": "regex", "pattern": "\"statuses_count\"\\s*:\\s*(\\d+)" },
-      "custom_fields": { "type": "regex", "pattern": "\"fields\"\\s*:\\s*(\\[.*?\\])\\s*\\}$" }
+      "posts": { "type": "regex", "pattern": "\"statuses_count\"\\s*:\\s*(\\d+)" }
     }
   },
    "webtoons.com": {
@@ -655,10 +594,8 @@
       "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
       "language": { "type": "regex", "pattern": "\\\\\"language\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
       "status": { "type": "regex", "pattern": "\\\\\"status\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "last_post_at": { "type": "regex", "pattern": "\\\\\"lastPostCreatedAt\\\\\"\\s*:\\s*(\\d+)" },
       "instagram": { "type": "regex", "pattern": "\\\\\"snsType\\\\\"\\s*:\\s*\\\\\"INSTAGRAM\\\\\"\\s*,\\s*\\\\\"linkUrl\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "twitter": { "type": "regex", "pattern": "\\\\\"snsType\\\\\"\\s*:\\s*\\\\\"TWITTER\\\\\"\\s*,\\s*\\\\\"linkUrl\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "website": { "type": "regex", "pattern": "\\\\\"promotionUrlList\\\\\"\\s*:\\s*\\[\\s*\\{\\s*\\\\\"linkUrl\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" }
+      "twitter": { "type": "regex", "pattern": "\\\\\"snsType\\\\\"\\s*:\\s*\\\\\"TWITTER\\\\\"\\s*,\\s*\\\\\"linkUrl\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" }
     }
   },
   "redbubble.com": {
@@ -667,14 +604,11 @@
       "uid": { "type": "regex", "pattern": "\"artistInfo\"\\s*:\\s*\\{\"id\"\\s*:\\s*(\\d+)" },
       "name": { "type": "regex", "pattern": "\"artistInfo\"\\s*:\\s*\\{[^}]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
       "username": { "type": "regex", "pattern": "\"artistInfo\"\\s*:\\s*\\{[^}]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
-      "shop_name": { "type": "regex", "pattern": "\"shopDisplayName\"\\s*:\\s*\"([^\"]*)\"" },
       "avatar": { "type": "regex", "pattern": "\"artistInfo\"\\s*:\\s*\\{[^}]*?\"avatar\"\\s*:\\s*\"([^\"]*)\"" },
       "bio": { "type": "regex", "pattern": "\"artistInfo\"\\s*:\\s*\\{[^}]*?\"bio\"\\s*:\\s*\"([^\"]*)\"" },
       "joined": { "type": "regex", "pattern": "\"additionalInfo\"\\s*:\\s*\"([^\"]*)\"" },
-      "works_count": { "type": "regex", "pattern": "\"worksCount\"\\s*:\\s*(\\d+)" },
       "followers": { "type": "regex", "pattern": "\"followerCount\"\\s*:\\s*(\\d+)" },
-      "following": { "type": "regex", "pattern": "\"followingCount\"\\s*:\\s*(\\d+)" },
-      "favorites_received": { "type": "regex", "pattern": "\"favoriteReceivedCount\"\\s*:\\s*(\\d+)" }
+      "following": { "type": "regex", "pattern": "\"followingCount\"\\s*:\\s*(\\d+)" }
     }
   },
   "medal.tv": {
@@ -697,29 +631,21 @@
       "username": { "type": "regex", "pattern": "\"og_canonical_url\"\\s*:\\s*\"https://www\\.clubhouse\\.com/@([^\"]*)\"" },
       "name": { "type": "meta", "attr": "property", "key": "og:title" },
       "bio": { "type": "meta", "attr": "property", "key": "og:description" },
-      "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
-      "no_index": { "type": "regex", "pattern": "\"no_index\"\\s*:\\s*(true|false)" }
+      "avatar": { "type": "meta", "attr": "property", "key": "og:image" }
     }
   },
   "musicboard.app": {
     "must_contain": "cdjs-",
     "fields": {
-      "uid": { "type": "json_script", "script_prefix": "cdjs-", "path": "uid" },
       "id": { "type": "json_script", "script_prefix": "cdjs-", "path": "id" },
       "username": { "type": "json_script", "script_prefix": "cdjs-", "path": "username" },
       "name": { "type": "json_script", "script_prefix": "cdjs-", "path": "name" },
       "bio": { "type": "json_script", "script_prefix": "cdjs-", "path": "biography" },
       "avatar": { "type": "json_script", "script_prefix": "cdjs-", "path": "profile_picture_large" },
-      "background": { "type": "json_script", "script_prefix": "cdjs-", "path": "background" },
-      "website": { "type": "json_script", "script_prefix": "cdjs-", "path": "website" },
       "twitter": { "type": "json_script", "script_prefix": "cdjs-", "path": "twitter" },
       "verified": { "type": "json_script", "script_prefix": "cdjs-", "path": "is_verified" },
-      "is_pro": { "type": "json_script", "script_prefix": "cdjs-", "path": "is_pro" },
       "following": { "type": "json_script", "script_prefix": "cdjs-", "path": "counts.follows" },
       "followers": { "type": "json_script", "script_prefix": "cdjs-", "path": "counts.followed_by" },
-      "rated_tracks": { "type": "json_script", "script_prefix": "cdjs-", "path": "counts.rated_tracks" },
-      "rated_albums": { "type": "json_script", "script_prefix": "cdjs-", "path": "counts.rated_albums" },
-      "rated_artists": { "type": "json_script", "script_prefix": "cdjs-", "path": "counts.rated_artists" },
       "contributions": { "type": "json_script", "script_prefix": "cdjs-", "path": "counts.contributions" }
     }
   },
@@ -729,7 +655,6 @@
     "must_contain": "window.showPremiumUser",
     "fields": {
       "avatar": { "type": "js_var", "var_name": "showPremiumUser", "path": "avatarLarge" },
-      "background": { "type": "js_var", "var_name": "showPremiumUser", "path": "background" },
       "articles_count": { "type": "js_var", "var_name": "showPremiumUser", "path": "articlesCount" },
       "subscribers": { "type": "js_var", "var_name": "showPremiumUser", "path": "subscribedUsersCount" },
       "joined": { "type": "js_var", "var_name": "showPremiumUser", "path": "joinedHowLongAgo" },
@@ -757,10 +682,8 @@
       "username": { "type": "meta", "attr": "property", "key": "og:url" },
       "name": { "type": "meta", "attr": "property", "key": "og:title" },
       "bio": { "type": "meta", "attr": "property", "key": "og:description" },
-      "profile_description": { "type": "regex", "pattern": "\"profile_description\"\\s*:\\s*\"((?:\\\\.|[^\"])*)\"" },
       "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
-      "pronouns": { "type": "regex", "pattern": "\"pronouns\"\\s*:\\s*\\[([^\\]]*)\\]" },
-      "socials": { "type": "regex", "pattern": "\"profile_socials\"\\s*:\\s*(\\[[^\\]]*\\])" }
+      "pronouns": { "type": "regex", "pattern": "\"pronouns\"\\s*:\\s*\\[([^\\]]*)\\]" }
     }
   },
     "lemon8-app.com": {
@@ -779,9 +702,7 @@
       "following": { "type": "regex", "pattern": "%22followingCount%22%3A(\\d+)" },
       "likes": { "type": "regex", "pattern": "%22diggCount%22%3A(\\d+)" },
       "posts": { "type": "regex", "pattern": "%22postCount%22%3A(\\d+)" },
-      "verified": { "type": "regex", "pattern": "%22showAuthSymbol%22%3A(true|false)" },
-      "privacy_status": { "type": "regex", "pattern": "%22privacyStatus%22%3A(\\d+)" },
-      "is_banned": { "type": "regex", "pattern": "%22isBannedAccount%22%3A(true|false)" }
+      "verified": { "type": "regex", "pattern": "%22showAuthSymbol%22%3A(true|false)" }
     }
   },
     "mojapp.in": {
@@ -800,8 +721,7 @@
       "followers": { "type": "regex", "pattern": "\\\\\"email\\\\\"\\s*:\\s*\\\\\"[^\\\\\"]*\\\\\"\\s*,\\s*\\\\\"f\\\\\"\\s*:\\s*\\\\\"(\\d+)\\\\\"" },
       "following": { "type": "regex", "pattern": "\\\\\"f\\\\\"\\s*:\\s*\\\\\"\\d+\\\\\"\\s*,\\s*\\\\\"fb\\\\\"\\s*:\\s*\\\\\"(\\d+)\\\\\"" },
       "likes": { "type": "regex", "pattern": "\\\\\"likeCount\\\\\"\\s*:\\s*(\\d+)" },
-      "verified": { "type": "regex", "pattern": "\\\\\"mbv\\\\\"\\s*:\\s*(true|false)" },
-      "featured": { "type": "regex", "pattern": "\\\\\"isFeatured\\\\\"\\s*:\\s*(true|false)" }
+      "verified": { "type": "regex", "pattern": "\\\\\"mbv\\\\\"\\s*:\\s*(true|false)" }
     }
   },
    "pexels.com": {
@@ -811,23 +731,18 @@
     "fields": {
       "uid": { "type": "regex", "pattern": "\\\\\"id\\\\\"\\s*:\\s*(\\d+)\\s*,\\s*\\\\\"first_name\\\\\"" },
       "username": { "type": "regex", "pattern": "\\\\\"username\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "first_name": { "type": "regex", "pattern": "\\\\\"first_name\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "last_name": { "type": "regex", "pattern": "\\\\\"last_name\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
       "bio": { "type": "regex", "pattern": "\\\\\"bio\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
       "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
       "instagram": { "type": "regex", "pattern": "\\\\\"instagram\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
       "twitter": { "type": "regex", "pattern": "\\\\\"twitter\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
       "youtube": { "type": "regex", "pattern": "\\\\\"youtube\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
       "tiktok": { "type": "regex", "pattern": "\\\\\"tiktok\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
-      "website": { "type": "regex", "pattern": "\\\\\"website\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
       "joined": { "type": "regex", "pattern": "\\\\\"first_uploaded_on\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
       "last_active": { "type": "regex", "pattern": "\\\\\"last_uploaded_at\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
-      "staff": { "type": "regex", "pattern": "\\\\\"staff\\\\\"\\s*:\\s*(true|false)" },
       "followers": { "type": "regex", "pattern": "\\\\\"followers_count\\\\\"\\s*:\\s*(\\d+)" },
       "following": { "type": "regex", "pattern": "\\\\\"followings_count\\\\\"\\s*:\\s*(\\d+)" },
       "total_views": { "type": "regex", "pattern": "\\\\\"image_views_all_time\\\\\"\\s*:\\s*(\\d+)" },
       "photos_count": { "type": "regex", "pattern": "\\\\\"photos_count\\\\\"\\s*:\\s*(\\d+)" },
-      "collections_count": { "type": "regex", "pattern": "\\\\\"collections_count\\\\\"\\s*:\\s*(\\d+)" }
     }
   },
    "guns.lol": {
@@ -836,8 +751,6 @@
   "must_contain": "\"@type\":\"ProfilePage\"",
   "fields": {
     "name": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[^}]*?\"name\"\\s*:\\s*\"([^\"]*)\""},
-    "handle": {"type": "regex", "pattern": "\"alternateName\"\\s*:\\s*\"([^\"]*)\""},
-    "identifier": {"type": "regex", "pattern": "\"identifier\"\\s*:\\s*\"([^\"]*)\""},
     "profile_url": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[^}]*?\"url\"\\s*:\\s*\"([^\"]*)\""},
     "bio": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[^}]*?\"description\"\\s*:\\s*\"([^\"]*)\""},
     "avatar": {"type": "regex", "pattern": "\"image\"\\s*:\\s*\"([^\"]*)\""} 
