@@ -4,7 +4,7 @@ import json
 import re
 import time
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 from bs4 import BeautifulSoup
 from curl_cffi.requests import AsyncSession
@@ -23,47 +23,11 @@ IMPERSONATE = "chrome"                     # curl_cffi TLS fingerprint
 
 # "Test set" checkbox in the UI scans only these (keys must match scheme names)
 TEST_SITES = [
-    "bandlab.com",
-    "about.me",
-    "learn.microsoft.com", 
-    "vine.co",
-    "discords.com",
-    "mixlr.com",
-    "pollev.com",
-    "fokta.com",
-    "sports-tracker.com",
-    "warframe.market",
-    "sooplive.co.kr",
-    "topcoder.com",
-    "boosty.to",
-    "diigo.com",
-    "picsart.com",
-    "mojang.com",
-    "calendly.com",
-    "stats.fm",
     "en.wikipedia.org",
-    "audius.co",
-    "zepeto.me",
-    "9gag.com",
-    "poe.com",
-    "aparat.com",
+    "mojang.com",
     "mastodon.social",
-    "medal.tv",
-    "clubhouse.com",
-    "musicboard.app",
-    "lemon8-app.com",
-    "guns.lol",
-    "w3spaces.com",
-    "fandom.com",
-    "whatnot.com",
-    "poshmark.com",
-    "coddy.tech",
-    "geeksforgeeks.org",
-    "myminifactory.com",
-    "pi.fyi",
-    "plurk.com",
-    "community.spotify.com",
-    "pexels.com",
+    "audius.co",
+    "learn.microsoft.com",
 ]
 
 # Strong Cloudflare challenge-page markers (not the harmless injected scripts)
@@ -82,7 +46,9 @@ def _parse_fragment(text: str) -> dict:
     text = text.strip()
     try:
         obj = json.loads(text)
-    except json.JSONDecodeError:
+    except json.JSONDecodeError as first_error:
+        if text.startswith("{"):
+            raise first_error  # a full object that is broken: show the REAL error
         obj = json.loads("{" + text.rstrip().rstrip(",") + "}")
     if not isinstance(obj, dict):
         raise ValueError("top level is not a JSON object")
@@ -130,6 +96,9 @@ def validate_scheme(scheme) -> str | None:
         return "url_template has no {username} (site skipped)"
     if not re.match(r"^https?://[^/{]+/", tpl):
         return "url_template has no '/' after the domain, looks truncated (site skipped)"
+    ptpl = scheme.get("profile_url_template")
+    if ptpl and "{username}" not in ptpl:
+        return "profile_url_template has no {username} (site skipped)"
     for name, rule in scheme["fields"].items():
         if rule.get("type") not in ("meta", "regex", "json_script", "js_var"):
             return f"field '{name}' has unknown type '{rule.get('type')}'"
@@ -263,7 +232,8 @@ def detect_block(status: int, body_lower: str, headers: dict) -> str | None:
 
 async def check_site(session, sem, site: str, scheme: dict, username: str) -> dict:
     url = build_url(scheme["url_template"], username)
-    base = {"site": site, "url": url}
+    profile_url = build_url(scheme["profile_url_template"], username) if scheme.get("profile_url_template") else url
+    base = {"site": site, "url": url, "profile_url": profile_url}
     try:
         async with sem:
             r = await session.get(
@@ -275,6 +245,7 @@ async def check_site(session, sem, site: str, scheme: dict, username: str) -> di
         status = r.status_code
         body = r.content.decode("utf-8", errors="ignore")
         headers = {k.lower(): v for k, v in r.headers.items()}
+        final_url = str(getattr(r, "url", url) or url)
     except Exception as e:
         return {**base, "status": "error", "reason": f"{type(e).__name__}: {str(e)[:120]}"}
 
@@ -287,14 +258,30 @@ async def check_site(session, sem, site: str, scheme: dict, username: str) -> di
     else:
         status_ok = status < 400
 
-    if has_must and not has_absent and status_ok:
+    # redirected somewhere that no longer contains the username = soft 404 (e.g. bounced to homepage)
+    uname = username.lower()
+    redirected_away = (
+        final_url != url
+        and uname not in final_url.lower()
+        and uname not in unquote(final_url).lower()
+    )
+
+    if has_must and not has_absent and status_ok and not redirected_away:
         fields = await asyncio.to_thread(extract_fields, scheme, body, unescaped)
+        vf = scheme.get("verify_field")
+        if vf:  # the page must report the same username we searched for
+            got = str(fields.get(vf, "")).lstrip("@").lower()
+            if got != uname.lstrip("@"):
+                return {**base, "status": "not_found", "http": status,
+                        "reason": f"verify_field '{vf}' did not match ({got or 'empty'})"}
         if fields:
             return {**base, "status": "hit", "http": status, "fields": fields}
         return {**base, "status": "found_no_metadata", "http": status,
                 "reason": "profile exists but no field matched, check the scheme"}
 
     reason = detect_block(status, body.lower(), headers)
+    if redirected_away and not reason:
+        return {**base, "status": "not_found", "http": status, "reason": f"redirected away to {final_url}"}
     if reason:
         return {**base, "status": "blocked", "http": status, "reason": reason}
     return {**base, "status": "not_found", "http": status}
@@ -387,7 +374,7 @@ function upd(){$('stat').textContent=`checked ${c.done}/${c.total} · ${c.hit} h
  $('sb').textContent=`Blocked (${c.blocked})`;$('sn').textContent=`Found but no metadata (${c.found_no_metadata})`;$('se').textContent=`Errors (${c.error})`}
 function card(r){const d=document.createElement('div');d.className='card';
  const h=document.createElement('h3');h.textContent=r.site;d.append(h);
- const a=document.createElement('a');a.textContent=r.url;a.href=r.url;a.target='_blank';a.rel='noopener';d.append(a);
+ const a=document.createElement('a');a.textContent=r.profile_url||r.url;a.href=r.profile_url||r.url;a.target='_blank';a.rel='noopener';d.append(a);
  const t=document.createElement('table');
  for(const [k,v] of Object.entries(r.fields)){const tr=t.insertRow();tr.insertCell().textContent=k;tr.insertCell().textContent=typeof v==='object'?JSON.stringify(v):v}
  d.append(t);$('hits').append(d)}
