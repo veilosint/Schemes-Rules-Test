@@ -1,5 +1,4 @@
-{ 
- "about.me": {
+"about.me": {
   "url_template": "https://about.me/{username}",
   "check_type": "status_code",
   "must_contain": "\"@type\":\"ProfilePage\"",
@@ -13,7 +12,7 @@
     "location": {"type": "regex", "pattern": "\"locations\"\\s*:\\s*\\[\\s*\\{[^}]*?\"location\"\\s*:\\s*\"([^\"]*)\""},
     "avatar": {"type": "regex", "pattern": "\"images\"\\s*:\\s*\\[\\s*\\{\\s*\"url\"\\s*:\\s*\"([^\"]*)\""},
     "profile_url": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"ProfilePage\"\\s*,\\s*\"url\"\\s*:\\s*\"([^\"]*)\""},
-    "display_name": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"\\s*,\\s*\"name\"\\s*:\\s*\"([^\"]*)\""},
+    "display_name": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"\\s*,\\s*\"name\"\\s*:\\s*\"([^\"]*)\""}
     }
   },
     "learn.microsoft.com": {
