@@ -139,6 +139,15 @@ def unescape_json_string(val: str) -> str:
         return val.replace("\\/", "/")
 
 
+def strip_html(val: str) -> str:
+    """HTML snippet -> plain text. Paragraph/br ends become line breaks."""
+    val = re.sub(r"(?i)</p>|<br\s*/?>", "\n", val)
+    val = re.sub(r"<[^>]+>", "", val)
+    val = html_lib.unescape(val)
+    lines = [ln.strip() for ln in val.splitlines()]
+    return "\n".join(ln for ln in lines if ln)
+
+
 def extract_fields(scheme: dict, html: str, unescaped: str) -> dict:
     out: dict = {}
     soup = None
@@ -180,6 +189,9 @@ def extract_fields(scheme: dict, html: str, unescaped: str) -> dict:
                 if name not in js_vars:
                     js_vars[name] = extract_js_var(html, name)
                 val = get_nested_value(js_vars[name], rule["path"])
+
+            if rule.get("strip_html") and isinstance(val, str):
+                val = strip_html(val)
 
             if val not in (None, "", [], {}):
                 out[field] = val
@@ -315,7 +327,7 @@ input[type=text]{padding:8px;border-radius:6px;border:1px solid #333;background:
 button{padding:8px 16px;border:0;border-radius:6px;background:#3b82f6;color:#fff;cursor:pointer}
 .card{background:#1a1d24;border:1px solid #2a2f3a;border-radius:8px;padding:10px 14px;margin:10px 0}
 .card h3{margin:0 0 6px;font-size:16px}.card a{color:#7db3ff;word-break:break-all;font-size:12px}
-table{border-collapse:collapse;width:100%;margin-top:6px}td{border-top:1px solid #2a2f3a;padding:4px 6px;font-size:13px;vertical-align:top;word-break:break-word}
+table{border-collapse:collapse;width:100%;margin-top:6px}td{border-top:1px solid #2a2f3a;padding:4px 6px;font-size:13px;vertical-align:top;word-break:break-word;white-space:pre-wrap}
 td:first-child{color:#9aa4b5;white-space:nowrap;width:1%}
 .muted{color:#8a93a3;font-size:13px}.warn{color:#f0b429;font-size:13px}
 details{margin:10px 0}summary{cursor:pointer;color:#9aa4b5}
