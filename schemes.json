@@ -625,6 +625,7 @@
     }
   },
    "pi.fyi": {
+     "url_template": "https://www.pi.fyi/u/{username}",
     "must_contain": "\"@type\":\"Person\"",
     "fields": {
       "name": { "type": "regex", "pattern": "\"mainEntity\"\\s*:\\s*\\{[^}]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
