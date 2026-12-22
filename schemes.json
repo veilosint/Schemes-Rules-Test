@@ -527,6 +527,7 @@
   },
     "mastodon.social": {
     "url_template": "https://mastodon.social/api/v1/accounts/lookup?acct={username}",
+       "profile_url_template": httpsl//mastodon.social/@{username}",
     "check_type": "status_code",
     "must_contain": "\"acct\"",
     "fields": {
