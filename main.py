@@ -63,7 +63,7 @@ TEST_SITES = [
     "pi.fyi",
     "plurk.com",
     "community.shopify.com",
-    "pexels.com
+    "pexels.com",
 ]
 
 # Strong Cloudflare challenge-page markers (not the harmless injected scripts)
