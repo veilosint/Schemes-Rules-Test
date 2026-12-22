@@ -343,8 +343,6 @@
     "must_contain": "PublicUserNode",
     "fields": {
       "uid": { "type": "regex", "pattern": "\\\\\"__typename\\\\\"\\s*:\\s*\\\\\"PublicUserNode\\\\\"\\s*,\\s*\\\\\"id\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]+)\\\\\"" },
-      "username": { "type": "meta", "attr": "property", "key": "og:url" },
-      "name": { "type": "regex", "pattern": "\\\\\"displayName\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
       "bio": { "type": "regex", "pattern": "\\\\\"bio\\\\\"\\s*:\\s*(?:\\\\\"([^\\\\\"]*)\\\\\"|null)" },
       "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
       "followers": { "type": "regex", "pattern": "\\\\\"followerCount\\\\\"\\s*:\\s*(\\d+)" },
