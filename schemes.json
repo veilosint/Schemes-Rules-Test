@@ -77,6 +77,7 @@
   },
    "mixlr.com": {
     "url_template": "https://api.mixlr.com/users/{username}",
+    "profile_url_template": "https://mixlr.com/{username}",
     "check_type": "status_code",
     "must_contain": "\"slug\"",
     "fields": {
@@ -101,7 +102,7 @@
   },
     "fotka.com": {
     "url_template": "https://api.fotka.com/v2/user/dataStatic?login={username}",
-       "profile_url_template": "pollev.com/{username}",
+   "profile_url_template": "https://fotka.com/profil/{username}",
     "check_type": "message",
     "must_contain": "\"login\"",
     "fields": {
@@ -119,6 +120,7 @@
   },
    "bandlab.com": {
     "url_template": "https://www.bandlab.com/api/v1.3/users/{username}",
+     "profile_url_template": "https://www.bandlab.com/{username}",
     "check_type": "status_code",
     "must_contain": "\"username\"",
     "fields": {
@@ -140,6 +142,7 @@
   },
     "sports-tracker.com": {
     "url_template": "https://api.sports-tracker.com/apiserver/v1/user/name/{username}",
+      "profile_url_template": "https://www.sports-tracker.com/view_profile/{username}",
     "check_type": "message",
     "must_contain": "\"uuid\"",
     "fields": {
@@ -156,6 +159,7 @@
   },
     "warframe.market": {
     "url_template": "https://api.warframe.market/v2/user/{username}",
+      "profile_url_template": "https://warframe.market/profile/{username}",
     "check_type": "status_code",
     "must_contain": "\"ingameName\"",
     "fields": {
@@ -169,6 +173,7 @@
   },
     "sooplive.co.kr": {
     "url_template": "https://api-channel.sooplive.co.kr/v1.1/channel/{username}/station",
+      "profile_url_template": "https://ch.sooplive.co.kr/{username}",
     "check_type": "status_code",
     "must_contain": "\"stationNo\"",
     "fields": {
