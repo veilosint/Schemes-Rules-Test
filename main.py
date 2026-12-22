@@ -54,7 +54,7 @@ TEST_SITES = [
     "webtoons.com",
     "medal.tv",
     "clubhouse.com",
-    "musicboard.com",
+    "musicboard.app",
     "lemon8-app.com",
     "guns.lol",
     "bandlab.com",
