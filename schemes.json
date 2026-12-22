@@ -43,6 +43,7 @@
   },
    "community.spotify.com": {
     "url_template": "https://community.spotify.com/forum/en/api/v2/users/by-names?name={username}",
+      "profile_url_template": "https://community.spotify.com/forum/en/profile/discussions/{username}",
     "check_type": "message",
     "must_contain": "\"userID\"",
     "absence_strs": ["[]"],
@@ -57,6 +58,7 @@
   },
     "discords.com": {
     "url_template": "https://discords.com/api-v2/bio/details/{username}",
+    "profile_url_template": "https://discords.com/bio/p/{username}",
     "check_type": "status_code",
     "must_contain": "\"customURL\"",
     "fields": {
@@ -88,6 +90,7 @@
   },
   "pollev.com": {
     "url_template": "https://pollev.com/proxy/api/users/{username}",
+    "profile_url_template": "pollev.com/{username}",
     "check_type": "status_code",
     "must_contain": "\"login\"",
     "fields": {
@@ -98,6 +101,7 @@
   },
     "fotka.com": {
     "url_template": "https://api.fotka.com/v2/user/dataStatic?login={username}",
+       "profile_url_template": "pollev.com/{username}",
     "check_type": "message",
     "must_contain": "\"login\"",
     "fields": {
@@ -430,6 +434,7 @@
   },
     "audius.co": {
     "url_template": "https://api.audius.co/v1/users/handle/{username}",
+       "profile_url_template": "https://audius.co/{username}",
     "check_type": "status_code",
     "must_contain": "\"handle\"",
     "fields": {
