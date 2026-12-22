@@ -190,22 +190,22 @@
       "image": { "type": "regex", "pattern": "\"identifier\"\\s*:\\s*\\d+\\s*,\\s*\"image\"\\s*:\\s*(?:\"([^\"\\\\]*)\"|\\{([^}]*)\\}|null)" }
     }
   },
-  "hackster.io": {
-    "url_template": "https://hackster.io{username}",
+ "hackster.io": {
+    "url_template": "https://hackster.io/{username}",
     "check_type": "status_code",
     "verify_field": "name",
     "fields": {
-      "avatar_url": {"type": "regex", "pattern": "\"profile\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_url\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\""},
-      "bio": {"type": "regex", "pattern": "\"profile\"\\s*:\\s*\\{[\\s\\S]*?\"bio\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\""},
-      "city": {"type": "regex", "pattern": "\"profile\"\\s*:\\s*\\{[\\s\\S]*?\"city\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\""},
-      "created_month_year": {"type": "regex", "pattern": "\"profile\"\\s*:\\s*\\{[\\s\\S]*?\"created_month_year\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\""},
-      "id": {"type": "regex", "pattern": "\"profile\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)"},
-      "name": {"type": "regex", "pattern": "\"profile\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\""},
-      "rank": {"type": "regex", "pattern": "\"ranking\"\\s*:\\s*\\{[\\s\\S]*?\"rank\"\\s*:\\s*(?:\"((?:\\\\.|[^\"\\\\])*)\"|(\\d+)|null)"},
-      "points": {"type": "regex", "pattern": "\"ranking\"\\s*:\\s*\\{[\\s\\S]*?\"points\"\\s*:\\s*(\\d+)"},
-      "followers": {"type": "regex", "pattern": "\"stats\"\\s*:\\s*\\{[\\s\\S]*?\"followers\"\\s*:\\s*(\\d+)"},
-      "following": {"type": "regex", "pattern": "\"stats\"\\s*:\\s*\\{[\\s\\S]*?\"following\"\\s*:\\s*(\\d+)"},
-      "reputation": {"type": "regex", "pattern": "\"stats\"\\s*:\\s*\\{[\\s\\S]*?\"reputation\"\\s*:\\s*(\\d+)"}
+      "avatar_url": { "type": "regex", "pattern": "\"profile\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_url\"\\s*:\\s*\"([^\"\\\\]*)\"" },
+      "bio": { "type": "regex", "pattern": "\"profile\"\\s*:\\s*\\{[\\s\\S]*?\"bio\"\\s*:\\s*\"([^\"\\\\]*)\"" },
+      "city": { "type": "regex", "pattern": "\"profile\"\\s*:\\s*\\{[\\s\\S]*?\"city\"\\s*:\\s*\"([^\"\\\\]*)\"" },
+      "created_month_year": { "type": "regex", "pattern": "\"profile\"\\s*:\\s*\\{[\\s\\S]*?\"created_month_year\"\\s*:\\s*\"([^\"\\\\]*)\"" },
+      "id": { "type": "regex", "pattern": "\"profile\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "name": { "type": "regex", "pattern": "\"profile\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"\\\\]*)\"" },
+      "rank": { "type": "regex", "pattern": "\"ranking\"\\s*:\\s*\\{[\\s\\S]*?\"rank\"\\s*:\\s*(?:\"([^\"\\\\]*)\"|(\\d+)|null)" },
+      "points": { "type": "regex", "pattern": "\"ranking\"\\s*:\\s*\\{[\\s\\S]*?\"points\"\\s*:\\s*(\\d+)" },
+      "followers": { "type": "regex", "pattern": "\"stats\"\\s*:\\s*\\{[\\s\\S]*?\"followers\"\\s*:\\s*(\\d+)" },
+      "following": { "type": "regex", "pattern": "\"stats\"\\s*:\\s*\\{[\\s\\S]*?\"following\"\\s*:\\s*(\\d+)" },
+      "reputation": { "type": "regex", "pattern": "\"stats\"\\s*:\\s*\\{[\\s\\S]*?\"reputation\"\\s*:\\s*(\\d+)" }
     }
   },
    "udio.com": {
