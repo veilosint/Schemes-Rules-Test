@@ -16,6 +16,7 @@
   },
     "learn.microsoft.com": {
     "url_template": "https://learn.microsoft.com/api/profiles/{username}",
+    "profile_url_template": "https://learn.microsoft.com/en-us/users/bear/",
     "check_type": "status_code",
     "must_contain": "\"userId\"",
     "fields": {
