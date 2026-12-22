@@ -637,18 +637,6 @@
       "recs_count": { "type": "regex", "pattern": "\"userInteractionCount\"\\s*:\\s*(\\d+)" }
     }
   },
-  "sheezy.art": {
-    "url_template": "https://sheezy.art/{username}",
-    "check_type": "status_code",
-    "must_contain": "profile_socials",
-    "fields": {
-      "username": { "type": "meta", "attr": "property", "key": "og:url" },
-      "name": { "type": "meta", "attr": "property", "key": "og:title" },
-      "bio": { "type": "meta", "attr": "property", "key": "og:description" },
-      "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
-      "pronouns": { "type": "regex", "pattern": "\"pronouns\"\\s*:\\s*\\[([^\\]]*)\\]" }
-    }
-  },
     "lemon8-app.com": {
     "url_template": "https://www.lemon8-app.com/@{username}?region=us",
     "check_type": "status_code",
@@ -666,25 +654,6 @@
       "likes": { "type": "regex", "pattern": "%22diggCount%22%3A(\\d+)" },
       "posts": { "type": "regex", "pattern": "%22postCount%22%3A(\\d+)" },
       "verified": { "type": "regex", "pattern": "%22showAuthSymbol%22%3A(true|false)" }
-    }
-  },
-    "mojapp.in": {
-    "url_template": "https://mojapp.in/@{username}",
-    "check_type": "status_code",
-    "must_contain": "creatorBadgeDetails",
-    "fields": {
-      "uid": { "type": "regex", "pattern": "\\\\\"h\\\\\"\\s*:\\s*\\\\\"[^\\\\\"]*\\\\\"\\s*,\\s*\\\\\"i\\\\\"\\s*:\\s*\\\\\"(\\d+)\\\\\"" },
-      "username": { "type": "regex", "pattern": "\\\\\"h\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"\\s*,\\s*\\\\\"i\\\\\"\\s*:\\s*\\\\\"\\d+\\\\\"" },
-      "name": { "type": "meta", "attr": "property", "key": "og:title" },
-      "avatar": { "type": "meta", "attr": "property", "key": "og:image" },
-      "bio": { "type": "regex", "pattern": "\\\\\"creatorGrade\\\\\"\\s*:\\s*(?:\\\\\"[^\\\\\"]*\\\\\"|null)\\s*,\\s*\\\\\"d\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "email": { "type": "regex", "pattern": "\\\\\"email\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "gender": { "type": "regex", "pattern": "\\\\\"gender\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "instagram": { "type": "regex", "pattern": "\\\\\"igHandle\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "followers": { "type": "regex", "pattern": "\\\\\"email\\\\\"\\s*:\\s*\\\\\"[^\\\\\"]*\\\\\"\\s*,\\s*\\\\\"f\\\\\"\\s*:\\s*\\\\\"(\\d+)\\\\\"" },
-      "following": { "type": "regex", "pattern": "\\\\\"f\\\\\"\\s*:\\s*\\\\\"\\d+\\\\\"\\s*,\\s*\\\\\"fb\\\\\"\\s*:\\s*\\\\\"(\\d+)\\\\\"" },
-      "likes": { "type": "regex", "pattern": "\\\\\"likeCount\\\\\"\\s*:\\s*(\\d+)" },
-      "verified": { "type": "regex", "pattern": "\\\\\"mbv\\\\\"\\s*:\\s*(true|false)" }
     }
   },
    "pexels.com": {
