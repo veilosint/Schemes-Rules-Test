@@ -33,6 +33,7 @@
   },
     "vine.co": {
     "url_template": "https://vine.co/api/users/profiles/vanity/{username}",
+      "profile_url_template": "https://vine.co/{username}",
     "check_type": "message",
     "must_contain": "\"success\": true",
     "absence_strs": ["\"success\": false"],
@@ -91,7 +92,7 @@
   },
   "pollev.com": {
     "url_template": "https://pollev.com/proxy/api/users/{username}",
-    "profile_url_template": "pollev.com/{username}",
+    "profile_url_template": "https://pollev.com/{username}",
     "check_type": "status_code",
     "must_contain": "\"login\"",
     "fields": {
@@ -190,6 +191,7 @@
   },
     "topcoder.com": {
     "url_template": "https://api.topcoder.com/v6/members/{username}",
+      "profile_url_template": "https://www.topcoder.com/members/{username}",
     "check_type": "status_code",
     "must_contain": "\"userId\"",
     "fields": {
@@ -206,6 +208,7 @@
   },
     "monkeytype.com": {
     "url_template": "https://api.monkeytype.com/users/{username}/profile",
+      "profile_url_template": "https://monkeytype.com/profile/{username}",
     "check_type": "status_code",
     "must_contain": "\"Profile retrieved\"",
     "fields": {
@@ -220,6 +223,7 @@
   },
     "w3spaces.com": {
     "url_template": "https://pathfinder-api.kai.w3spaces.com/public-profile-api/{username}",
+      "profile_url_template": "https://w3spaces.com/{username}",
     "check_type": "status_code",
     "must_contain": "\"nickname\"",
     "fields": {
@@ -235,6 +239,7 @@
   },
     "boosty.to": {
     "url_template": "https://api.boosty.to/v1/blog/{username}",
+      "profile_url_template": "https://boosty.to/{username}",
     "check_type": "status_code",
     "must_contain": "\"blogUrl\"",
     "fields": {
@@ -253,6 +258,7 @@
   },
    "diigo.com": {
     "url_template": "https://www.diigo.com/interact_api/load_profile_info?name={username}",
+     "profile_url_template": "https://www.diigo.com/profile/{username}",
     "check_type": "message",
     "must_contain": "\"user_id\"",
     "fields": {
@@ -265,6 +271,7 @@
   },
    "picsart.com": {
     "url_template": "https://api.picsart.com/users/show/{username}.json",
+     "profile_url_template": "https://picsart.com/u/{username}",
     "check_type": "status_code",
     "must_contain": "\"status\":\"success\"",
     "fields": {
@@ -280,6 +287,7 @@
   },
    "mojang.com": {
     "url_template": "https://api.mojang.com/users/profiles/minecraft/{username}",
+     "profile_url_template": "https://namemc.com/profile/{username}",
     "check_type": "status_code",
     "must_contain": "\"id\"",
     "fields": {
@@ -289,6 +297,7 @@
   },
   "zora.engineering": {
     "url_template": "https://api-sdk.zora.engineering/profile?identifier={username}",
+    "profile_url_template": "https://zora.co/@{username}",
     "check_type": "message",
     "must_contain": "\"GraphQLAccountProfile\"",
     "absence_strs": ["\"profile\":null"],
@@ -307,6 +316,7 @@
   },
   "calendly.com": {
     "url_template": "https://calendly.com/api/booking/profiles/{username}",
+    "profile_url_template": "https://calendly.com/{username}",
     "check_type": "status_code",
     "must_contain": "\"slug\"",
     "fields": {
@@ -321,6 +331,7 @@
   },
    "stats.fm": {
     "url_template": "https://api.stats.fm/api/v1/users/{username}",
+     "profile_url_template": "https://stats.fm/{username}",
     "check_type": "status_code",
     "must_contain": "\"customId\"",
     "fields": {
@@ -336,6 +347,7 @@
   },
    "fandom.com": {
     "url_template": "https://community.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=blockinfo|groups|editcount|registration|gender&format=json",
+     "profile_url_template": "https://community.fandom.com/wiki/User:{username}",
     "check_type": "message",
     "must_contain": "\"userid\":",
     "absence_strs": ["\"missing\":", "\"invalid\":"],
@@ -377,6 +389,7 @@
   },
     "en.wikipedia.org": {
     "url_template": "https://en.wikipedia.org/w/api.php?action=query&format=json&list=users&ususers={username}&usprop=registration|editcount|groups|gender&formatversion=2",
+      "profile_url_template": "https://en.wikipedia.org/wiki/User:{username}",
     "check_type": "message",
     "must_contain": "\"userid\":",
     "absence_strs": ["\"missing\":true", "\"invalid\":true"],
@@ -517,6 +530,7 @@
   },
     "aparat.com": {
     "url_template": "https://www.aparat.com/etc/api/profile/username/{username}",
+      "profile_url_template": "https://www.aparat.com/{username}",
     "check_type": "message",
     "must_contain": "\"userid\":",
     "absence_strs": ["\"profile\":null"],
