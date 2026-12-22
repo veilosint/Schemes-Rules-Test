@@ -499,7 +499,6 @@
     "must_contain": "hashCode:",
     "absence_strs": ["isSuccess:false"],
     "fields": {
-      "hash_code": { "type": "regex", "pattern": "hashCode\\s*:\\s*\"([^\"]*)\"" },
       "name": { "type": "regex", "pattern": "userProfile\\s*:\\s*\\{[^}]*?name\\s*:\\s*\"([^\"]*)\"" },
       "avatar": { "type": "regex", "pattern": "profilePic\\s*:\\s*\"([^\"]*)\"" },
       "nationality": { "type": "regex", "pattern": "nationality\\s*:\\s*\"([^\"]*)\"" },
