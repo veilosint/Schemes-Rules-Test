@@ -125,7 +125,6 @@
       "last_name": { "type": "regex", "pattern": "\"surname\"\\s*:\\s*\"([^\"]*)\"" },
       "gender": { "type": "regex", "pattern": "\"sex\"\\s*:\\s*\"([^\"]*)\"" },
       "age": { "type": "regex", "pattern": "\"age\"\\s*:\\s*(\\d+)" },
-      "birth_date": { "type": "regex", "pattern": "\"birthDate\"\\s*:\\s*\"([^\"]*)\"" },
       "joined": { "type": "regex", "pattern": "\"createdDate\"\\s*:\\s*\"([^\"]*)\"" },
       "city": { "type": "regex", "pattern": "\"city\"\\s*:\\s*\"([^\"]*)\"" },
       "photos_count": { "type": "regex", "pattern": "\"photosNumber\"\\s*:\\s*(\\d+)" },
