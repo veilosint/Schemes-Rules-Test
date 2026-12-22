@@ -57,6 +57,7 @@ TEST_SITES = [
     "musicboard.com",
     "lemon8-app.com",
     "guns.lol",
+    "bandlab.com",
     "w3spaces.com",
     "fandom.com",
     "whatnot.com",
