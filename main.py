@@ -54,7 +54,7 @@ TEST_SITES = [
     "lemon8-app.com",
     "guns.lol",
     "w3spaces.com",
-    "fandom..com",
+    "fandom.com",
     "whatnot.com",
     "poshmark.com",
     "coddy.tech",
@@ -62,7 +62,7 @@ TEST_SITES = [
     "myminifactory.com",
     "pi.fyi",
     "plurk.com",
-    "community.shopify.com",
+    "community.spotify.com",
     "pexels.com",
 ]
 
