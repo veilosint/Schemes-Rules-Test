@@ -53,6 +53,17 @@ TEST_SITES = [
     "musicboard.app",
     "lemon8-app.com",
     "guns.lol",
+    "w3spaces.com",
+    "fandom..com",
+    "whatnot.com",
+    "poshmark.com",
+    "coddy.tech",
+    "geeksforgeeks.org",
+    "myminifactory.com",
+    "pi.fyi",
+    "plurk.com",
+    "community.shopify.com",
+    "pexels.com
 ]
 
 # Strong Cloudflare challenge-page markers (not the harmless injected scripts)
