@@ -399,7 +399,7 @@
     }
   },
     "leetcode.com": {
-    "url_template": "https://leetcode.com{matchedUser(username:\"{username}\"){username%20profile{realName%20aboutMe%20userAvatar}}}",
+    "url_template": "https://leetcode.com/graphql?query=query%7BmatchedUser(username%3A%22{username}%22)%7Busername%20profile%7BrealName%20aboutMe%20userAvatar%7D%7D%7D",
        "profile_url_template": "https://leetcode.com/u/{username}",
     "check_type": "status_code",
     "must_contain": "\"matchedUser\":{\"username\":",
