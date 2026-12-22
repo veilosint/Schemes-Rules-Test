@@ -710,7 +710,7 @@
     "fields": {
       "followers": {"type": "regex", "pattern": "followersCount:(\\d+)"},
       "following": {"type": "regex", "pattern": "followingCount:(\\d+)"},
-       "verified_at": {  "type": "regex", "pattern": "verifiedAt:\"?(\\d[^,\"}]*)"},  
+       "verified_at": {  "type": "regex", "pattern": "verifiedAt:\"?(\\d[^,\"}]*)"} 
     }
   },
    "guns.lol": {
