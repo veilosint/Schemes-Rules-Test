@@ -1,12 +1,22 @@
 { 
-  "about.me": {
-    "must_contain": "property=\"og:type\" content=\"profile\"",
-    "fields": {
-      "name": { "type": "meta", "attr": "name", "key": "author" },
-      "first_name": { "type": "meta", "attr": "property", "key": "profile:first_name" },
-      "last_name": { "type": "meta", "attr": "property", "key": "profile:last_name" },
-      "bio": { "type": "meta", "attr": "name", "key": "description" },
-      "avatar": { "type": "meta", "attr": "property", "key": "og:image" }
+ "about.me": {
+  "url_template": "https://about.me/{username}",
+  "check_type": "status_code",
+  "must_contain": "\"@type\":\"ProfilePage\"",
+  "fields": {
+    "user_id": {"type": "regex", "pattern": "\"user_id\"\\s*:\\s*(\\d+)"},
+    "username": {"type": "regex", "pattern": "\"user_name\"\\s*:\\s*\"([^\"]*)\""},
+    "first_name": {"type": "regex", "pattern": "\"first_name\"\\s*:\\s*\"([^\"]*)\""},
+    "last_name": {"type": "regex", "pattern": "\"last_name\"\\s*:\\s*\"([^\"]*)\""},
+    "bio": {"type": "regex", "pattern": "\"last_name\"\\s*:\\s*\"[^\"]*\"\\s*,\\s*\"bio\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\""},
+    "premium": {"type": "regex", "pattern": "\"premium\"\\s*:\\s*(true|false)"},
+    "location": {"type": "regex", "pattern": "\"locations\"\\s*:\\s*\\[\\s*\\{[^}]*?\"location\"\\s*:\\s*\"([^\"]*)\""},
+    "avatar": {"type": "regex", "pattern": "\"images\"\\s*:\\s*\\[\\s*\\{\\s*\"url\"\\s*:\\s*\"([^\"]*)\""},
+    "profile_url": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"ProfilePage\"\\s*,\\s*\"url\"\\s*:\\s*\"([^\"]*)\""},
+    "display_name": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"\\s*,\\s*\"name\"\\s*:\\s*\"([^\"]*)\""},
+    "short_bio": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[^}]*?\"description\"\\s*:\\s*\"([^\"]*)\""},
+    "job_title": {"type": "regex", "pattern": "\"jobTitle\"\\s*:\\s*\"([^\"]*)\""},
+    "interests": {"type": "regex", "pattern": "\"knowsAbout\"\\s*:\\s*\\[([^\\]]*)\\]"}
     }
   },
     "learn.microsoft.com": {
