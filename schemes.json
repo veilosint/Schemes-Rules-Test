@@ -448,8 +448,6 @@
   "spacehey.com": {
     "url_template": "https://spacehey.com/{username}",
     "check_type": "status_code",
-    "must_contain": "pfp-fallback",
-    "verify_field": "name",
     "fields": {
       "name": { "type": "regex", "pattern": "<p><b>([^<]*?)\\s+has\\s+<span class=\"count\">\\d+</span>\\s+friends\\.</b></p>" },
       "friends_count": { "type": "regex", "pattern": "<span class=\"count\">(\\d+)</span>\\s+friends\\." },
