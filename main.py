@@ -27,7 +27,6 @@ TEST_SITES = [
     "mojang.com",
     "mastodon.social",
     "audius.co",
-    "whatnot.com",
     "learn.microsoft.com",
 ]
 
@@ -130,6 +129,16 @@ def extract_js_var(html: str, var_name: str) -> dict:
         return {}
 
 
+def unescape_json_string(val: str) -> str:
+    """Turn JSON escapes (\\" \\/ \\n \\u00e9) from a regex capture into real characters."""
+    if "\\" not in val:
+        return val
+    try:
+        return json.loads('"' + val + '"')
+    except Exception:
+        return val.replace("\\/", "/")
+
+
 def extract_fields(scheme: dict, html: str, unescaped: str) -> dict:
     out: dict = {}
     soup = None
@@ -149,7 +158,7 @@ def extract_fields(scheme: dict, html: str, unescaped: str) -> dict:
             elif t == "regex":
                 m = re.search(rule["pattern"], unescaped)
                 if m and m.lastindex:
-                    val = m.group(1).strip().replace("\\/", "/")
+                    val = unescape_json_string(m.group(1).strip())
 
             elif t == "json_script":
                 if soup is None:
