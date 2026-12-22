@@ -409,19 +409,24 @@
       "gender": { "type": "js_var", "var_name": "GLOBAL", "path": "page_user.gender" }
     }
   },
-  "geeksforgeeks.org": {
-    "url_template": "https://www.geeksforgeeks.org/profile/{username}",
-    "must_contain": "profile_image_url",
-    "fields": {
-      "username": { "type": "regex", "pattern": "\\\\\"handle\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "name": { "type": "regex", "pattern": "\\\\\"name\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "bio": { "type": "regex", "pattern": "\\\\\"bio\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "avatar": { "type": "regex", "pattern": "\\\\\"profile_image_url\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "linkedin": { "type": "regex", "pattern": "\\\\\"linkedin_link\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" },
-      "followers": { "type": "regex", "pattern": "\\\\\"follower_count\\\\\"\\s*:\\s*(\\d+)" },
-      "following": { "type": "regex", "pattern": "\\\\\"following_count\\\\\"\\s*:\\s*(\\d+)" },
-      "posts": { "type": "regex", "pattern": "\\\\\"post_count\\\\\"\\s*:\\s*(\\d+)" },
-      "joined": { "type": "regex", "pattern": "\\\\\"created_date\\\\\"\\s*:\\s*\\\\\"([^\\\\\"]*)\\\\\"" }
+ "geeksforgeeks.org": {
+  "url_template": "https://www.geeksforgeeks.org/user/{username}/",
+  "check_type": "status_code",
+  "must_contain": "\\\"follower_count\\\":",
+  "fields": {
+    "handle": {"type": "regex", "pattern": "\\\\\"handle\\\\\":\\\\\"([^\"\\\\]*)\\\\\""},
+    "name": {"type": "regex", "pattern": "\\\\\"handle\\\\\":\\\\\"[^\"\\\\]*\\\\\",\\\\\"name\\\\\":\\\\\"([^\"\\\\]*)\\\\\""},
+    "bio": {"type": "regex", "pattern": "\\\\\"bio\\\\\":\\\\\"([^\"\\\\]*)\\\\\""},
+    "phone": {"type": "regex", "pattern": "\\\\\"phone\\\\\":\\\\\"([^\"\\\\]*)\\\\\""},
+    "email": {"type": "regex", "pattern": "\\\\\"email\\\\\":\\\\\"([^\"\\\\]*)\\\\\""},
+    "avatar": {"type": "regex", "pattern": "\\\\\"profile_image_url\\\\\":\\\\\"([^\"\\\\]*)\\\\\""},
+    "linkedin": {"type": "regex", "pattern": "\\\\\"linkedin_link\\\\\":\\\\\"([^\"\\\\]*)\\\\\""},
+    "experience": {"type": "regex", "pattern": "\\\\\"experience\\\\\":(\\d+)"},
+    "degree": {"type": "regex", "pattern": "\\\\\"qualification\\\\\":\\\\\"([^\"\\\\]*)\\\\\""},
+    "institution": {"type": "regex", "pattern": "\\\\\"institution\\\\\":\\\\\"([^\"\\\\]*)\\\\\""},
+    "graduation_year": {"type": "regex", "pattern": "\\\\\"graduationYear\\\\\":\\\\\"([^\"\\\\]*)\\\\\""},
+    "followers": {"type": "regex", "pattern": "\\\\\"follower_count\\\\\":(\\d+)"},
+    "following": {"type": "regex", "pattern": "\\\\\"following_count\\\\\":(\\d+)"}
     }
   },
     "audius.co": {
