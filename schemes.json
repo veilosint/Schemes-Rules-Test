@@ -325,7 +325,7 @@
     }
   },
    "fandom.com": {
-    "url_template": "https://fandom.com/{username}&usprop=registration|editcount|groups|gender&format=json",
+    "url_template": "https://community.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=blockinfo|groups|editcount|registration|gender&format=json",
     "check_type": "message",
     "must_contain": "\"userid\":",
     "absence_strs": ["\"missing\":", "\"invalid\":"],
