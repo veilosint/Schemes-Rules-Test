@@ -519,7 +519,7 @@
     }
   },
  "nationstates.net": {
-    "url_template": "www.nationstates.net/cgi-bin/api.cgi?nation={username}",
+    "url_template": "https://www.nationstates.net/cgi-bin/api.cgi?nation={username}",
      "profile_url_template": "https://www.nationstates.net/nation={username}",
     "check_type": "status_code",
     "must_contain": "<NAME>",
