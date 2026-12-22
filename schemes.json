@@ -703,6 +703,16 @@
       "photos_count": { "type": "regex", "pattern": "\\\\\"photos_count\\\\\"\\s*:\\s*(\\d+)" }
     }
   },
+  "whop.com": {
+    "url_template": "https://whop.com/@{username}/",
+    "check_type": "status_code",
+    "must_contain": "followersCount:",
+    "fields": {
+      "followers": {"type": "regex", "pattern": "followersCount:(\\d+)"},
+      "following": {"type": "regex", "pattern": "followingCount:(\\d+)"},
+       "verified_at": {  "type": "regex", "pattern": "verifiedAt:\"?(\\d[^,\"}]*)"},  
+    }
+  },
    "guns.lol": {
   "url_template": "https://guns.lol/{username}",
   "check_type": "status_code",
