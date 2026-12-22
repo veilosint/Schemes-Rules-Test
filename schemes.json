@@ -155,7 +155,6 @@
     "url_template": "https://cara.app/{username}",
     "check_type": "status_code",
     "must_contain": "\"user\":{\"id\":",
-    "verify_field": "slug",
     "fields": {
       "id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{\\s*\"id\"\\s*:\\s*\"([^\"\\\\]*)\"" },
       "name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^{}]*\"name\"\\s*:\\s*\"([^\"\\\\]*)\"" },
