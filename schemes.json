@@ -98,14 +98,10 @@
     "fields": {
       "uid": { "type": "regex", "pattern": "\"id\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"([^\"]*)\"" },
-      "slug": { "type": "regex", "pattern": "\"slug\"\\s*:\\s*\"([^\"]*)\"" },
       "profile_url": { "type": "regex", "pattern": "\"url\"\\s*:\\s*\"([^\"]*)\"" },
       "avatar": { "type": "regex", "pattern": "\"profile_image_url\"\\s*:\\s*\"([^\"]*)\"" },
       "timezone": { "type": "regex", "pattern": "\"time_zone\"\\s*:\\s*\"([^\"]*)\"" },
-      "role": { "type": "regex", "pattern": "\"role\"\\s*:\\s*\"([^\"]*)\"" },
-      "is_premium": { "type": "regex", "pattern": "\"is_premium\"\\s*:\\s*(true|false)" },
-      "plan": { "type": "regex", "pattern": "\"plan\"\\s*:\\s*\\{[^}]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
-      "channel_url": { "type": "regex", "pattern": "\"channel\"\\s*:\\s*\\{[^}]*?\"url\"\\s*:\\s*\"([^\"]*)\"" }
+      "is_premium": { "type": "regex", "pattern": "\"is_premium\"\\s*:\\s*(true|false)" }
     }
   },
   "pollev.com": {
