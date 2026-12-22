@@ -32,7 +32,7 @@
     }
   },
     "community.spline.design": {
-    "url_template": "https://spline.design@{username}",
+    "url_template": "https://spline.design/@{username}",
     "check_type": "status_code",
     "must_contain": "\"page\":\"/[handle]\"",
     "verify_field": "username",
