@@ -31,6 +31,16 @@
       "joined": { "type": "regex", "pattern": "\"createdOn\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
+    "community.spline.design": {
+    "url_template": "https://spline.design@{username}",
+    "check_type": "status_code",
+    "must_contain": "\"page\":\"/[handle]\"",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"query\"\\s*:\\s*\\{\\s*\"handle\"\\s*:\\s*\"@?([^\"\\\\]*)\"" },
+      "profile_url": { "type": "regex", "pattern": "\"url\"\\s*:\\s*\"(https://community\\.spline\\.design/@[^\"\\\\]*)\"" }
+    }
+  },
     "vine.co": {
     "url_template": "https://vine.co/api/users/profiles/vanity/{username}",
       "profile_url_template": "https://vine.co/{username}",
