@@ -45,7 +45,7 @@ TEST_SITES = [
     "wanderlog.com",
     "behance.net",
     "hackster.io",
-    "uido.com",
+    "udio.com",
     "biggerpockets.com",
     "rive.app",
     "gofundme.com",
