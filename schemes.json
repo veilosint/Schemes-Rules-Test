@@ -445,22 +445,9 @@
       "dateSignUp": { "type": "regex", "pattern": "\"data\"\\s*:\\s*\\{[^{}]*\"dateSignUp\"\\s*:\\s*(?:\"([^\"\\\\]*)\"|null)" }
     }
   },
-  "spacehey.com": {
-    "url_template": "https://spacehey.com/{username}",
-    "check_type": "status_code",
-    "fields": {
-      "name": { "type": "regex", "pattern": "<p><b>([^<]*?)\\s+has\\s+<span class=\"count\">\\d+</span>\\s+friends\\.</b></p>" },
-      "friends_count": { "type": "regex", "pattern": "<span class=\"count\">(\\d+)</span>\\s+friends\\." },
-      "avatar": { "type": "regex", "pattern": "<img class=\"pfp-fallback\"\\s+src=\"([^\"]*)\"" },
-      "bio": { "type": "regex", "pattern": "alt=\"[^\"]*profile picture\">\\s*<p>[^<]*</p>\\s*<p>([^<]*)</p>" },
-      "last_active": { "type": "regex", "pattern": "<time class=\"ago\">(\\d+)</time>" }
-    }
-  },
   "lyricstranslate.com": {
     "url_template": "https://lyricstranslate.com/en/translator/{username}",
     "check_type": "status_code",
-    "must_contain": "profile__joined",
-    "verify_field": "joined",
     "fields": {
       "joined": { "type": "regex", "pattern": "<div class=\"profile__joined[^\"]*\">\\s*Joined:\\s*([^<]*?)\\s*</div>" },
       "translations": { "type": "regex", "pattern": "data-subtab=\"translations\"><span class=\"full-text\">(\\d+)\\s+translations?</span>" }
