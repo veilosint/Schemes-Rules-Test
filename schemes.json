@@ -410,7 +410,7 @@
     }
   },
  "geeksforgeeks.org": {
-  "url_template": "https://www.geeksforgeeks.org/user/{username}/",
+  "url_template": "https://www.geeksforgeeks.org/profile/{username}",
   "check_type": "status_code",
   "must_contain": "\\\"follower_count\\\":",
   "fields": {
