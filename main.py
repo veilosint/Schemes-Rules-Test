@@ -45,7 +45,7 @@ TEST_SITES = [
     "wanderlog.com",
     "behance.net",
     "hackster.io",
-    "wwikidot.com",
+    "wikidot.com",
     "aryion.com",
     "giantbomb.com",
     "direct.me",
