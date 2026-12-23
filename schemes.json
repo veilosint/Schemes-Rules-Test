@@ -49,24 +49,11 @@
     "fields": {
       "username": { "type": "regex", "pattern": "\"displayname\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
       "user_id": { "type": "regex", "pattern": "\"id\"\\s*:\\s*(\\d+)" },
-      "profile_key": { "type": "regex", "pattern": "\"key\"\\s*:\\s*\"(/people/[^\"]+)\"" },
       "created_at": { "type": "regex", "pattern": "\"created\"\\s*:\\s*\\{[^}]*\"value\"\\s*:\\s*\"([^\"]+)\"" },
       "updated_at": { "type": "regex", "pattern": "\"last_modified\"\\s*:\\s*\\{[^}]*\"value\"\\s*:\\s*\"([^\"]+)\"" },
-      "revision": { "type": "regex", "pattern": "\"revision\"\\s*:\\s*(\\d+)" },
-      "account_type": { "type": "regex", "pattern": "\"type\"\\s*:\\s*\\{\\s*\"key\"\\s*:\\s*\"([^\"]+)\"" }
-    }
-  },
-  "wowhead.com": {
-    "url_template": "https://www.wowhead.com/user={username}",
-    "check_type": "status_code",
-    "verify_field": "username",
-    "fields": {
-      "username": { "type": "regex", "pattern": "\"user(?:name)?\"\\s*:\\s*\"([^\"]+)\"" },
-      "join_date": { "type": "regex", "pattern": "Joined:\\\\s*([^\\\\\\\\]+)" },
-      "consecutive_visits": { "type": "regex", "pattern": "Consecutive visits:\\\\s*(\\d+)" },
-      "reputation": { "type": "regex", "pattern": "Reputation:\\\\s*([\\d,]+)" }
-    }
-  },
+      "revision": { "type": "regex", "pattern": "\"revision\"\\s*:\\s*(\\d+)" }
+     }
+   },
   "webtoons.com": {
     "url_template": "https://www.webtoons.com/p/community/en/u/{username}",
     "check_type": "status_code",
@@ -99,7 +86,7 @@
     }
   },
   "miro.com": {
-    "url_template": "https://miro.com/templates/profile/{username}/",
+    "url_template": "https://miro.com/microverse/{username}/",
     "check_type": "status_code",
     "fields": {
       "user_id": { "type": "regex", "pattern": "\"id\"\\s*:\\s*\"(\\d+)\"" },
