@@ -831,7 +831,7 @@
   },
     "github.com": {
     "url_template": "https://api.github.com/users/{username}",
-      "profile_url_template": "https://github.com/{username",
+      "profile_url_template": "https://github.com/{username}",
     "check_type": "status_code",
     "must_contain": "\"node_id\":",
     "verify_field": "username",
