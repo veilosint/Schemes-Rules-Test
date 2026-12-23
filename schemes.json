@@ -887,8 +887,6 @@
   "url_template": "https://en.gravatar.com/{username}.json",
   "profile_url_template": "https://gravatar.com/{username}",
   "check_type": "status_code",
-  "must_contain": "\"entry\"",
-  "verify_field": "preferred_username",
   "fields": {
     "profile_url": { "type": "regex", "pattern": "\"profileUrl\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "thumbnail_url": { "type": "regex", "pattern": "\"thumbnailUrl\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
