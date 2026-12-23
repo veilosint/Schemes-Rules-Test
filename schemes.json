@@ -14,6 +14,659 @@
     "display_name": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"\\s*,\\s*\"name\"\\s*:\\s*\"([^\"]*)\""}
     }
   },
+  "hex.pm": {
+    "url_template": "https://hex.pm/api/users/{username}",
+    "profile_url_template": "https://hex.pm/users/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"inserted_at\":",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"([^\"]+)\"" },
+      "display_name": { "type": "regex", "pattern": "\"full_name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "email": { "type": "regex", "pattern": "\"email\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "created_at": { "type": "regex", "pattern": "\"inserted_at\"\\s*:\\s*\"([^\"]+)\"" },
+      "updated_at": { "type": "regex", "pattern": "\"updated_at\"\\s*:\\s*\"([^\"]+)\"" }
+    }
+  },
+  "pcgamer.com": {
+    "url_template": "https://www.pcgamer.com/author/{username}/",
+    "check_type": "status_code",
+    "fields": {
+      "display_name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "description": { "type": "regex", "pattern": "\"description\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "job_title": { "type": "regex", "pattern": "\"jobTitle\"\\s*:\\s*\"([^\"]+)\"" },
+      "email": { "type": "regex", "pattern": "\"email\"\\s*:\\s*\"([^\"]+)\"" },
+      "profile_image": { "type": "regex", "pattern": "\"image\"\\s*:\\s*\\{[^}]*\"url\"\\s*:\\s*\"([^\"]+)\"" },
+      "twitter": { "type": "regex", "pattern": "\"sameAs\"\\s*:\\s*\\[\\s*\"(https?://(?:www\\.)?twitter\\.com/[^\"]+)\"" },
+      "linkedin": { "type": "regex", "pattern": "\"sameAs\"\\s*:\\s*\\[[^\\]]*\"(https?://(?:www\\.)?linkedin\\.com/[^\"]+)\"" }
+    }
+  },
+  "bulbapedia.bulbagarden.net": {
+    "url_template": "https://bulbapedia.bulbagarden.net/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups&format=json",
+    "profile_url_template": "https://bulbapedia.bulbagarden.net/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "verify_field": "name",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"([^\"]+)\"" },
+      "user_id": { "type": "regex", "pattern": "\"userid\"\\s*:\\s*(\\d+)" },
+      "edit_count": { "type": "regex", "pattern": "\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration_date": { "type": "regex", "pattern": "\"registration\"\\s*:\\s*\"([^\"]+)\"" },
+      "groups": { "type": "regex", "pattern": "\"groups\"\\s*:\\s*\\[([^\\]]*)\\]" }
+    }
+  },
+  "openlibrary.org": {
+    "url_template": "https://openlibrary.org/people/{username}.json",
+    "profile_url_template": "https://openlibrary.org/people/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"displayname\":",
+    "verify_field": "displayname",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"displayname\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"id\"\\s*:\\s*(\\d+)" },
+      "profile_key": { "type": "regex", "pattern": "\"key\"\\s*:\\s*\"(/people/[^\"]+)\"" },
+      "created_at": { "type": "regex", "pattern": "\"created\"\\s*:\\s*\\{[^}]*\"value\"\\s*:\\s*\"([^\"]+)\"" },
+      "updated_at": { "type": "regex", "pattern": "\"last_modified\"\\s*:\\s*\\{[^}]*\"value\"\\s*:\\s*\"([^\"]+)\"" },
+      "revision": { "type": "regex", "pattern": "\"revision\"\\s*:\\s*(\\d+)" },
+      "account_type": { "type": "regex", "pattern": "\"type\"\\s*:\\s*\\{\\s*\"key\"\\s*:\\s*\"([^\"]+)\"" }
+    }
+  },
+  "wowhead.com": {
+    "url_template": "https://www.wowhead.com/user={username}",
+    "check_type": "status_code",
+    "must_contain": "WH.markup.printHtml",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user(?:name)?\"\\s*:\\s*\"([^\"]+)\"" },
+      "join_date": { "type": "regex", "pattern": "Joined:\\\\s*([^\\\\\\\\]+)" },
+      "consecutive_visits": { "type": "regex", "pattern": "Consecutive visits:\\\\s*(\\d+)" },
+      "reputation": { "type": "regex", "pattern": "Reputation:\\\\s*([\\d,]+)" }
+    }
+  },
+  "webtoons.com": {
+    "url_template": "https://www.webtoons.com/p/community/en/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "followerCount",
+    "verify_field": "nickname",
+    "fields": {
+      "nickname": { "type": "regex", "pattern": "\\\\?\"nickname\\\\?\"\\s*:\\s*\\\\?\"((?:[^\"\\\\]|\\\\.)*)" },
+      "language": { "type": "regex", "pattern": "\\\\?\"language\\\\?\"\\s*:\\s*\\\\?\"([^\"]+)" },
+      "follower_count": { "type": "regex", "pattern": "\\\\?\"followerCount\\\\?\"\\s*:\\s*(\\d+)" },
+      "support_languages": { "type": "regex", "pattern": "\\\\?\"supportLanguages\\\\?\"\\s*:\\s*\\[([^\\]]*)\\]" },
+      "bio": { "type": "regex", "pattern": "\\\\?\"bio\\\\?\"\\s*:\\s*\\\\?\"((?:[^\"\\\\]|\\\\.)*)" }
+    }
+  },
+  "commaful.com": {
+    "url_template": "https://commaful.com/play/{username}/",
+    "check_type": "status_code",
+    "must_contain": "profile_picture",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "username\\s*:\\s*[\"']([^\"']+)[\"']" },
+      "display_name": { "type": "regex", "pattern": "nickname\\s*:\\s*[\"']([^\"']+)[\"']" },
+      "profile_picture": { "type": "regex", "pattern": "profile_picture\\s*:\\s*[\"']([^\"']+)[\"']" },
+      "background_picture": { "type": "regex", "pattern": "background_picture\\s*:\\s*[\"']([^\"']+)[\"']" },
+      "description": { "type": "regex", "pattern": "description\\s*:\\s*[\"']((?:[^\"'\\\\]|\\\\.)*)[\"']" },
+      "story_count": { "type": "regex", "pattern": "story_count\\s*:\\s*(\\d+)" },
+      "reaction_count": { "type": "regex", "pattern": "reaction_count\\s*:\\s*(\\d+)" },
+      "follower_count": { "type": "regex", "pattern": "follower_count\\s*:\\s*(\\d+)" },
+      "following_count": { "type": "regex", "pattern": "following_count\\s*:\\s*(\\d+)" },
+      "num_words_read": { "type": "regex", "pattern": "num_words_read\\s*:\\s*(\\d+)" }
+    }
+  },
+  "miro.com": {
+    "url_template": "https://miro.com/templates/profile/{username}/",
+    "check_type": "status_code",
+    "must_contain": "\"handle\":",
+    "verify_field": "handle",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"id\"\\s*:\\s*\"(\\d+)\"" },
+      "display_name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "username": { "type": "regex", "pattern": "\"handle\"\\s*:\\s*\"([^\"]+)\"" },
+      "profile_image": { "type": "regex", "pattern": "\"imageUrl\"\\s*:\\s*\"([^\"]+)\"" },
+      "description": { "type": "regex", "pattern": "\"description\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "role": { "type": "regex", "pattern": "\"role\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" }
+    }
+  },
+  "community.openapi.com": {
+    "url_template": "https://community.openai.com/u/{username}.json",
+    "profile_url_template": "https://community.openai.com/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"([^\"]+)\"" },
+      "display_name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"id\"\\s*:\\s*(\\d+)" },
+      "avatar_template": { "type": "regex", "pattern": "\"avatar_template\"\\s*:\\s*\"([^\"]+)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"profile_hidden\"\\s*:\\s*(true|false)" },
+      "title": { "type": "regex", "pattern": "\"title\"\\s*:\\s*(?:\"((?:[^\"\\\\]|\\\\.)*)\"|(null))" },
+      "primary_group": { "type": "regex", "pattern": "\"primary_group_name\"\\s*:\\s*(?:\"([^\"]+)\"|(null))" }
+    }
+  },
+  {
+  "bubble.io": {
+    "url_template": "https://forum.bubble.io/u/{username}.json",
+    "profile_url_template": "https://forum.bubble.io/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"username\"\\s*:\\s*\"([^\"]+)\"" },
+      "display_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"id\"\\s*:\\s*(\\d+)" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"avatar_template\"\\s*:\\s*\"([^\"]+)\"" },
+      "created_at": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"created_at\"\\s*:\\s*\"([^\"]+)\"" },
+      "last_seen_at": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"last_seen_at\"\\s*:\\s*\"([^\"]+)\"" },
+      "title": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"title\"\\s*:\\s*(?:\"((?:[^\"\\\\]|\\\\.)*)\"|(null))" },
+      "badge_count": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"badge_count\"\\s*:\\s*(\\d+)" },
+      "time_read": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"time_read\"\\s*:\\s*(\\d+)" },
+      "profile_view_count": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"profile_view_count\"\\s*:\\s*(\\d+)" },
+      "bio_excerpt": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"bio_excerpt\"\\s*:\\s*(?:\"((?:[^\"\\\\]|\\\\.)*)\"|(null))" },
+      "location": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"location\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "admin": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"admin\"\\s*:\\s*(true|false)" }
+    }
+  },
+  "meta.discourse.org": {
+    "url_template": "https://meta.discourse.org/u/{username}.json",
+    "profile_url_template": "https://meta.discourse.org/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"username\"\\s*:\\s*\"([^\"]+)\"" },
+      "display_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"id\"\\s*:\\s*(\\d+)" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"avatar_template\"\\s*:\\s*\"([^\"]+)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"profile_hidden\"\\s*:\\s*(true|false)" },
+      "title": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"title\"\\s*:\\s*(?:\"((?:[^\"\\\\]|\\\\.)*)\"|(null))" },
+      "primary_group": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"primary_group_name\"\\s*:\\s*(?:\"([^\"]+)\"|(null))" }
+    }
+  },
+  "pytorch.org": {
+    "url_template": "https://discuss.pytorch.org/u/{username}.json",
+    "profile_url_template": "https://discuss.pytorch.org/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"username\"\\s*:\\s*\"([^\"]+)\"" },
+      "display_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"id\"\\s*:\\s*(\\d+)" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"avatar_template\"\\s*:\\s*\"([^\"]+)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"profile_hidden\"\\s*:\\s*(true|false)" },
+      "title": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"title\"\\s*:\\s*(?:\"((?:[^\"\\\\]|\\\\.)*)\"|(null))" },
+      "primary_group": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"primary_group_name\"\\s*:\\s*(?:\"([^\"]+)\"|(null))" }
+    }
+  },
+  "obsidian.md": {
+    "url_template": "https://forum.obsidian.md/u/{username}.json",
+    "profile_url_template": "https://forum.obsidian.md/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"username\"\\s*:\\s*\"([^\"]+)\"" },
+      "display_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"id\"\\s*:\\s*(\\d+)" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"avatar_template\"\\s*:\\s*\"([^\"]+)\"" },
+      "created_at": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"created_at\"\\s*:\\s*\"([^\"]+)\"" },
+      "last_seen_at": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"last_seen_at\"\\s*:\\s*\"([^\"]+)\"" },
+      "badge_count": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"badge_count\"\\s*:\\s*(\\d+)" },
+      "time_read": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"time_read\"\\s*:\\s*(\\d+)" },
+      "profile_view_count": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"profile_view_count\"\\s*:\\s*(\\d+)" },
+      "title": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"title\"\\s*:\\s*(?:\"((?:[^\"\\\\]|\\\\.)*)\"|(null))" }
+    }
+  },
+  "cursor.com": {
+    "url_template": "https://forum.cursor.com/u/{username}.json",
+    "profile_url_template": "https://forum.cursor.com/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"username\"\\s*:\\s*\"([^\"]+)\"" },
+      "display_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"id\"\\s*:\\s*(\\d+)" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"avatar_template\"\\s*:\\s*\"([^\"]+)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"profile_hidden\"\\s*:\\s*(true|false)" },
+      "title": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"title\"\\s*:\\s*(?:\"((?:[^\"\\\\]|\\\\.)*)\"|(null))" },
+      "primary_group": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"primary_group_name\"\\s*:\\s*(?:\"([^\"]+)\"|(null))" }
+    }
+  },
+  "brave.app": {
+    "url_template": "https://community.brave.app/u/{username}.json",
+    "profile_url_template": "https://community.brave.app/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"username\"\\s*:\\s*\"([^\"]+)\"" },
+      "display_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"id\"\\s*:\\s*(\\d+)" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"avatar_template\"\\s*:\\s*\"([^\"]+)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"profile_hidden\"\\s*:\\s*(true|false)" },
+      "title": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"title\"\\s*:\\s*(?:\"((?:[^\"\\\\]|\\\\.)*)\"|(null))" },
+      "primary_group": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"primary_group_name\"\\s*:\\s*(?:\"([^\"]+)\"|(null))" }
+    }
+  },
+  "rust-lang.org": {
+    "url_template": "https://users.rust-lang.org/u/{username}.json",
+    "profile_url_template": "https://users.rust-lang.org/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"username\"\\s*:\\s*\"([^\"]+)\"" },
+      "display_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"id\"\\s*:\\s*(\\d+)" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"avatar_template\"\\s*:\\s*\"([^\"]+)\"" },
+      "created_at": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"created_at\"\\s*:\\s*\"([^\"]+)\"" },
+      "last_seen_at": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"last_seen_at\"\\s*:\\s*\"([^\"]+)\"" },
+      "badge_count": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"badge_count\"\\s*:\\s*(\\d+)" },
+      "time_read": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"time_read\"\\s*:\\s*(\\d+)" },
+      "profile_view_count": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"profile_view_count\"\\s*:\\s*(\\d+)" },
+      "location": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"location\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "title": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"title\"\\s*:\\s*(?:\"((?:[^\"\\\\]|\\\\.)*)\"|(null))" },
+      "admin": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"admin\"\\s*:\\s*(true|false)" }
+    }
+  },
+  "python.org": {
+    "url_template": "https://discuss.python.org/u/{username}.json",
+    "profile_url_template": "https://discuss.python.org/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"username\"\\s*:\\s*\"([^\"]+)\"" },
+      "display_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"id\"\\s*:\\s*(\\d+)" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"avatar_template\"\\s*:\\s*\"([^\"]+)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"profile_hidden\"\\s*:\\s*(true|false)" },
+      "title": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"title\"\\s*:\\s*(?:\"((?:[^\"\\\\]|\\\\.)*)\"|(null))" },
+      "primary_group": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"primary_group_name\"\\s*:\\s*(?:\"([^\"]+)\"|(null))" }
+    }
+  },
+  "nixos.org": {
+    "url_template": "https://discourse.nixos.org/u/{username}.json",
+    "profile_url_template": "https://discourse.nixos.org/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"username\"\\s*:\\s*\"([^\"]+)\"" },
+      "display_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"id\"\\s*:\\s*(\\d+)" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"avatar_template\"\\s*:\\s*\"([^\"]+)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"profile_hidden\"\\s*:\\s*(true|false)" },
+      "title": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"title\"\\s*:\\s*(?:\"((?:[^\"\\\\]|\\\\.)*)\"|(null))" },
+      "primary_group": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*\"primary_group_name\"\\s*:\\s*(?:\"([^\"]+)\"|(null))" }
+    }
+  },
+  "godotengine.org": {
+    "url_template": "https://forum.godotengine.org/u/{username}.json",
+    "profile_url_template": "https://forum.godotengine.org/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "display_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"([^\"]*)\"" },
+      "created_at": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"created_at\"\\s*:\\s*\"([^\"]*)\"" },
+      "last_seen_at": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"last_seen_at\"\\s*:\\s*\"([^\"]*)\"" },
+      "title": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"title\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "location": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"location\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "bio_raw": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"bio_raw\"\\s*:\\s*(?:\"((?:\\\\.|[^\"\\\\])*)\"|(null))" },
+      "profile_hidden": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"profile_hidden\"\\s*:\\s*(true|false)" },
+      "primary_group_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"primary_group_name\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "badge_count": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"badge_count\"\\s*:\\s*(\\d+)" },
+      "profile_view_count": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"profile_view_count\"\\s*:\\s*(\\d+)" }
+    }
+  },
+  "blender.org": {
+    "url_template": "https://forum.blender.org/u/{username}.json",
+    "profile_url_template": "https://forum.blender.org/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "display_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"([^\"]*)\"" },
+      "created_at": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"created_at\"\\s*:\\s*\"([^\"]*)\"" },
+      "last_seen_at": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"last_seen_at\"\\s*:\\s*\"([^\"]*)\"" },
+      "title": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"title\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "location": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"location\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "bio_raw": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"bio_raw\"\\s*:\\s*(?:\"((?:\\\\.|[^\"\\\\])*)\"|(null))" },
+      "profile_view_count": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"profile_view_count\"\\s*:\\s*(\\d+)" },
+      "badge_count": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"badge_count\"\\s*:\\s*(\\d+)" }
+    }
+  },
+  "kubernetes.io": {
+    "url_template": "https://discuss.kubernetes.io/u/{username}.json",
+    "profile_url_template": "https://discuss.kubernetes.io/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "display_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"([^\"]*)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"profile_hidden\"\\s*:\\s*(true|false)" },
+      "title": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"title\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "primary_group_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"primary_group_name\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
+    }
+  },
+  "julialang.org": {
+    "url_template": "https://discourse.julialang.org/u/{username}.json",
+    "profile_url_template": "https://discourse.julialang.org/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "display_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"([^\"]*)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"profile_hidden\"\\s*:\\s*(true|false)" },
+      "title": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"title\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "primary_group_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"primary_group_name\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
+    }
+  },
+  "auth0.com": {
+    "url_template": "https://community.auth0.com/u/{username}.json",
+    "profile_url_template": "https://community.auth0.com/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "display_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"([^\"]*)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"profile_hidden\"\\s*:\\s*(true|false)" },
+      "title": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"title\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "primary_group_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"primary_group_name\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
+    }
+  },
+  "letsencrypt.org": {
+    "url_template": "https://community.letsencrypt.org/u/{username}.json",
+    "profile_url_template": "https://community.letsencrypt.org/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "display_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"([^\"]*)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"profile_hidden\"\\s*:\\s*(true|false)" },
+      "title": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"title\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "primary_group_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"primary_group_name\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
+    }
+  },
+  "endeavouros.com": {
+    "url_template": "https://forum.endeavouros.com/u/{username}.json",
+    "profile_url_template": "https://forum.endeavouros.com/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "display_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"([^\"]*)\"" },
+      "created_at": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"created_at\"\\s*:\\s*\"([^\"]*)\"" },
+      "last_seen_at": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"last_seen_at\"\\s*:\\s*\"([^\"]*)\"" },
+      "title": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"title\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "location": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"location\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "bio_raw": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"bio_raw\"\\s*:\\s*(?:\"((?:\\\\.|[^\"\\\\])*)\"|(null))" },
+      "badge_count": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"badge_count\"\\s*:\\s*(\\d+)" },
+      "profile_view_count": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"profile_view_count\"\\s*:\\s*(\\d+)" }
+    }
+  },
+  "fedoraproject.org": {
+    "url_template": "https://discussion.fedoraproject.org/u/{username}.json",
+    "profile_url_template": "https://discussion.fedoraproject.org/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "display_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"([^\"]*)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"profile_hidden\"\\s*:\\s*(true|false)" },
+      "title": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"title\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "primary_group_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"primary_group_name\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
+    }
+  },
+  "ubuntu.com": {
+    "url_template": "https://discourse.ubuntu.com/u/{username}.json",
+    "profile_url_template": "https://discourse.ubuntu.com/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "display_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"([^\"]*)\"" },
+      "created_at": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"created_at\"\\s*:\\s*\"([^\"]*)\"" },
+      "last_seen_at": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"last_seen_at\"\\s*:\\s*\"([^\"]*)\"" },
+      "title": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"title\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "primary_group_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"primary_group_name\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "badge_count": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"badge_count\"\\s*:\\s*(\\d+)" },
+      "profile_view_count": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"profile_view_count\"\\s*:\\s*(\\d+)" },
+      "gamification_score": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"gamification_score\"\\s*:\\s*(\\d+)" }
+    }
+  },
+  "streamlit.io": {
+    "url_template": "https://discuss.streamlit.io/u/{username}.json",
+    "profile_url_template": "https://discuss.streamlit.io/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":{",
+    "verify_field": "username",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"([^\"]*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "display_name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"([^\"]*)\"" },
+      "created_at": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"created_at\"\\s*:\\s*\"([^\"]*)\"" },
+      "last_seen_at": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"last_seen_at\"\\s*:\\s*\"([^\"]*)\"" },
+      "title": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"title\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "bio_raw": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"bio_raw\"\\s*:\\s*(?:\"((?:\\\\.|[^\"\\\\])*)\"|(null))" },
+      "badge_count": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"badge_count\"\\s*:\\s*(\\d+)" },
+      "profile_view_count": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"profile_view_count\"\\s*:\\s*(\\d+)" },
+      "gamification_score": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"gamification_score\"\\s*:\\s*(\\d+)" }
+    }
+  },
+  "minecraft.wiki": {
+    "url_template": "https://minecraft.wiki/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://minecraft.wiki/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "verify_field": "name",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+    }
+  },
+  "terraria.wiki.gg": {
+    "url_template": "https://terraria.wiki.gg/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://terraria.wiki.gg/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "verify_field": "name",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+    }
+  },
+  "stardewvalleywiki.com": {
+    "url_template": "https://stardewvalleywiki.com/mediawiki/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://stardewvalleywiki.com/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "verify_field": "name",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+    }
+  },
+  "en.uesp.net": {
+    "url_template": "https://en.uesp.net/w/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://en.uesp.net/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "verify_field": "name",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+    }
+  },
+  "halopedia.org": {
+    "url_template": "https://www.halopedia.org/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://www.halopedia.org/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "verify_field": "name",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+    }
+  },
+  "mariowiki.com": {
+    "url_template": "https://www.mariowiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://www.mariowiki.com/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "verify_field": "name",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+    }
+  },
+  "wikirby.com": {
+    "url_template": "https://wikirby.com/w/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://wikirby.com/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "verify_field": "name",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+    }
+  },
+  "ssbwiki.com": {
+    "url_template": "https://www.ssbwiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://www.ssbwiki.com/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "verify_field": "name",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+    }
+  },
+  "commons.wikimedia.org": {
+    "url_template": "https://commons.wikimedia.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://commons.wikimedia.org/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "verify_field": "name",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+    }
+  },
+  "wikidata.org": {
+    "url_template": "https://www.wikidata.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://www.wikidata.org/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "verify_field": "name",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+    }
+  },
+  "en.wikiquote.org": {
+    "url_template": "https://en.wikiquote.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://en.wikiquote.org/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "verify_field": "name",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+    }
+  },
+  "en.wikibooks.org": {
+    "url_template": "https://en.wikibooks.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://en.wikibooks.org/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "verify_field": "name",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+    }
+  },
+  "wiki.openstreetmap.org": {
+    "url_template": "https://wiki.openstreetmap.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://wiki.openstreetmap.org/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "verify_field": "name",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+    }
+  },
     "learn.microsoft.com": {
     "url_template": "https://learn.microsoft.com/api/profiles/{username}",
    "profile_url_template": "https://learn.microsoft.com/en-us/users/{username}/",
