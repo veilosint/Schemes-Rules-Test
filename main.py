@@ -63,7 +63,7 @@ TEST_SITES = [
     "lyricstranslate.com",
     "kwork.ru",
     "community.spline.design",
-    "calendly.com","
+    "calendly.com",
     "linktr.ee",
     "freelance.ru",
     "codeacademy.com",
