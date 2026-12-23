@@ -808,10 +808,7 @@
       "bio": { "type": "regex", "pattern": "\"bio\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
       "followers": { "type": "regex", "pattern": "\"followers\"\\s*:\\s*(\\d+)" },
       "avatar_url": { "type": "regex", "pattern": "\"logo\"\\s*:\\s*\"(https://[^\"]+)\"" },
-      "banner_url": { "type": "regex", "pattern": "\"banner\"\\s*:\\s*\"(https://[^\"]+)\"" },
-      "created_at": { "type": "regex", "pattern": "\"createdAt\"\\s*:\\s*\"([^\"]+)\"" },
-      "banned": { "type": "regex", "pattern": "\"banned\"\\s*:\\s*(true|false)" },
-      "is_partner": { "type": "regex", "pattern": "\"isPartner\"\\s*:\\s*(true|false)" }
+      "created_at": { "type": "regex", "pattern": "\"createdAt\"\\s*:\\s*\"([^\"]+)\"" }
     }
   },
    "hey.xyz": {
@@ -823,7 +820,6 @@
       "username": { "type": "regex", "pattern": "\\(@([^)\\s]+)\\) on Hey" },
       "display_name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
       "bio": { "type": "regex", "pattern": "\"bio\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
-      "banner_url": { "type": "regex", "pattern": "\"coverPicture\"\\s*:\\s*\"(https://(?:[^\"\\\\]|\\\\.)*)\"" },
       "followers": { "type": "regex", "pattern": "\"followers\"\\s*:\\s*(\\d+)" },
       "following": { "type": "regex", "pattern": "\"following\"\\s*:\\s*(\\d+)" },
       "created_at": { "type": "regex", "pattern": "\"createdAt\"\\s*:\\s*\"([^\"]+)\"" }
@@ -839,15 +835,10 @@
       "username": { "type": "regex", "pattern": "\"login\"\\s*:\\s*\"([^\"]+)\"" },
       "user_id": { "type": "regex", "pattern": "\"id\"\\s*:\\s*(\\d+)" },
       "display_name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
-      "company": { "type": "regex", "pattern": "\"company\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
-      "blog": { "type": "regex", "pattern": "\"blog\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
       "location": { "type": "regex", "pattern": "\"location\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
       "bio": { "type": "regex", "pattern": "\"bio\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
       "twitter_username": { "type": "regex", "pattern": "\"twitter_username\"\\s*:\\s*\"([^\"]+)\"" },
       "avatar_url": { "type": "regex", "pattern": "\"avatar_url\"\\s*:\\s*\"(https://[^\"]+)\"" },
-      "profile_url": { "type": "regex", "pattern": "\"html_url\"\\s*:\\s*\"(https://github\\.com/[^\"]+)\"" },
-      "public_repos": { "type": "regex", "pattern": "\"public_repos\"\\s*:\\s*(\\d+)" },
-      "public_gists": { "type": "regex", "pattern": "\"public_gists\"\\s*:\\s*(\\d+)" },
       "followers": { "type": "regex", "pattern": "\"followers\"\\s*:\\s*(\\d+)" },
       "following": { "type": "regex", "pattern": "\"following\"\\s*:\\s*(\\d+)" },
       "created_at": { "type": "regex", "pattern": "\"created_at\"\\s*:\\s*\"([^\"]+)\"" },
@@ -875,13 +866,10 @@
     "verify_field": "username",
     "fields": {
       "username": { "type": "regex", "pattern": "<title>Etsy Shop for ([^<]+)</title>" },
-      "profile_url": { "type": "regex", "pattern": "<link>(https://www\\.etsy\\.com/shop/[^?<]+)(?:\\?[^<]*)?</link>" },
       "language": { "type": "regex", "pattern": "<language>([^<]+)</language>" },
       "latest_title": { "type": "regex", "pattern": "<item>\\s*<title>([^<]+)</title>" },
-      "latest_price": { "type": "regex", "pattern": "class=(?:\"|&quot;)price(?:\"|&quot;)(?:>|&gt;)([^<&]+)" },
       "latest_image_url": { "type": "regex", "pattern": "src=(?:\"|&quot;)(https://i\\.etsystatic\\.com/[^\"&]+)(?:\"|&quot;)" },
-      "latest_pub_date": { "type": "regex", "pattern": "<pubDate>([^<]+)</pubDate>" },
-      "latest_listing_url": { "type": "regex", "pattern": "<item>[\\s\\S]*?<link>(https://www\\.etsy\\.com/listing/[^?<]+)(?:\\?[^<]*)?</link>" }
+      "latest_pub_date": { "type": "regex", "pattern": "<pubDate>([^<]+)</pubDate>" }
     }
   },
    "bsky.app": {
@@ -893,14 +881,11 @@
     "fields": {
       "username": { "type": "regex", "pattern": "\"handle\"\\s*:\\s*\"([^.\"]+)(?:\\.bsky\\.social)?\"" },
       "handle": { "type": "regex", "pattern": "\"handle\"\\s*:\\s*\"([^\"]+)\"" },
-      "did": { "type": "regex", "pattern": "\"did\"\\s*:\\s*\"(did:[^\"]+)\"" },
       "display_name": { "type": "regex", "pattern": "\"displayName\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
       "bio": { "type": "regex", "pattern": "\"description\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
       "avatar_url": { "type": "regex", "pattern": "\"avatar\"\\s*:\\s*\"(https://[^\"]+)\"" },
-      "banner_url": { "type": "regex", "pattern": "\"banner\"\\s*:\\s*\"(https://[^\"]+)\"" },
       "followers": { "type": "regex", "pattern": "\"followersCount\"\\s*:\\s*(\\d+)" },
       "following": { "type": "regex", "pattern": "\"followsCount\"\\s*:\\s*(\\d+)" },
-      "posts": { "type": "regex", "pattern": "\"postsCount\"\\s*:\\s*(\\d+)" },
       "created_at": { "type": "regex", "pattern": "\"createdAt\"\\s*:\\s*\"([^\"]+)\"" }
     }
   },
@@ -914,14 +899,11 @@
       "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"([^\"]+)\"" },
       "display_name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
       "user_id": { "type": "regex", "pattern": "\"channel\"\\s*:\\s*\\{\\s*\"guid\"\\s*:\\s*\"(\\d+)\"" },
-      "did": { "type": "regex", "pattern": "\"did\"\\s*:\\s*\"(did:[^\"]+)\"" },
       "bio": { "type": "regex", "pattern": "\"briefdescription\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
       "avatar_url": { "type": "regex", "pattern": "\"master\"\\s*:\\s*\"(https:(?:\\\\/|/)[^\"]+)\"" },
-      "banner_url": { "type": "regex", "pattern": "\"carousels\"\\s*:\\s*\\[\\s*\\{[^}]*\"src\"\\s*:\\s*\"(https:(?:\\\\/|/)[^\"]+)\"" },
       "followers": { "type": "regex", "pattern": "\"subscribers_count\"\\s*:\\s*(\\d+)" },
       "following": { "type": "regex", "pattern": "\"subscriptions_count\"\\s*:\\s*(\\d+)" },
       "verified": { "type": "regex", "pattern": "\"verified\"\\s*:\\s*(true|false)" },
-      "banned": { "type": "regex", "pattern": "\"banned\"\\s*:\\s*\"([^\"]+)\"" },
       "created_at": { "type": "regex", "pattern": "\"time_created\"\\s*:\\s*\"(\\d+)\"" }
     }
   },
@@ -938,9 +920,6 @@
       "avatar_url": { "type": "regex", "pattern": "\"photo_url\"\\s*:\\s*\"(https://[^\"]+)\"" },
       "bio": { "type": "regex", "pattern": "\"bio\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
       "created_at": { "type": "regex", "pattern": "\"profile_set_up_at\"\\s*:\\s*\"([^\"]+)\"" },
-      "profile_disabled": { "type": "regex", "pattern": "\"profile_disabled\"\\s*:\\s*(true|false)" },
-      "publication_name": { "type": "regex", "pattern": "\"primaryPublication\"\\s*:\\s*\\{[^}]*\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
-      "publication_subdomain": { "type": "regex", "pattern": "\"primaryPublication\"\\s*:\\s*\\{[^}]*\"subdomain\"\\s*:\\s*\"([^\"]+)\"" },
       "subscribers": { "type": "regex", "pattern": "\"subscriberCountNumber\"\\s*:\\s*(\\d+)" },
       "followers": { "type": "regex", "pattern": "\"followerCount\"\\s*:\\s*(\\d+)" }
     }
@@ -954,8 +933,7 @@
     "fields": {
       "username": { "type": "regex", "pattern": "\\{\\s*\"id\"\\s*:\\s*\\d+\\s*,\\s*\"username\"\\s*:\\s*\"([^\"]+)\"" },
       "user_id": { "type": "regex", "pattern": "\\{\\s*\"id\"\\s*:\\s*(\\d+)\\s*,\\s*\"username\"\\s*:\\s*\"[^\"]+\"" },
-      "avatar_url": { "type": "regex", "pattern": "\\{\\s*\"id\"\\s*:\\s*\\d+\\s*,\\s*\"username\"\\s*:\\s*\"[^\"]+\"\\s*,\\s*\"avatarUrl\"\\s*:\\s*\"(https://[^\"]+)\"" },
-      "avatar_nsfw": { "type": "regex", "pattern": "\\{\\s*\"id\"\\s*:\\s*\\d+\\s*,\\s*\"username\"\\s*:\\s*\"[^\"]+\"\\s*,\\s*\"avatarUrl\"\\s*:\\s*(?:null|\"[^\"]*\")\\s*,\\s*\"avatarNsfw\"\\s*:\\s*(\\d+)" }
+      "avatar_url": { "type": "regex", "pattern": "\\{\\s*\"id\"\\s*:\\s*\\d+\\s*,\\s*\"username\"\\s*:\\s*\"[^\"]+\"\\s*,\\s*\"avatarUrl\"\\s*:\\s*\"(https://[^\"]+)\"" }
     }
   },
     "artstation.com": {
@@ -970,15 +948,11 @@
       "full_name": { "type": "regex", "pattern": "\"full_name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
       "headline": { "type": "regex", "pattern": "\"headline\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
       "profile_url": { "type": "regex", "pattern": "\"permalink\"\\s*:\\s*\"(https://www\\.artstation\\.com/[^\"]+)\"" },
-      "subdomain_url": { "type": "regex", "pattern": "\"artstation_url\"\\s*:\\s*\"(https://[^\"]+)\"" },
       "avatar_url": { "type": "regex", "pattern": "\"large_avatar_url\"\\s*:\\s*\"(https://[^\"]+)\"" },
-      "banner_url": { "type": "regex", "pattern": "\"default_cover_url\"\\s*:\\s*\"(https://[^\"]+)\"" },
       "city": { "type": "regex", "pattern": "\"city\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
       "country": { "type": "regex", "pattern": "\"country\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
       "followers": { "type": "regex", "pattern": "\"followers_count\"\\s*:\\s*(\\d+)" },
       "following": { "type": "regex", "pattern": "\"followees_count\"\\s*:\\s*(\\d+)" },
-      "projects": { "type": "regex", "pattern": "\"projects_count\"\\s*:\\s*(\\d+)" },
-      "pro_member": { "type": "regex", "pattern": "\"pro_member\"\\s*:\\s*(true|false)" },
       "website_url": { "type": "regex", "pattern": "\"website_url\"\\s*:\\s*\"(https?://[^\"]+)\"" }
     }
   },
@@ -992,13 +966,9 @@
       "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"([^\"]+)\"" },
       "display_name": { "type": "regex", "pattern": "\"url\"\\s*:\\s*\"https://www\\.chess\\.com/member/([^\"]+)\"" },
       "user_id": { "type": "regex", "pattern": "\"player_id\"\\s*:\\s*(\\d+)" },
-      "profile_url": { "type": "regex", "pattern": "\"url\"\\s*:\\s*\"(https://www\\.chess\\.com/member/[^\"]+)\"" },
       "avatar_url": { "type": "regex", "pattern": "\"avatar\"\\s*:\\s*\"(https://[^\"]+)\"" },
       "country": { "type": "regex", "pattern": "\"country\"\\s*:\\s*\"https://api\\.chess\\.com/pub/country/([^\"]+)\"" },
       "followers": { "type": "regex", "pattern": "\"followers\"\\s*:\\s*(\\d+)" },
-      "status": { "type": "regex", "pattern": "\"status\"\\s*:\\s*\"([^\"]+)\"" },
-      "league": { "type": "regex", "pattern": "\"league\"\\s*:\\s*\"([^\"]+)\"" },
-      "is_streamer": { "type": "regex", "pattern": "\"is_streamer\"\\s*:\\s*(true|false)" },
       "verified": { "type": "regex", "pattern": "\"verified\"\\s*:\\s*(true|false)" },
       "created_at": { "type": "regex", "pattern": "\"joined\"\\s*:\\s*(\\d+)" },
       "last_online": { "type": "regex", "pattern": "\"last_online\"\\s*:\\s*(\\d+)" }
