@@ -1017,6 +1017,7 @@
     "is_creator": { "type": "regex", "pattern": "\"userId\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,[^}]*?\"isCreator\"\\s*:\\s*(?:null|(true|false))" },
     "deactivated": { "type": "regex", "pattern": "\"userId\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,[^}]*?\"deactivated\"\\s*:\\s*(?:null|(true|false))" },
     "verified_icon": { "type": "regex", "pattern": "\"userId\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,[^}]*?\"verifiedIcon\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" }
+  }
 },
 "gitbook.io": {
   "url_template": "https://{username}.gitbook.io/{username}",
