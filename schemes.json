@@ -838,8 +838,6 @@
     "fields": {
       "username": { "type": "regex", "pattern": "\"login\"\\s*:\\s*\"([^\"]+)\"" },
       "user_id": { "type": "regex", "pattern": "\"id\"\\s*:\\s*(\\d+)" },
-      "node_id": { "type": "regex", "pattern": "\"node_id\"\\s*:\\s*\"([^\"]+)\"" },
-      "account_type": { "type": "regex", "pattern": "\"type\"\\s*:\\s*\"([^\"]+)\"" },
       "display_name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
       "company": { "type": "regex", "pattern": "\"company\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
       "blog": { "type": "regex", "pattern": "\"blog\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
