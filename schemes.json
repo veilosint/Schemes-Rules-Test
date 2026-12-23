@@ -85,18 +85,6 @@
       "num_words_read": { "type": "regex", "pattern": "num_words_read\\s*:\\s*(\\d+)" }
     }
   },
-  "miro.com": {
-    "url_template": "https://miro.com/microverse/{username}/",
-    "check_type": "status_code",
-    "fields": {
-      "user_id": { "type": "regex", "pattern": "\"id\"\\s*:\\s*\"(\\d+)\"" },
-      "display_name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
-      "username": { "type": "regex", "pattern": "\"handle\"\\s*:\\s*\"([^\"]+)\"" },
-      "profile_image": { "type": "regex", "pattern": "\"imageUrl\"\\s*:\\s*\"([^\"]+)\"" },
-      "description": { "type": "regex", "pattern": "\"description\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
-      "role": { "type": "regex", "pattern": "\"role\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" }
-    }
-  },
   "community.openai.com": {
     "url_template": "https://community.openai.com/u/{username}.json",
     "profile_url_template": "https://community.openai.com/u/{username}",
