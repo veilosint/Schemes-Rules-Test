@@ -778,8 +778,6 @@
   "linktr.ee": {
   "url_template": "https://linktr.ee/{username}",
   "check_type": "status_code",
-  "must_contain": "\"@type\":\"Person\"",
-  "verify_field": "identifier",
   "fields": {
     "id": { "type": "regex", "pattern": "\"@id\"\\s*:\\s*\"([^\"\\\\]*)\"\\s*,\\s*\"@type\"\\s*:\\s*\"Person\"" },
     "name": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[^}]*?\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
