@@ -535,7 +535,6 @@
     "url_template": "https://api.monkeytype.com/users/{username}/profile",
       "profile_url_template": "https://monkeytype.com/profile/{username}",
     "check_type": "status_code",
-    "must_contain": "\"Profile retrieved\"",
     "fields": {
       "uid": { "type": "regex", "pattern": "\"uid\"\\s*:\\s*\"([^\"]+)\"" },
       "username": { "type": "regex", "pattern": "\"data\"\\s*:\\s*\\{\\s*\"name\"\\s*:\\s*\"([^\"]*)\"" },
@@ -598,7 +597,6 @@
     "url_template": "https://api.picsart.com/users/show/{username}.json",
      "profile_url_template": "https://picsart.com/u/{username}",
     "check_type": "status_code",
-    "must_contain": "\"status\":\"success\"",
     "fields": {
       "uid": { "type": "regex", "pattern": "\"id\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"([^\"]*)\"" },
@@ -656,7 +654,6 @@
   "url_template": "https://direct.me/{username}",
   "check_type": "status_code",
   "must_contain": "\"ProfilePage\"",
-  "verify_field": "identifier",
   "fields": {
     "name": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[^}]*?\"name\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "identifier": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[^}]*?\"identifier\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
@@ -718,7 +715,6 @@
 "kattis.com": {
   "url_template": "https://open.kattis.com/users/{username}",
   "check_type": "status_code",
-  "must_contain": "info_label",
   "fields": {
     "rank": { "type": "regex", "pattern": "<span class=\"info_label\">Rank</span>\\s*<span class=\"important_text\">(\\d+)</span>" },
     "score": { "type": "regex", "pattern": "<span class=\"info_label\">Score</span>\\s*<span class=\"important_text\">([\\d.]+)</span>" },
@@ -730,10 +726,8 @@
   "url_template": "https://padlet.com/{username}",
   "check_type": "status_code",
   "must_contain": "$profileTarget",
-  "verify_field": "username",
   "fields": {
     "id": { "type": "regex", "pattern": "\\$profileTarget\\s*=\\s*\\{\\s*\"id\"\\s*:\\s*(\\d+)" },
-    "name": { "type": "regex", "pattern": "\\$profileTarget\\s*=\\s*\\{[^}]*?\"name\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "display_name": { "type": "regex", "pattern": "\\$profileTarget\\s*=\\s*\\{[^}]*?\"displayName\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "username": { "type": "regex", "pattern": "\\$profileTarget\\s*=\\s*\\{[^}]*?\"username\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "bio": { "type": "regex", "pattern": "\\$profileTarget\\s*=\\s*\\{[^}]*?\"bio\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
@@ -755,7 +749,6 @@
 "solo.to": {
   "url_template": "https://solo.to/{username}",
   "check_type": "status_code",
-  "must_contain": "link-block-text-wrapper",
   "fields": {
     "bio": { "type": "regex", "pattern": "<p class=\"profile-bio[^\"]*\">([\\s\\S]*?)</p>", "strip_html": true },
     "background": { "type": "regex", "pattern": "profile-bg-hero-wrapper\\{background-image:url\\('([^']*)'\\)" },
@@ -824,8 +817,6 @@
   "url_template": "https://data.typeracer.com/users?id=tr:{username}",
   "profile_url_template": "https://data.typeracer.com/pit/profile?user={username}",
   "check_type": "status_code",
-  "must_contain": "\"tstats\"",
-  "verify_field": "username",
   "fields": {
     "username": { "type": "regex", "pattern": "\"id\"\\s*:\\s*\"tr:([^\"\\\\]*)\"" },
     "name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
@@ -888,13 +879,10 @@
   "profile_url_template": "https://gravatar.com/{username}",
   "check_type": "status_code",
   "fields": {
-    "profile_url": { "type": "regex", "pattern": "\"profileUrl\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
-    "thumbnail_url": { "type": "regex", "pattern": "\"thumbnailUrl\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "photo": { "type": "regex", "pattern": "\"photos\"\\s*:\\s*\\[\\s*\\{\\s*\"value\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
     "display_name": { "type": "regex", "pattern": "\"displayName\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "about_me": { "type": "regex", "pattern": "\"aboutMe\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "current_location": { "type": "regex", "pattern": "\"currentLocation\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
-    "formatted_name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\\{[^}]*?\"formatted\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" }
   }
 },
 "dev.to": {
@@ -920,7 +908,6 @@
   "url_template": "https://api.streamelements.com/kappa/v2/channels/{username}",
   "profile_url_template": "https://streamelements.com/{username}",
   "check_type": "status_code",
-  "must_contain": "\"providerId\"",
   "verify_field": "username",
   "fields": {
     "header_image": { "type": "regex", "pattern": "\"profile\"\\s*:\\s*\\{[^}]*?\"headerImage\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
@@ -955,6 +942,7 @@
 },
 "sleeper.app": {
   "url_template": "https://api.sleeper.app/v1/user/{username}",
+    "profile_url_template": "https://anaconda.org/{username}",
   "check_type": "status_code",
   "must_contain": "\"user_id\"",
   "verify_field": "username",
@@ -988,11 +976,9 @@
   "must_contain": "<rss",
   "fields": {
     "title": { "type": "regex", "pattern": "<title>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</title>" },
-    "link": { "type": "regex", "pattern": "<link>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</link>" },
     "description": { "type": "regex", "pattern": "<description>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</description>" },
     "published": { "type": "regex", "pattern": "<pubDate>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</pubDate>" },
     "language": { "type": "regex", "pattern": "<language>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</language>" },
-    "copyright": { "type": "regex", "pattern": "<copyright>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</copyright>" },
     "category": { "type": "regex", "pattern": "<category>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</category>" }
   }
 },
@@ -1000,10 +986,8 @@
   "url_template": "https://rssblog.ameba.jp/{username}/rss20.xml",
   "profile_url_template": "https://ameblo.jp/{username}/",
   "check_type": "status_code",
-  "must_contain": "<rss",
   "fields": {
     "title": { "type": "regex", "pattern": "<title>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</title>" },
-    "link": { "type": "regex", "pattern": "<link>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</link>" },
     "description": { "type": "regex", "pattern": "<description>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</description>" },
     "language": { "type": "regex", "pattern": "<language>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</language>" }
   }
@@ -1032,9 +1016,7 @@
     "description": { "type": "regex", "pattern": "\"userId\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,[^}]*?\"description\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "is_creator": { "type": "regex", "pattern": "\"userId\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,[^}]*?\"isCreator\"\\s*:\\s*(?:null|(true|false))" },
     "deactivated": { "type": "regex", "pattern": "\"userId\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,[^}]*?\"deactivated\"\\s*:\\s*(?:null|(true|false))" },
-    "verified_icon": { "type": "regex", "pattern": "\"userId\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,[^}]*?\"verifiedIcon\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
-    "banner_image_at": { "type": "regex", "pattern": "\"userId\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,[^}]*?\"hasBannerImageAt\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" }
-  }
+    "verified_icon": { "type": "regex", "pattern": "\"userId\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,[^}]*?\"verifiedIcon\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" }
 },
 "gitbook.io": {
   "url_template": "https://{username}.gitbook.io/{username}",
@@ -1124,7 +1106,6 @@
   "fields": {
     "date_created": { "type": "regex", "pattern": "\"dateCreated\"\\s*:\\s*\"([^\"\\\\]*)\"\\s*,\\s*\"mainEntity\"" },
     "name": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"\\s*,\\s*\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
-    "identifier": { "type": "regex", "pattern": "\"alternateName\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,\\s*\"identifier\"\\s*:\\s*\"([^\"\\\\]*)\"" },
     "image": { "type": "regex", "pattern": "\"identifier\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,\\s*\"url\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,\\s*\"image\"\\s*:\\s*\"([^\"\\\\]*)\"" },
     "first_credential": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"EducationalOccupationalCredential\"\\s*,\\s*\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
     "credential_date": { "type": "regex", "pattern": "\"recognizedBy\"\\s*:\\s*\\{[^}]*\\}\\s*,\\s*\"url\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,\\s*\"dateCreated\"\\s*:\\s*\"([^\"\\\\]*)\"" }
