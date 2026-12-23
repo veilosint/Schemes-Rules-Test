@@ -1067,7 +1067,6 @@
     "level": { "type": "regex", "pattern": "\"level\"\\s*:\\s*(\\d+)" },
     "rank": { "type": "regex", "pattern": "\"rank\"\\s*:\\s*(\\d+)" },
     "score": { "type": "regex", "pattern": "\"score\"\\s*:\\s*(\\d+)" },
-    "solved_challenges": { "type": "regex", "pattern": "\"solved_challenges\"\\s*:\\s*\\[([\\s\\S]*?)\\]\\s*,\\s*\"user_count\"" },
     "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
     "website": { "type": "regex", "pattern": "\"website\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" }
   }
