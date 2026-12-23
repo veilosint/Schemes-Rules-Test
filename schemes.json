@@ -937,7 +937,6 @@
   "url_template": "https://www.speedrun.com/api/v1/users/{username}",
   "profile_url_template": "https://www.speedrun.com/users/{username}",
   "check_type": "status_code",
-  "must_contain": "\"weblink\"",
   "fields": {
     "id": { "type": "regex", "pattern": "\"data\"\\s*:\\s*\\{\\s*\"id\"\\s*:\\s*\"([^\"\\\\]*)\"" },
     "name": { "type": "regex", "pattern": "\"names\"\\s*:\\s*\\{[^}]*?\"international\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
