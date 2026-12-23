@@ -2042,7 +2042,7 @@
     "avatar": {"type": "regex", "pattern": "\"image\"\\s*:\\s*\"([^\"]*)\""} 
     }
   }
-}
+},
 
 
 
