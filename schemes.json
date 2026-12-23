@@ -738,7 +738,7 @@
     "username": { "type": "regex", "pattern": "\\$profileTarget\\s*=\\s*\\{[^}]*?\"username\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "bio": { "type": "regex", "pattern": "\\$profileTarget\\s*=\\s*\\{[^}]*?\"bio\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "role": { "type": "regex", "pattern": "\\$profileTarget\\s*=\\s*\\{[^}]*?\"role\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
-    "avatar": { "type": "regex", "pattern": "\\$profileTarget\\s*=\\s*\\{[^}]*?\"avatar\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
+    "avatar": { "type": "regex", "pattern": "\\$profileTarget\\s*=\\s*\\{[^}]*?\"avatar\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" }
   }
 },
 "vocal.media": {
