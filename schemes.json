@@ -809,7 +809,6 @@
 "backloggd.com": {
   "url_template": "https://backloggd.com/u/{username}/",
   "check_type": "status_code",
-  "must_contain": "id=\"bio-body\"",
   "fields": {
     "bio": { "type": "regex", "pattern": "<span id=\"bio-body\">([\\s\\S]*?)</span>", "strip_html": true }
   }
