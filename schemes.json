@@ -779,9 +779,7 @@
   "url_template": "https://linktr.ee/{username}",
   "check_type": "status_code",
   "fields": {
-    "id": { "type": "regex", "pattern": "\"@id\"\\s*:\\s*\"([^\"\\\\]*)\"\\s*,\\s*\"@type\"\\s*:\\s*\"Person\"" },
     "name": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[^}]*?\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
-    "alternate_name": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[^}]*?\"alternateName\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
     "description": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[^}]*?\"description\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
     "image": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[^}]*?\"image\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" }
   }
