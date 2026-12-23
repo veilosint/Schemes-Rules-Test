@@ -144,7 +144,6 @@
       "primary_group": { "type": "regex", "pattern": "\"primary_group_name\"\\s*:\\s*(?:\"([^\"]+)\"|(null))" }
     }
   },
-  {
   "bubble.io": {
     "url_template": "https://forum.bubble.io/u/{username}.json",
     "profile_url_template": "https://forum.bubble.io/u/{username}",
