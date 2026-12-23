@@ -945,17 +945,17 @@
       "followers": { "type": "regex", "pattern": "\"followerCount\"\\s*:\\s*(\\d+)" }
     }
   },
-    "civitai.com": {
+     "civitai.com": {
     "url_template": "https://civitai.com/api/v1/users?query={username}",
-      "profile_url_template": "https://civitai.com/user/{username}",
+    "profile_url_template": "https://civitai.com/user/{username}",
     "check_type": "status_code",
-    "must_contain": "\"username\":\"{username}\"",
+    "must_contain": "\"avatarNsfw\":",
     "verify_field": "username",
     "fields": {
-      "username": { "type": "regex", "pattern": "\\{\\s*\"id\"\\s*:\\s*\\d+\\s*,\\s*\"username\"\\s*:\\s*\"({username})\"" },
-      "user_id": { "type": "regex", "pattern": "\\{\\s*\"id\"\\s*:\\s*(\\d+)\\s*,\\s*\"username\"\\s*:\\s*\"{username}\"" },
-      "avatar_url": { "type": "regex", "pattern": "\\{\\s*\"id\"\\s*:\\s*\\d+\\s*,\\s*\"username\"\\s*:\\s*\"{username}\"\\s*,\\s*\"avatarUrl\"\\s*:\\s*\"(https://[^\"]+)\"" },
-      "avatar_nsfw": { "type": "regex", "pattern": "\\{\\s*\"id\"\\s*:\\s*\\d+\\s*,\\s*\"username\"\\s*:\\s*\"{username}\"\\s*,\\s*\"avatarUrl\"\\s*:\\s*(?:null|\"[^\"]*\")\\s*,\\s*\"avatarNsfw\"\\s*:\\s*(\\d+)" }
+      "username": { "type": "regex", "pattern": "\\{\\s*\"id\"\\s*:\\s*\\d+\\s*,\\s*\"username\"\\s*:\\s*\"([^\"]+)\"" },
+      "user_id": { "type": "regex", "pattern": "\\{\\s*\"id\"\\s*:\\s*(\\d+)\\s*,\\s*\"username\"\\s*:\\s*\"[^\"]+\"" },
+      "avatar_url": { "type": "regex", "pattern": "\\{\\s*\"id\"\\s*:\\s*\\d+\\s*,\\s*\"username\"\\s*:\\s*\"[^\"]+\"\\s*,\\s*\"avatarUrl\"\\s*:\\s*\"(https://[^\"]+)\"" },
+      "avatar_nsfw": { "type": "regex", "pattern": "\\{\\s*\"id\"\\s*:\\s*\\d+\\s*,\\s*\"username\"\\s*:\\s*\"[^\"]+\"\\s*,\\s*\"avatarUrl\"\\s*:\\s*(?:null|\"[^\"]*\")\\s*,\\s*\"avatarNsfw\"\\s*:\\s*(\\d+)" }
     }
   },
     "artstation.com": {
