@@ -944,8 +944,6 @@
 "myanimelist.net": {
   "url_template": "https://myanimelist.net/profile/{username}",
   "check_type": "status_code",
-  "must_contain": "user-status-title",
-  "verify_field": "username",
   "fields": {
     "username": { "type": "regex", "pattern": "myanimelist\\.net/profile/([^/\"?&]+)/(?:reviews|recommendations|stacks|clubs)" },
     "last_online": { "type": "regex", "pattern": ">Last Online</span>\\s*<span class=\"user-status-data[^\"]*\">([^<]*)</span>" },
