@@ -28,19 +28,6 @@
       "updated_at": { "type": "regex", "pattern": "\"updated_at\"\\s*:\\s*\"([^\"]+)\"" }
     }
   },
-  "pcgamer.com": {
-    "url_template": "https://www.pcgamer.com/author/{username}/",
-    "check_type": "status_code",
-    "fields": {
-      "display_name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
-      "description": { "type": "regex", "pattern": "\"description\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
-      "job_title": { "type": "regex", "pattern": "\"jobTitle\"\\s*:\\s*\"([^\"]+)\"" },
-      "email": { "type": "regex", "pattern": "\"email\"\\s*:\\s*\"([^\"]+)\"" },
-      "profile_image": { "type": "regex", "pattern": "\"image\"\\s*:\\s*\\{[^}]*\"url\"\\s*:\\s*\"([^\"]+)\"" },
-      "twitter": { "type": "regex", "pattern": "\"sameAs\"\\s*:\\s*\\[\\s*\"(https?://(?:www\\.)?twitter\\.com/[^\"]+)\"" },
-      "linkedin": { "type": "regex", "pattern": "\"sameAs\"\\s*:\\s*\\[[^\\]]*\"(https?://(?:www\\.)?linkedin\\.com/[^\"]+)\"" }
-    }
-  },
   "bulbapedia.bulbagarden.net": {
     "url_template": "https://bulbapedia.bulbagarden.net/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups&format=json",
     "profile_url_template": "https://bulbapedia.bulbagarden.net/wiki/User:{username}",
@@ -59,8 +46,6 @@
     "url_template": "https://openlibrary.org/people/{username}.json",
     "profile_url_template": "https://openlibrary.org/people/{username}",
     "check_type": "status_code",
-    "must_contain": "\"displayname\":",
-    "verify_field": "displayname",
     "fields": {
       "username": { "type": "regex", "pattern": "\"displayname\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
       "user_id": { "type": "regex", "pattern": "\"id\"\\s*:\\s*(\\d+)" },
@@ -74,7 +59,6 @@
   "wowhead.com": {
     "url_template": "https://www.wowhead.com/user={username}",
     "check_type": "status_code",
-    "must_contain": "WH.markup.printHtml",
     "verify_field": "username",
     "fields": {
       "username": { "type": "regex", "pattern": "\"user(?:name)?\"\\s*:\\s*\"([^\"]+)\"" },
@@ -117,8 +101,6 @@
   "miro.com": {
     "url_template": "https://miro.com/templates/profile/{username}/",
     "check_type": "status_code",
-    "must_contain": "\"handle\":",
-    "verify_field": "handle",
     "fields": {
       "user_id": { "type": "regex", "pattern": "\"id\"\\s*:\\s*\"(\\d+)\"" },
       "display_name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
@@ -128,7 +110,7 @@
       "role": { "type": "regex", "pattern": "\"role\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" }
     }
   },
-  "community.openapi.com": {
+  "community.openai.com": {
     "url_template": "https://community.openai.com/u/{username}.json",
     "profile_url_template": "https://community.openai.com/u/{username}",
     "check_type": "status_code",
@@ -493,8 +475,7 @@
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
       "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
-      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
-      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
     }
   },
   "terraria.wiki.gg": {
@@ -506,8 +487,7 @@
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
       "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
-      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
-      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
     }
   },
   "stardewvalleywiki.com": {
@@ -519,21 +499,7 @@
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
       "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
-      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
-      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
-    }
-  },
-  "en.uesp.net": {
-    "url_template": "https://en.uesp.net/w/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
-    "profile_url_template": "https://en.uesp.net/wiki/User:{username}",
-    "check_type": "status_code",
-    "must_contain": "\"users\":[",
-    "fields": {
-      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
-      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
-      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
-      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
-      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
     }
   },
   "halopedia.org": {
@@ -545,8 +511,7 @@
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
       "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
-      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
-      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
     }
   },
   "mariowiki.com": {
@@ -557,8 +522,7 @@
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
       "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
-      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
-      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
     }
   },
   "wikirby.com": {
@@ -570,21 +534,7 @@
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
       "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
-      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
-      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
-    }
-  },
-  "ssbwiki.com": {
-    "url_template": "https://www.ssbwiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
-    "profile_url_template": "https://www.ssbwiki.com/wiki/User:{username}",
-    "check_type": "status_code",
-    "must_contain": "\"users\":[",
-    "fields": {
-      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
-      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
-      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
-      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
-      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
     }
   },
   "commons.wikimedia.org": {
@@ -596,8 +546,7 @@
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
       "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
-      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
-      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
     }
   },
   "wikidata.org": {
@@ -609,8 +558,7 @@
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
       "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
-      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
-      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
     }
   },
   "en.wikiquote.org": {
@@ -622,8 +570,7 @@
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
       "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
-      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
-      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
     }
   },
   "en.wikibooks.org": {
@@ -635,8 +582,7 @@
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
       "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
-      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
-      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
     }
   },
   "wiki.openstreetmap.org": {
@@ -648,8 +594,7 @@
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
       "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
-      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
-      "groups": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"groups\"\\s*:\\s*(\\[[^\\]]*\\])" }
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
     }
   },
     "learn.microsoft.com": {
