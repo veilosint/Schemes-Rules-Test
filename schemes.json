@@ -1022,7 +1022,6 @@
 "gitbook.io": {
   "url_template": "https://{username}.gitbook.io/{username}",
   "check_type": "status_code",
-  "must_contain": "\"@type\":\"Article\"",
   "fields": {
     "headline": { "type": "regex", "pattern": "\"headline\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "description": { "type": "regex", "pattern": "\"description\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
@@ -1064,8 +1063,6 @@
 "link.me": {
   "url_template": "https://link.me/{username}",
   "check_type": "status_code",
-  "must_contain": "\"@type\":\"ProfilePage\"",
-  "verify_field": "identifier",
   "fields": {
     "date_created": { "type": "regex", "pattern": "\"dateCreated\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "date_modified": { "type": "regex", "pattern": "\"dateModified\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
