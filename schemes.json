@@ -854,17 +854,17 @@
       "updated_at": { "type": "regex", "pattern": "\"updated_at\"\\s*:\\s*\"([^\"]+)\"" }
     }
   },
-"roblox.com": {
+  "roblox.com": {
     "url_template": "https://users.roproxy.com/v1/users/search?keyword={username}&limit=10",
-  "profile_url_template": "https://roblox.com/users/profile?username={username}",
+    "profile_url_template": "https://roblox.com/users/profile?username={username}",
     "check_type": "status_code",
-    "must_contain": "\"name\":\"{username}\"",
+    "must_contain": "\"hasVerifiedBadge\":",
     "verify_field": "username",
     "fields": {
-      "username": { "type": "regex", "pattern": "\\{\\s*\"hasVerifiedBadge\"\\s*:\\s*(?:true|false)\\s*,\\s*\"id\"\\s*:\\s*\\d+\\s*,\\s*\"name\"\\s*:\\s*\"({username})\"\\s*,\\s*\"displayName\"\\s*:\\s*\"(?:[^\"\\\\]|\\\\.)*\"\\s*\\}" },
-      "user_id": { "type": "regex", "pattern": "\\{\\s*\"hasVerifiedBadge\"\\s*:\\s*(?:true|false)\\s*,\\s*\"id\"\\s*:\\s*(\\d+)\\s*,\\s*\"name\"\\s*:\\s*\"{username}\"\\s*,\\s*\"displayName\"\\s*:\\s*\"(?:[^\"\\\\]|\\\\.)*\"\\s*\\}" },
-      "display_name": { "type": "regex", "pattern": "\\{\\s*\"hasVerifiedBadge\"\\s*:\\s*(?:true|false)\\s*,\\s*\"id\"\\s*:\\s*\\d+\\s*,\\s*\"name\"\\s*:\\s*\"{username}\"\\s*,\\s*\"displayName\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"\\s*\\}" },
-      "has_verified_badge": { "type": "regex", "pattern": "\\{\\s*\"hasVerifiedBadge\"\\s*:\\s*(true|false)\\s*,\\s*\"id\"\\s*:\\s*\\d+\\s*,\\s*\"name\"\\s*:\\s*\"{username}\"\\s*,\\s*\"displayName\"\\s*:\\s*\"(?:[^\"\\\\]|\\\\.)*\"\\s*\\}" }
+      "username": { "type": "regex", "pattern": "\\{\\s*\"hasVerifiedBadge\"\\s*:\\s*(?:true|false)\\s*,\\s*\"id\"\\s*:\\s*\\d+\\s*,\\s*\"name\"\\s*:\\s*\"([^\"]+)\"" },
+      "user_id": { "type": "regex", "pattern": "\\{\\s*\"hasVerifiedBadge\"\\s*:\\s*(?:true|false)\\s*,\\s*\"id\"\\s*:\\s*(\\d+)" },
+      "display_name": { "type": "regex", "pattern": "\\{\\s*\"hasVerifiedBadge\"\\s*:\\s*(?:true|false)\\s*,\\s*\"id\"\\s*:\\s*\\d+\\s*,\\s*\"name\"\\s*:\\s*\"[^\"]+\"\\s*,\\s*\"displayName\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+      "has_verified_badge": { "type": "regex", "pattern": "\\{\\s*\"hasVerifiedBadge\"\\s*:\\s*(true|false)" }
     }
   },
    "etsy.com": {
