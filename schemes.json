@@ -986,7 +986,7 @@
     "rapid_rating": { "type": "regex", "pattern": "\"rapid\"\\s*:\\s*\\{[^}]*?\"rating\"\\s*:\\s*(\\d+)" },
     "classical_rating": { "type": "regex", "pattern": "\"classical\"\\s*:\\s*\\{[^}]*?\"rating\"\\s*:\\s*(\\d+)" },
     "created_at": { "type": "regex", "pattern": "\"createdAt\"\\s*:\\s*(\\d+)" },
-    "play_time_total": { "type": "regex", "pattern": "\"playTime\"\\s*:\\s*\\{[^}]*?\"total\"\\s*:\\s*(\\d+)" },
+    "play_time_total": { "type": "regex", "pattern": "\"playTime\"\\s*:\\s*\\{[^}]*?\"total\"\\s*:\\s*(\\d+)" }
   }
 },
 "v2ex.com": {
@@ -1019,7 +1019,7 @@
     "id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{(?:[^{}]|\\{size\\})*?\"id\"\\s*:\\s*(\\d+)" },
     "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{(?:[^{}]|\\{size\\})*?\"username\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
     "name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{(?:[^{}]|\\{size\\})*?\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
-    "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{(?:[^{}]|\\{size\\})*?\"avatar_template\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
+    "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{(?:[^{}]|\\{size\\})*?\"avatar_template\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" }
   }
 },
 "codewars.com": {
