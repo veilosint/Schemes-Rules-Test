@@ -489,7 +489,6 @@
     "profile_url_template": "https://minecraft.wiki/wiki/User:{username}",
     "check_type": "status_code",
     "must_contain": "\"users\":[",
-    "verify_field": "name",
     "fields": {
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
@@ -503,7 +502,6 @@
     "profile_url_template": "https://terraria.wiki.gg/wiki/User:{username}",
     "check_type": "status_code",
     "must_contain": "\"users\":[",
-    "verify_field": "name",
     "fields": {
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
@@ -517,7 +515,6 @@
     "profile_url_template": "https://stardewvalleywiki.com/wiki/User:{username}",
     "check_type": "status_code",
     "must_contain": "\"users\":[",
-    "verify_field": "name",
     "fields": {
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
@@ -531,7 +528,6 @@
     "profile_url_template": "https://en.uesp.net/wiki/User:{username}",
     "check_type": "status_code",
     "must_contain": "\"users\":[",
-    "verify_field": "name",
     "fields": {
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
@@ -545,7 +541,6 @@
     "profile_url_template": "https://www.halopedia.org/wiki/User:{username}",
     "check_type": "status_code",
     "must_contain": "\"users\":[",
-    "verify_field": "name",
     "fields": {
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
@@ -558,8 +553,6 @@
     "url_template": "https://www.mariowiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
     "profile_url_template": "https://www.mariowiki.com/wiki/User:{username}",
     "check_type": "status_code",
-    "must_contain": "\"users\":[",
-    "verify_field": "name",
     "fields": {
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
@@ -573,7 +566,6 @@
     "profile_url_template": "https://wikirby.com/wiki/User:{username}",
     "check_type": "status_code",
     "must_contain": "\"users\":[",
-    "verify_field": "name",
     "fields": {
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
@@ -587,7 +579,6 @@
     "profile_url_template": "https://www.ssbwiki.com/wiki/User:{username}",
     "check_type": "status_code",
     "must_contain": "\"users\":[",
-    "verify_field": "name",
     "fields": {
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
@@ -601,7 +592,6 @@
     "profile_url_template": "https://commons.wikimedia.org/wiki/User:{username}",
     "check_type": "status_code",
     "must_contain": "\"users\":[",
-    "verify_field": "name",
     "fields": {
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
@@ -615,7 +605,6 @@
     "profile_url_template": "https://www.wikidata.org/wiki/User:{username}",
     "check_type": "status_code",
     "must_contain": "\"users\":[",
-    "verify_field": "name",
     "fields": {
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
@@ -629,7 +618,6 @@
     "profile_url_template": "https://en.wikiquote.org/wiki/User:{username}",
     "check_type": "status_code",
     "must_contain": "\"users\":[",
-    "verify_field": "name",
     "fields": {
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
@@ -643,7 +631,6 @@
     "profile_url_template": "https://en.wikibooks.org/wiki/User:{username}",
     "check_type": "status_code",
     "must_contain": "\"users\":[",
-    "verify_field": "name",
     "fields": {
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
@@ -657,7 +644,6 @@
     "profile_url_template": "https://wiki.openstreetmap.org/wiki/User:{username}",
     "check_type": "status_code",
     "must_contain": "\"users\":[",
-    "verify_field": "name",
     "fields": {
       "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
       "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
