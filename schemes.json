@@ -806,13 +806,6 @@
     "username": { "type": "regex", "pattern": "\"proGold\"\\s*:\\s*(?:true|false)[^}]*?\"username\"\\s*:\\s*\"([^\"\\\\]*)\"" }
   }
 },
-"backloggd.com": {
-  "url_template": "https://backloggd.com/u/{username}/",
-  "check_type": "status_code",
-  "fields": {
-    "bio": { "type": "regex", "pattern": "<span id=\"bio-body\">([\\s\\S]*?)</span>", "strip_html": true }
-  }
-},
 "paypal.com": {
   "url_template": "https://www.paypal.com/paypalme/{username}",
   "check_type": "status_code",
@@ -878,8 +871,6 @@
 "flickr.com": {
   "url_template": "https://www.flickr.com/people/{username}/",
   "check_type": "status_code",
-  "must_contain": "\"nsid\"",
-  "verify_field": "path_alias",
   "fields": {
     "username": { "type": "regex", "pattern": "\"pathAlias\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,\\s*\"username\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
     "realname": { "type": "regex", "pattern": "\"pathAlias\"\\s*:\\s*\"[^\"\\\\]*\"[^}]*?\"realname\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
