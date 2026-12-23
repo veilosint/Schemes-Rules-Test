@@ -913,8 +913,6 @@
     "date_created": { "type": "regex", "pattern": "\"dateCreated\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
     "date_modified": { "type": "regex", "pattern": "\"dateModified\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
     "name": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"\\s*,\\s*\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
-    "alternate_name": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[^}]*?\"alternateName\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
-    "identifier": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[^}]*?\"identifier\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
     "image": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[^}]*?\"image\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
     "description": { "type": "regex", "pattern": "\"image\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,\\s*\"description\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
     "tutorials_written": { "type": "regex", "pattern": "\"userInteractionCount\"\\s*:\\s*(\\d+)\\s*,\\s*\"interactionType\"\\s*:\\s*\"[^\"]*\"\\s*,\\s*\"name\"\\s*:\\s*\"Tutorials written\"" },
@@ -936,7 +934,6 @@
     "primary_address": { "type": "regex", "pattern": "\\\\?\"primaryAddress\\\\?\"\\s*:\\s*\\\\?\"(0x[0-9a-fA-F]+)\\\\?\"" },
     "proxy_address": { "type": "regex", "pattern": "\\\\?\"proxyAddress\\\\?\"\\s*:\\s*\\\\?\"(0x[0-9a-fA-F]+)\\\\?\"" },
     "wallet_address": { "type": "regex", "pattern": "\\\\?\"walletAddress\\\\?\"\\s*:\\s*\\\\?\"(0x[0-9a-fA-F]+)\\\\?\"" },
-    "pseudonym": { "type": "regex", "pattern": "\\\\?\"pseudonym\\\\?\"\\s*:\\s*\\\\?\"([^\"\\\\]*)\\\\?\"" },
     "name": { "type": "regex", "pattern": "\\\\?\"pseudonym\\\\?\"\\s*:\\s*\\\\?\"[^\"\\\\]*\\\\?\"\\s*,\\s*\\\\?\"name\\\\?\"\\s*:\\s*\\\\?\"([^\"\\\\]*)\\\\?\"" },
     "verified_badge": { "type": "regex", "pattern": "\\\\?\"verifiedBadge\\\\?\"\\s*:\\s*(true|false)" }
   }
@@ -1019,8 +1016,7 @@
     "clan": { "type": "regex", "pattern": "\"clan\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
     "leaderboard_position": { "type": "regex", "pattern": "\"leaderboardPosition\"\\s*:\\s*(\\d+)" },
     "skills": { "type": "regex", "pattern": "\"skills\"\\s*:\\s*\\[([^\\]]*)\\]" },
-    "overall_rank": { "type": "regex", "pattern": "\"overall\"\\s*:\\s*\\{[^}]*?\"rank\"\\s*:\\s*(-?\\d+)" },
-    "languages": { "type": "regex", "pattern": "\"languages\"\\s*:\\s*(\\{[\\s\\S]*?\\})\\s*\\}\\s*,\\s*\"codeChallenges\"" },
+    "overall_rank": { "type": "regex", "pattern": "\"overall\"\\s*:\\s*\\{[^}]*?\"rank\"\\s*:\\s*(?\\d+)" },
     "challenges_completed": { "type": "regex", "pattern": "\"totalCompleted\"\\s*:\\s*(\\d+)" }
   }
 },
