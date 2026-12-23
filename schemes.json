@@ -882,7 +882,7 @@
     "photo": { "type": "regex", "pattern": "\"photos\"\\s*:\\s*\\[\\s*\\{\\s*\"value\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
     "display_name": { "type": "regex", "pattern": "\"displayName\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "about_me": { "type": "regex", "pattern": "\"aboutMe\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
-    "current_location": { "type": "regex", "pattern": "\"currentLocation\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
+    "current_location": { "type": "regex", "pattern": "\"currentLocation\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" }
   }
 },
 "dev.to": {
