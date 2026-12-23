@@ -189,7 +189,7 @@ def validate_scheme(scheme) -> str | None:
         return "no url_template (site skipped)"
     if "{username}" not in tpl:
         return "url_template has no {username} (site skipped)"
-    if not re.match(r"^https?://[^/{]+/", tpl):
+    if not re.match(r"^https?://(?:\{username\}\.)?[^/{]+/", tpl):
         return "url_template has no '/' after the domain, looks truncated (site skipped)"
     ptpl = scheme.get("profile_url_template")
     if ptpl and "{username}" not in ptpl:
@@ -342,6 +342,8 @@ async def check_site(session, sem, site: str, scheme: dict, username: str) -> di
         headers = {k.lower(): v for k, v in r.headers.items()}
         final_url = str(getattr(r, "url", url) or url)
     except Exception as e:
+        if "resolve host" in str(e).lower():  # {username}.site.com does not exist
+            return {**base, "status": "not_found", "reason": "no such host (subdomain does not exist)"}
         return {**base, "status": "error", "reason": f"{type(e).__name__}: {str(e)[:120]}"}
 
     unescaped = html_lib.unescape(body)
