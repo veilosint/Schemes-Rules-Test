@@ -14,6 +14,327 @@
     "display_name": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"\\s*,\\s*\"name\"\\s*:\\s*\"([^\"]*)\""}
     }
   },
+  "netlify.com": {
+    "url_template": "https://answers.netlify.com/u/{username}.json",
+    "profile_url_template": "https://answers.netlify.com/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"profile_hidden\"\\s*:\\s*(true|false)" }
+    }
+  },
+  "vrchat.com": {
+    "url_template": "https://ask.vrchat.com/u/{username}.json",
+    "profile_url_template": "https://ask.vrchat.com/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "created_at": { "type": "regex", "pattern": "\"created_at\"\\s*:\\s*\"([^\"]+)\"" },
+      "last_seen_at": { "type": "regex", "pattern": "\"last_seen_at\"\\s*:\\s*\"([^\"]+)\"" },
+      "moderator": { "type": "regex", "pattern": "\"moderator\"\\s*:\\s*(true|false)" },
+      "admin": { "type": "regex", "pattern": "\"admin\"\\s*:\\s*(true|false)" },
+      "badge_count": { "type": "regex", "pattern": "\"badge_count\"\\s*:\\s*(\\d+)" },
+      "profile_view_count": { "type": "regex", "pattern": "\"profile_view_count\"\\s*:\\s*(\\d+)" },
+      "bio_excerpt": { "type": "regex", "pattern": "\"bio_excerpt\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"", "strip_html": true }
+    }
+  },
+  "cockroachlabs.com": {
+    "url_template": "https://forum.cockroachlabs.com/u/{username}.json",
+    "profile_url_template": "https://forum.cockroachlabs.com/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"profile_hidden\"\\s*:\\s*(true|false)" }
+    }
+  },
+  "atlassian.com": {
+    "url_template": "https://community.developer.atlassian.com/u/{username}.json",
+    "profile_url_template": "https://community.developer.atlassian.com/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"profile_hidden\"\\s*:\\s*(true|false)" }
+    }
+  },
+  "fastly.com": {
+    "url_template": "https://community.fastly.com/u/{username}.json",
+    "profile_url_template": "https://community.fastly.com/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"profile_hidden\"\\s*:\\s*(true|false)" }
+    }
+  },
+  "frame.work": {
+    "url_template": "https://community.frame.work/u/{username}.json",
+    "profile_url_template": "https://community.frame.work/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "created_at": { "type": "regex", "pattern": "\"created_at\"\\s*:\\s*\"([^\"]+)\"" },
+      "last_seen_at": { "type": "regex", "pattern": "\"last_seen_at\"\\s*:\\s*\"([^\"]+)\"" },
+      "badge_count": { "type": "regex", "pattern": "\"badge_count\"\\s*:\\s*(\\d+)" },
+      "profile_view_count": { "type": "regex", "pattern": "\"profile_view_count\"\\s*:\\s*(\\d+)" },
+      "featured_user_badge_ids": { "type": "regex", "pattern": "\"featured_user_badge_ids\"\\s*:\\s*\\[([^\\]]*)\\]" },
+      "moderator": { "type": "regex", "pattern": "\"moderator\"\\s*:\\s*(true|false)" },
+      "admin": { "type": "regex", "pattern": "\"admin\"\\s*:\\s*(true|false)" }
+    }
+  },
+  "grafana.com": {
+    "url_template": "https://community.grafana.com/u/{username}.json",
+    "profile_url_template": "https://community.grafana.com/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"profile_hidden\"\\s*:\\s*(true|false)" }
+    }
+  },
+  "jenkins.io": {
+    "url_template": "https://community.jenkins.io/u/{username}.json",
+    "profile_url_template": "https://community.jenkins.io/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"profile_hidden\"\\s*:\\s*(true|false)" }
+    }
+  },
+  "monzo.com": {
+    "url_template": "https://community.monzo.com/u/{username}.json",
+    "profile_url_template": "https://community.monzo.com/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"profile_hidden\"\\s*:\\s*(true|false)" }
+    }
+  },
+  "ovhcloud.com": {
+    "url_template": "https://community.ovhcloud.com/u/{username}.json",
+    "profile_url_template": "https://community.ovhcloud.com/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"profile_hidden\"\\s*:\\s*(true|false)" }
+    }
+  },
+  "perplexity.ai": {
+    "url_template": "https://community.perplexity.ai/u/{username}.json",
+    "profile_url_template": "https://community.perplexity.ai/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"profile_hidden\"\\s*:\\s*(true|false)" }
+    }
+  },
+  "shopify.dev": {
+    "url_template": "https://community.shopify.dev/u/{username}.json",
+    "profile_url_template": "https://community.shopify.dev/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "created_at": { "type": "regex", "pattern": "\"created_at\"\\s*:\\s*\"([^\"]+)\"" },
+      "last_seen_at": { "type": "regex", "pattern": "\"last_seen_at\"\\s*:\\s*\"([^\"]+)\"" },
+      "badge_count": { "type": "regex", "pattern": "\"badge_count\"\\s*:\\s*(\\d+)" },
+      "profile_view_count": { "type": "regex", "pattern": "\"profile_view_count\"\\s*:\\s*(\\d+)" },
+      "website": { "type": "regex", "pattern": "\"website\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "bio_excerpt": { "type": "regex", "pattern": "\"bio_excerpt\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"", "strip_html": true },
+      "featured_user_badge_ids": { "type": "regex", "pattern": "\"featured_user_badge_ids\"\\s*:\\s*\\[([^\\]]*)\\]" }
+    }
+  },
+  "trading212.com": {
+    "url_template": "https://community.trading212.com/u/{username}.json",
+    "profile_url_template": "https://community.trading212.com/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "created_at": { "type": "regex", "pattern": "\"created_at\"\\s*:\\s*\"([^\"]+)\"" },
+      "last_seen_at": { "type": "regex", "pattern": "\"last_seen_at\"\\s*:\\s*\"([^\"]+)\"" },
+      "badge_count": { "type": "regex", "pattern": "\"badge_count\"\\s*:\\s*(\\d+)" },
+      "profile_view_count": { "type": "regex", "pattern": "\"profile_view_count\"\\s*:\\s*(\\d+)" },
+      "featured_user_badge_ids": { "type": "regex", "pattern": "\"featured_user_badge_ids\"\\s*:\\s*\\[([^\\]]*)\\]" }
+    }
+  },
+  "kde.org": {
+    "url_template": "https://discuss.kde.org/u/{username}.json",
+    "profile_url_template": "https://discuss.kde.org/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "created_at": { "type": "regex", "pattern": "\"created_at\"\\s*:\\s*\"([^\"]+)\"" },
+      "last_seen_at": { "type": "regex", "pattern": "\"last_seen_at\"\\s*:\\s*\"([^\"]+)\"" },
+      "badge_count": { "type": "regex", "pattern": "\"badge_count\"\\s*:\\s*(\\d+)" },
+      "profile_view_count": { "type": "regex", "pattern": "\"profile_view_count\"\\s*:\\s*(\\d+)" },
+      "featured_user_badge_ids": { "type": "regex", "pattern": "\"featured_user_badge_ids\"\\s*:\\s*\\[([^\\]]*)\\]" }
+    }
+  },
+  "rubyonrails.org": {
+    "url_template": "https://discuss.rubyonrails.org/u/{username}.json",
+    "profile_url_template": "https://discuss.rubyonrails.org/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "created_at": { "type": "regex", "pattern": "\"created_at\"\\s*:\\s*\"([^\"]+)\"" },
+      "last_seen_at": { "type": "regex", "pattern": "\"last_seen_at\"\\s*:\\s*\"([^\"]+)\"" },
+      "badge_count": { "type": "regex", "pattern": "\"badge_count\"\\s*:\\s*(\\d+)" },
+      "profile_view_count": { "type": "regex", "pattern": "\"profile_view_count\"\\s*:\\s*(\\d+)" },
+      "featured_user_badge_ids": { "type": "regex", "pattern": "\"featured_user_badge_ids\"\\s*:\\s*\\[([^\\]]*)\\]" }
+    }
+  },
+  "fool.com": {
+    "url_template": "https://discussion.fool.com/u/{username}.json",
+    "profile_url_template": "https://discussion.fool.com/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"profile_hidden\"\\s*:\\s*(true|false)" }
+    }
+  },
+  "flightaware.com": {
+    "url_template": "https://discussions.flightaware.com/u/{username}.json",
+    "profile_url_template": "https://discussions.flightaware.com/u/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"user\":",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
+      "avatar_template": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"avatar_template\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "primary_group_name": { "type": "regex", "pattern": "\"primary_group_name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "profile_hidden": { "type": "regex", "pattern": "\"profile_hidden\"\\s*:\\s*(true|false)" }
+    }
+  },
+  "supermarket.chef.io": {
+    "url_template": "https://supermarket.chef.io/api/v1/users/{username}",
+    "profile_url_template": "https://supermarket.chef.io/users/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"username\":",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "company": { "type": "regex", "pattern": "\"company\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "twitter": { "type": "regex", "pattern": "\"twitter\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" }
+    }
+  },
+  "www.camsoda.com": {
+    "url_template": "https://www.camsoda.com/{username}",
+    "profile_url_template": "https://www.camsoda.com/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"@type\":\"Person\"",
+    "fields": {
+      "username": { "type": "regex", "pattern": "\"alternateName\"\\s*:\\s*\"([^\"]+)\"" },
+      "name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"([^\"]+)\"" },
+      "description": { "type": "regex", "pattern": "\"description\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "profile_url": { "type": "regex", "pattern": "\"mainEntityOfPage\"\\s*:\\s*\"([^\"]+)\"" }
+    }
+  },
+  "beacons.ai": {
+    "url_template": "https://beacons.ai/{username}",
+    "profile_url_template": "https://beacons.ai/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"@type\":\"ProfilePage\"",
+    "fields": {
+      "profile_title": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"ProfilePage\"[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "profile_headline": { "type": "regex", "pattern": "\"headline\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "profile_description": { "type": "regex", "pattern": "\"mainEntity\"\\s*:\\s*\\{[\\s\\S]*?\"description\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "username": { "type": "regex", "pattern": "\"mainEntity\"\\s*:\\s*\\{[\\s\\S]*?\"identifier\"\\s*:\\s*\"([^\"]+)\"" },
+      "profile_url": { "type": "regex", "pattern": "\"mainEntity\"\\s*:\\s*\\{[\\s\\S]*?\"url\"\\s*:\\s*\"([^\"]+)\"" },
+      "image": { "type": "regex", "pattern": "\"mainEntity\"\\s*:\\s*\\{[\\s\\S]*?\"image\"\\s*:\\s*\"([^\"]+)\"" }
+    }
+  },
+  "betalist.com": {
+    "url_template": "https://betalist.com/@{username}",
+    "profile_url_template": "https://betalist.com/@{username}",
+    "check_type": "status_code",
+    "must_contain": "og:title",
+    "fields": {
+      "title": { "type": "regex", "pattern": "<meta\\s+property=\"og:title\"\\s+content=\"([^\"]+)\"" },
+      "image": { "type": "regex", "pattern": "<meta\\s+property=\"og:image\"\\s+content=\"([^\"]+)\"" },
+      "profile_url": { "type": "regex", "pattern": "<meta\\s+property=\"og:url\"\\s+content=\"([^\"]+)\"" },
+      "og_type": { "type": "regex", "pattern": "<meta\\s+property=\"og:type\"\\s+content=\"([^\"]+)\"" }
+    }
+  },
+  "coda.io": {
+    "url_template": "https://coda.io/@{username}",
+    "profile_url_template": "https://coda.io/@{username}",
+    "check_type": "status_code",
+    "must_contain": "\"@type\":\"Person\"",
+    "fields": {
+      "name": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "profile_url": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[\\s\\S]*?\"url\"\\s*:\\s*\"([^\"]+)\"" },
+      "description": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[\\s\\S]*?\"description\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "image": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[\\s\\S]*?\"image\"\\s*:\\s*\"([^\"]+)\"" },
+      "job_title": { "type": "regex", "pattern": "\"jobTitle\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "organization": { "type": "regex", "pattern": "\"worksFor\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]+)\"" }
+    }
+  },
+  "cosmos.so": {
+    "url_template": "https://www.cosmos.so/{username}",
+    "profile_url_template": "https://www.cosmos.so/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"@type\":\"ProfilePage\"",
+    "fields": {
+      "profile_title": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"ProfilePage\"[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "profile_url": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"ProfilePage\"[\\s\\S]*?\"url\"\\s*:\\s*\"([^\"]+)\"" },
+      "name": { "type": "regex", "pattern": "\"mainEntity\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "username": { "type": "regex", "pattern": "\"mainEntity\"\\s*:\\s*\\{[\\s\\S]*?\"alternateName\"\\s*:\\s*\"([^\"]+)\"" },
+      "profile_image": { "type": "regex", "pattern": "\"mainEntity\"\\s*:\\s*\\{[\\s\\S]*?\"image\"\\s*:\\s*\"([^\"]+)\"" }
+    }
+  },
   "gamejolt.com": {
   "url_template": "https://gamejolt.com/site-api/web/profile/overview/@{username}",
   "profile_url_template": "https://gamejolt.com/@{username}",
