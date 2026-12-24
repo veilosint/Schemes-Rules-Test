@@ -14,7 +14,6 @@
     "display_name": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"\\s*,\\s*\"name\"\\s*:\\s*\"([^\"]*)\""}
     }
   },
-  {
   "infosec.exchange": {
     "url_template": "https://infosec.exchange/api/v1/accounts/lookup?acct={username}",
     "profile_url_template": "https://infosec.exchange/@{username}",
