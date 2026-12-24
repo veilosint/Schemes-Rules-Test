@@ -44,7 +44,7 @@
       "locked": { "type": "regex", "pattern": "\"locked\"\\s*:\\s*(true|false)" },
       "group": { "type": "regex", "pattern": "\"group\"\\s*:\\s*(true|false)" },
       "created_at": { "type": "regex", "pattern": "\"created_at\"\\s*:\\s*\"([^\"]*)\"" },
-      "note": { "type": "regex", "pattern": "\"note\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" "strip_html": true},
+      "note": { "type": "regex", "pattern": "\"note\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"", "strip_html": true},
       "avatar": { "type": "regex", "pattern": "\"avatar\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
       "followers_count": { "type": "regex", "pattern": "\"followers_count\"\\s*:\\s*(\\d+)" },
       "following_count": { "type": "regex", "pattern": "\"following_count\"\\s*:\\s*(\\d+)" },
