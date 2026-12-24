@@ -25,6 +25,17 @@
     "avatar": { "type": "regex", "pattern": "\"fb\"\\s*:\\s*\\{[^}]*?\"image\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" }
   }
 },
+  "b.hatena.ne.jp": {
+    "url_template": "https://b.hatena.ne.jp/{username}/rss",
+    "profile_url_template": "https://b.hatena.ne.jp/{username}/",
+    "check_type": "status_code",
+    "must_contain": "<rdf:RDF",
+    "fields": {
+      "feed_title": { "type": "regex", "pattern": "<title>\\s*([^<]+?)\\s*</title>" },
+      "feed_link": { "type": "regex", "pattern": "<channel\\b[^>]*rdf:about=\"([^\"]+)\"" },
+      "description": { "type": "regex", "pattern": "<description>\\s*([^<]*?)\\s*</description>", "strip_html": true }
+    }
+  },
 "wordpress.com": {
   "url_template": "https://public-api.wordpress.com/rest/v1.1/sites/{username}.wordpress.com",
   "profile_url_template": "https://{username}.wordpress.com",
