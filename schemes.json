@@ -92,7 +92,6 @@
     "fields": {
       "username": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
       "user_id": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"id\"\\s*:\\s*(\\d+)" },
-      "name": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
       "created_at": { "type": "regex", "pattern": "\"created_at\"\\s*:\\s*\"([^\"]+)\"" },
       "last_seen_at": { "type": "regex", "pattern": "\"last_seen_at\"\\s*:\\s*\"([^\"]+)\"" },
       "badge_count": { "type": "regex", "pattern": "\"badge_count\"\\s*:\\s*(\\d+)" },
@@ -304,8 +303,7 @@
     "fields": {
       "title": { "type": "regex", "pattern": "<meta\\s+property=\"og:title\"\\s+content=\"([^\"]+)\"" },
       "image": { "type": "regex", "pattern": "<meta\\s+property=\"og:image\"\\s+content=\"([^\"]+)\"" },
-      "profile_url": { "type": "regex", "pattern": "<meta\\s+property=\"og:url\"\\s+content=\"([^\"]+)\"" },
-      "og_type": { "type": "regex", "pattern": "<meta\\s+property=\"og:type\"\\s+content=\"([^\"]+)\"" }
+      "profile_url": { "type": "regex", "pattern": "<meta\\s+property=\"og:url\"\\s+content=\"([^\"]+)\"" }
     }
   },
   "coda.io": {
@@ -315,7 +313,6 @@
     "must_contain": "\"@type\":\"Person\"",
     "fields": {
       "name": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
-      "profile_url": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[\\s\\S]*?\"url\"\\s*:\\s*\"([^\"]+)\"" },
       "description": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[\\s\\S]*?\"description\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
       "image": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"[\\s\\S]*?\"image\"\\s*:\\s*\"([^\"]+)\"" },
       "job_title": { "type": "regex", "pattern": "\"jobTitle\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
@@ -329,7 +326,6 @@
     "must_contain": "\"@type\":\"ProfilePage\"",
     "fields": {
       "profile_title": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"ProfilePage\"[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
-      "profile_url": { "type": "regex", "pattern": "\"@type\"\\s*:\\s*\"ProfilePage\"[\\s\\S]*?\"url\"\\s*:\\s*\"([^\"]+)\"" },
       "name": { "type": "regex", "pattern": "\"mainEntity\"\\s*:\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
       "username": { "type": "regex", "pattern": "\"mainEntity\"\\s*:\\s*\\{[\\s\\S]*?\"alternateName\"\\s*:\\s*\"([^\"]+)\"" },
       "profile_image": { "type": "regex", "pattern": "\"mainEntity\"\\s*:\\s*\\{[\\s\\S]*?\"image\"\\s*:\\s*\"([^\"]+)\"" }
