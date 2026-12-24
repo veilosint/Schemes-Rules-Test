@@ -258,7 +258,6 @@
   "profile_url_template": "https://codeberg.org/{username}",
   "check_type": "status_code",
   "must_contain": "\"followers_count\"",
-  "verify_field": "username",
   "fields": {
     "id": { "type": "regex", "pattern": "\"id\"\\s*:\\s*(?:null|(-?\\d+(?:\\.\\d+)?))" },
     "full_name": { "type": "regex", "pattern": "\"full_name\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
@@ -631,22 +630,6 @@
     "account_deactivated": { "type": "regex", "pattern": "accountDeactivated:\\s*(\\d)" },
     "account_deleted": { "type": "regex", "pattern": "accountDeleted:\\s*(\\d)" },
     "badge_type": { "type": "regex", "pattern": "badges:\\s*\\[\\s*\\{[^}]*?badgeType:\\s*\"([^\"]*)\"" }
-  }
-},
-"goodreads.com": {
-  "url_template": "https://www.goodreads.com/{username}",
-  "check_type": "status_code",
-  "must_contain": "profile:username",
-  "allow_redirect": true,
-  "verify_field": "username",
-  "fields": {
-    "name": { "type": "meta", "attr": "property", "key": "og:title" },
-    "description": { "type": "meta", "attr": "property", "key": "og:description" },
-    "image": { "type": "meta", "attr": "property", "key": "og:image" },
-    "profile_url": { "type": "meta", "attr": "property", "key": "og:url" },
-    "first_name": { "type": "meta", "attr": "property", "key": "profile:first_name" },
-    "last_name": { "type": "meta", "attr": "property", "key": "profile:last_name" },
-    "username": { "type": "meta", "attr": "property", "key": "profile:username" }
   }
 },
 "hellopoetry.com": {
