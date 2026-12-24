@@ -22,9 +22,7 @@
   "fields": {
     "user_id": { "type": "regex", "pattern": "\"resource\"\\s*:\\s*\"User\"\\s*,\\s*\"resource_id\"\\s*:\\s*(\\d+)" },
     "bio": { "type": "regex", "pattern": "\"metaDescription\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
-    "avatar": { "type": "regex", "pattern": "\"fb\"\\s*:\\s*\\{[^}]*?\"image\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
-    "linked_provider": { "type": "regex", "pattern": "\"linkedAccounts\"\\s*:\\s*\\[\\s*\\{[^}]*?\"provider\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
-    "linked_name": { "type": "regex", "pattern": "\"linkedAccounts\"\\s*:\\s*\\[\\s*\\{[^}]*?\"name\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" }
+    "avatar": { "type": "regex", "pattern": "\"fb\"\\s*:\\s*\\{[^}]*?\"image\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" }
   }
 },
 "wordpress.com": {
