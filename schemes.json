@@ -629,7 +629,7 @@
     "groups": { "type": "regex", "pattern": "\"full_name\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,\\s*\"groups_count\"\\s*:\\s*(\\d+)" },
     "id": { "type": "regex", "pattern": "\"groups_count\"\\s*:\\s*\\d+\\s*,\\s*\"id\"\\s*:\\s*(\\d+)\\s*,\\s*\"kind\"\\s*:\\s*\"user\"" },
     "last_modified": { "type": "regex", "pattern": "\"kind\"\\s*:\\s*\"user\"\\s*,\\s*\"last_modified\"\\s*:\\s*\"([^\"\\\\]*)\"" },
-    "likes": { "type": "regex", "pattern": "\"last_name\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,\\s*\"likes_count\"\\s*:\\s*(\\d+)" },
+    "likes": { "type": "regex", "pattern": "\"last_name\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,\\s*\"likes_count\"\\s*:\\s*(\\d+)" }
   }
 },
 "dribbble.com": {
