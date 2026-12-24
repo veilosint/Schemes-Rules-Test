@@ -24,6 +24,8 @@ IMPERSONATE = "chrome"                     # curl_cffi TLS fingerprint
 # "Test set" checkbox in the UI scans only these (keys must match scheme names)
 TEST_SITES = [
     "mastodon.social",
+    "gitlab.torproject.org",
+    "fosstodon..org",
     "audius.co",
     "learn.microsoft.com",
     "vine.co",
