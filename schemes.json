@@ -14,7 +14,6 @@
     "display_name": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"\\s*,\\s*\"name\"\\s*:\\s*\"([^\"]*)\""}
     }
   },
-  {
   "gitlab.torproject.org": {
     "url_template": "https://gitlab.torproject.org/api/v4/users?username={username}",
     "profile_url_template": "https://gitlab.torproject.org/{username}",
