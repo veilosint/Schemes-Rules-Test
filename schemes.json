@@ -14,6 +14,50 @@
     "display_name": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"\\s*,\\s*\"name\"\\s*:\\s*\"([^\"]*)\""}
     }
   },
+  {
+  "gitlab.torproject.org": {
+    "url_template": "https://gitlab.torproject.org/api/v4/users?username={username}",
+    "profile_url_template": "https://gitlab.torproject.org/{username}",
+    "check_type": "status_code",
+    "must_contain": "\"username\":",
+    "verify_field": "username",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"id\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "state": { "type": "regex", "pattern": "\"state\"\\s*:\\s*\"([^\"]*)\"" },
+      "public_email": { "type": "regex", "pattern": "\"public_email\"\\s*:\\s*(?:\"((?:\\\\.|[^\"\\\\])*)\"|(null))" },
+      "locked": { "type": "regex", "pattern": "\"locked\"\\s*:\\s*(true|false)" },
+      "avatar_url": { "type": "regex", "pattern": "\"avatar_url\"\\s*:\\s*(?:\"((?:\\\\.|[^\"\\\\])*)\"|(null))" }
+    }
+  },
+  "fosstodon.org": {
+    "url_template": "https://fosstodon.org/api/v1/accounts/lookup?acct={username}",
+    "profile_url_template": "https://fosstodon.org/@{username}",
+    "check_type": "status_code",
+    "must_contain": "\"acct\":",
+    "verify_field": "username",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"id\"\\s*:\\s*\"([^\"]*)\"" },
+      "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "acct": { "type": "regex", "pattern": "\"acct\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "display_name": { "type": "regex", "pattern": "\"display_name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "locked": { "type": "regex", "pattern": "\"locked\"\\s*:\\s*(true|false)" },
+      "group": { "type": "regex", "pattern": "\"group\"\\s*:\\s*(true|false)" },
+      "created_at": { "type": "regex", "pattern": "\"created_at\"\\s*:\\s*\"([^\"]*)\"" },
+      "note": { "type": "regex", "pattern": "\"note\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "profile_url": { "type": "regex", "pattern": "\"url\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "account_uri": { "type": "regex", "pattern": "\"uri\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "avatar": { "type": "regex", "pattern": "\"avatar\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "header": { "type": "regex", "pattern": "\"header\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "header_description": { "type": "regex", "pattern": "\"header_description\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
+      "followers_count": { "type": "regex", "pattern": "\"followers_count\"\\s*:\\s*(\\d+)" },
+      "following_count": { "type": "regex", "pattern": "\"following_count\"\\s*:\\s*(\\d+)" },
+      "statuses_count": { "type": "regex", "pattern": "\"statuses_count\"\\s*:\\s*(\\d+)" },
+      "last_status_at": { "type": "regex", "pattern": "\"last_status_at\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "suspended": { "type": "regex", "pattern": "\"suspended\"\\s*:\\s*(true|false)" }
+    }
+  },
   "hex.pm": {
     "url_template": "https://hex.pm/api/users/{username}",
     "profile_url_template": "https://hex.pm/users/{username}",
