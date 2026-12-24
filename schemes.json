@@ -141,7 +141,6 @@
     "following": { "type": "regex", "pattern": "\"following_count\"\\s*:\\s*(?:null|\"?(\\d+)\"?)" },
     "featured_sound": { "type": "regex", "pattern": "\"featured_sound\"\\s*:\\s*(?:null|\"?(\\d+)\"?)" },
     "podcast_url": { "type": "regex", "pattern": "\"podcast_url\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
-    "external_links": { "type": "regex", "pattern": "\"external_links\"\\s*:\\s*\\[([\\s\\S]*?)\\]\\s*,\\s*\"followers_only_tracks\"" },
     "top_genre": { "type": "regex", "pattern": "\"top_genres\"\\s*:\\s*\\[\\s*\\{[^}]*?\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" }
   }
 },
