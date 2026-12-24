@@ -1,1 +1,132 @@
 
+ "minecraft.wiki": {
+    "url_template": "https://minecraft.wiki/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://minecraft.wiki/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
+    }
+  },
+  "terraria.wiki.gg": {
+    "url_template": "https://terraria.wiki.gg/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://terraria.wiki.gg/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
+    }
+  },
+  "stardewvalleywiki.com": {
+    "url_template": "https://stardewvalleywiki.com/mediawiki/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://stardewvalleywiki.com/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
+    }
+  },
+  "halopedia.org": {
+    "url_template": "https://www.halopedia.org/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://www.halopedia.org/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
+    }
+  },
+  "mariowiki.com": {
+    "url_template": "https://www.mariowiki.com/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://www.mariowiki.com/wiki/User:{username}",
+    "check_type": "status_code",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
+    }
+  },
+  "wikirby.com": {
+    "url_template": "https://wikirby.com/w/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://wikirby.com/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
+    }
+  },
+  "commons.wikimedia.org": {
+    "url_template": "https://commons.wikimedia.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://commons.wikimedia.org/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
+    }
+  },
+  "wikidata.org": {
+    "url_template": "https://www.wikidata.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://www.wikidata.org/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
+    }
+  },
+  "en.wikiquote.org": {
+    "url_template": "https://en.wikiquote.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://en.wikiquote.org/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
+    }
+  },
+  "en.wikibooks.org": {
+    "url_template": "https://en.wikibooks.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://en.wikibooks.org/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
+    }
+  },
+  "wiki.openstreetmap.org": {
+    "url_template": "https://wiki.openstreetmap.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount%7Cregistration%7Cgroups&format=json",
+    "profile_url_template": "https://wiki.openstreetmap.org/wiki/User:{username}",
+    "check_type": "status_code",
+    "must_contain": "\"users\":[",
+    "fields": {
+      "user_id": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"userid\"\\s*:\\s*(\\d+)" },
+      "username": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"name\"\\s*:\\s*\"([^\"]*)\"" },
+      "edit_count": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"editcount\"\\s*:\\s*(\\d+)" },
+      "registration": { "type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"registration\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
+    }
+  },
