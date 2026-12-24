@@ -321,12 +321,9 @@
   "must_contain": "<rss",
   "fields": {
     "title": { "type": "regex", "pattern": "<channel>(?:(?!<item>)[\\s\\S])*?<title>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</title>" },
-    "link": { "type": "regex", "pattern": "<channel>(?:(?!<item>)[\\s\\S])*?<link>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</link>" },
     "description": { "type": "regex", "pattern": "<channel>(?:(?!<item>)[\\s\\S])*?<description>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</description>" },
     "language": { "type": "regex", "pattern": "<channel>(?:(?!<item>)[\\s\\S])*?<language>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</language>" },
     "last_build_date": { "type": "regex", "pattern": "<channel>(?:(?!<item>)[\\s\\S])*?<lastBuildDate>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</lastBuildDate>" },
-    "latest_post_title": { "type": "regex", "pattern": "<item>\\s*<title>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</title>" },
-    "latest_post_link": { "type": "regex", "pattern": "<item>(?:(?!</item>)[\\s\\S])*?<link>([^<]*)</link>" },
     "latest_post_date": { "type": "regex", "pattern": "<item>(?:(?!</item>)[\\s\\S])*?<pubDate>([^<]*)</pubDate>" }
   }
 },
@@ -421,13 +418,9 @@
     "name": { "type": "regex", "pattern": "\"name\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "location": { "type": "regex", "pattern": "\"location\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "karma": { "type": "regex", "pattern": "\"karma\"\\s*:\\s*(?:null|(-?\\d+(?:\\.\\d+)?))" },
-    "github": { "type": "regex", "pattern": "\"accounts\"\\s*:\\s*\\{[^}]*?\"github\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
-    "twitter": { "type": "regex", "pattern": "\"accounts\"\\s*:\\s*\\{[^}]*?\"twitter\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "about": { "type": "regex", "pattern": "\"about\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "company": { "type": "regex", "pattern": "\"company\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
-    "avatar": { "type": "regex", "pattern": "\"thumbnail\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
-    "endorsements": { "type": "regex", "pattern": "\"endorsements\"\\s*:\\s*(?:null|(-?\\d+(?:\\.\\d+)?))" },
-    "specialities": { "type": "regex", "pattern": "\"specialities\"\\s*:\\s*\\[([^\\]]*)\\]" }
+    "avatar": { "type": "regex", "pattern": "\"thumbnail\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" }
   }
 },
 "kitsu.io": {
@@ -500,8 +493,6 @@
     "followers": { "type": "regex", "pattern": "\"followers\"\\s*:\\s*(?:null|(-?\\d+(?:\\.\\d+)?))" },
     "subscribers": { "type": "regex", "pattern": "\"subscribers\"\\s*:\\s*(?:null|(-?\\d+(?:\\.\\d+)?))" },
     "adult": { "type": "regex", "pattern": "\"adult\"\\s*:\\s*(?:null|(true|false))" },
-    "categories": { "type": "regex", "pattern": "\"category\"\\s*:\\s*\\[([^\\]]*)\\]" },
-    "title": { "type": "regex", "pattern": "\"title\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "language": { "type": "regex", "pattern": "\"languages\"\\s*:\\s*\\[\\s*\\{[^}]*?\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"" },
     "created": { "type": "regex", "pattern": "\"creation_date\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" }
   }
@@ -547,8 +538,7 @@
     "username": { "type": "regex", "pattern": "\"id\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "created": { "type": "regex", "pattern": "\"created\"\\s*:\\s*(?:null|(-?\\d+(?:\\.\\d+)?))" },
     "karma": { "type": "regex", "pattern": "\"karma\"\\s*:\\s*(?:null|(-?\\d+(?:\\.\\d+)?))" },
-    "about": { "type": "regex", "pattern": "\"about\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
-    "submitted": { "type": "regex", "pattern": "\"submitted\"\\s*:\\s*\\[([^\\]]*)\\]" }
+    "about": { "type": "regex", "pattern": "\"about\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" }
   }
 },
 "credly.com": {
@@ -640,8 +630,7 @@
     "username": { "type": "regex", "pattern": "handle:\\s*\"([^\"]*)\"\\s*,\\s*profile:\\s*\\{" },
     "account_deactivated": { "type": "regex", "pattern": "accountDeactivated:\\s*(\\d)" },
     "account_deleted": { "type": "regex", "pattern": "accountDeleted:\\s*(\\d)" },
-    "badge_type": { "type": "regex", "pattern": "badges:\\s*\\[\\s*\\{[^}]*?badgeType:\\s*\"([^\"]*)\"" },
-    "badge_text": { "type": "regex", "pattern": "badges:\\s*\\[\\s*\\{[^}]*?text:\\s*\"([^\"]*)\"" }
+    "badge_type": { "type": "regex", "pattern": "badges:\\s*\\[\\s*\\{[^}]*?badgeType:\\s*\"([^\"]*)\"" }
   }
 },
 "goodreads.com": {
