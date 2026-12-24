@@ -125,7 +125,7 @@
       "followers_count": { "type": "regex", "pattern": "\"followers_count\"\\s*:\\s*(\\d+)" },
       "following_count": { "type": "regex", "pattern": "\"following_count\"\\s*:\\s*(\\d+)" },
       "statuses_count": { "type": "regex", "pattern": "\"statuses_count\"\\s*:\\s*(\\d+)" },
-      "last_status_at": { "type": "regex", "pattern": "\"last_status_at\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" },
+      "last_status_at": { "type": "regex", "pattern": "\"last_status_at\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
     }
   },
   "pawoo.net": {
