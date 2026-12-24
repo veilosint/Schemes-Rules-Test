@@ -1,4 +1,5 @@
 import asyncio
+import os
 import html as html_lib
 import json
 import re
@@ -8,10 +9,19 @@ from urllib.parse import quote, unquote
 
 from bs4 import BeautifulSoup
 from curl_cffi.requests import AsyncSession
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, StreamingResponse
 
 app = FastAPI(title="Username Scheme Scanner")
+
+# --- access settings (set these as Environment Variables in Render; both are optional) ---
+# ALLOWED_ORIGINS: comma-separated sites allowed to call /scan from a browser, e.g. https://myapp.lovable.app
+#                  (default "*" = any site)
+# API_KEY:         if set, /scan needs this key as header "x-api-key" or query "?key=..."
+ALLOWED_ORIGINS = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "*").split(",") if o.strip()]
+API_KEY = os.getenv("API_KEY", "")
+app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_methods=["GET"], allow_headers=["*"])
 
 # ---------------------------------------------------------------- settings
 BASE_DIR = Path(__file__).parent
@@ -23,9 +33,9 @@ IMPERSONATE = "chrome"                     # curl_cffi TLS fingerprint
 
 # "Test set" checkbox in the UI scans only these (keys must match scheme names)
 TEST_SITES = [
+    "en.wikipedia.org",
+    "mojang.com",
     "mastodon.social",
-    "gitlab.torproject.org",
-    "fosstodon.org",
     "audius.co",
     "learn.microsoft.com",
 ]
@@ -266,6 +276,7 @@ async def check_site(session, sem, site: str, scheme: dict, username: str) -> di
         final_url != url
         and uname not in final_url.lower()
         and uname not in unquote(final_url).lower()
+        and not scheme.get("allow_redirect")   # set true for sites that redirect /name -> /user/show/123-name
     )
 
     if has_must and not has_absent and status_ok and not redirected_away:
@@ -294,8 +305,10 @@ def sse(event: str, data: dict) -> str:
 
 
 @app.get("/scan")
-async def scan(username: str = Query(..., min_length=1, max_length=64),
-               test: bool = True, sites: str = ""):
+async def scan(request: Request, username: str = Query(..., min_length=1, max_length=64),
+               test: bool = True, sites: str = "", key: str = ""):
+    if API_KEY and API_KEY not in (key, request.headers.get("x-api-key", "")):
+        raise HTTPException(status_code=401, detail="missing or wrong API key")
     schemes, warnings = load_schemes()
     username = username.strip()
 
