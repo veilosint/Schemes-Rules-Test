@@ -25,7 +25,7 @@ IMPERSONATE = "chrome"                     # curl_cffi TLS fingerprint
 TEST_SITES = [
     "mastodon.social",
     "gitlab.torproject.org",
-    "fosstodon..org",
+    "fosstodon.org",
     "audius.co",
     "learn.microsoft.com",
     "vine.co",
