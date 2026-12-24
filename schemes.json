@@ -315,7 +315,7 @@
       "comment_count": { "type": "regex", "pattern": "\"comment_count\"\\s*:\\s*(\\d+)" },
       "is_admin": { "type": "regex", "pattern": "\"is_admin\"\\s*:\\s*(true|false)" }
     }
-  }.
+  },
   "gitlab.torproject.org": {
     "url_template": "https://gitlab.torproject.org/api/v4/users?username={username}",
     "profile_url_template": "https://gitlab.torproject.org/{username}",
