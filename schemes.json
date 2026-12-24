@@ -219,12 +219,6 @@
     "banner": { "type": "regex", "pattern": "\"offline_banner_image\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "verified": { "type": "regex", "pattern": "\"offline_banner_image\"\\s*:\\s*(?:null|\"[^\"\\\\]*\")\\s*,\\s*\"verified\"\\s*:\\s*(true|false)" },
     "bio": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*?\"bio\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
-    "instagram": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*?\"instagram\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
-    "twitter": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*?\"twitter\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
-    "youtube": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*?\"youtube\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
-    "discord": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*?\"discord\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
-    "tiktok": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*?\"tiktok\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
-    "facebook": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*?\"facebook\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" },
     "profile_pic": { "type": "regex", "pattern": "\"user\"\\s*:\\s*\\{[^}]*?\"profile_pic\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")" }
   }
 },
