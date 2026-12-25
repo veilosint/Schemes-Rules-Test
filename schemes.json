@@ -244,11 +244,10 @@
   "url_template": "https://social.kernel.org/api/v1/accounts/lookup?acct={username}",
   "profile_url_template": "https://social.kernel.org/@{username}",
   "check_type": "status_code",
-  "must_contain": "\"acct\"",
+  "must_contain": "\"username\"",
   "verify_field": "username",
   "fields": {
     "id": {"type": "regex", "pattern": "^\\s*\\{\\s*\"id\"\\s*:\\s*\"([^\"\\\\]*)\""},
-    "header": {"type": "regex", "pattern": "^\\s*\\{\\s*\"id\"\\s*:\\s*\"[^\"\\\\]*\"\\s*,\\s*\"header\"\\s*:\\s*\"([^\"\\\\]*)\""},
     "display_name": {"type": "regex", "pattern": "\"url\"\\s*:\\s*(?:\"(?:[^\"\\\\]|\\\\.)*\"|-?\\d+(?:\\.\\d+)?|true|false|null)\\s*,\\s*\"display_name\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
     "locked": {"type": "regex", "pattern": "\"display_name\"\\s*:\\s*(?:\"(?:[^\"\\\\]|\\\\.)*\"|-?\\d+(?:\\.\\d+)?|true|false|null)\\s*,\\s*\"locked\"\\s*:\\s*(true|false)"},
     "username": {"type": "regex", "pattern": "\"locked\"\\s*:\\s*(?:\"(?:[^\"\\\\]|\\\\.)*\"|-?\\d+(?:\\.\\d+)?|true|false|null)\\s*,\\s*\"username\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\""},
@@ -258,13 +257,8 @@
     "note": {"type": "regex", "pattern": "\"statuses_count\"\\s*:\\s*\\d+\\s*,\\s*\"note\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")", "strip_html": true},
     "followers_count": {"type": "regex", "pattern": "\"header_description\"\\s*:\\s*(?:\"(?:[^\"\\\\]|\\\\.)*\"|-?\\d+(?:\\.\\d+)?|true|false|null)\\s*,\\s*\"followers_count\"\\s*:\\s*(\\d+)"},
     "created_at": {"type": "regex", "pattern": "\"created_at\"\\s*:\\s*\"([^\"\\\\]*)\"\\s*,\\s*\"bot\""},
-    "bot": {"type": "regex", "pattern": "\"created_at\"\\s*:\\s*(?:\"(?:[^\"\\\\]|\\\\.)*\"|-?\\d+(?:\\.\\d+)?|true|false|null)\\s*,\\s*\"bot\"\\s*:\\s*(true|false)"},
-    "acct": {"type": "regex", "pattern": "\"acct\"\\s*:\\s*\"([^\"\\\\]*)\"\\s*,\\s*\"fqn\""},
     "fqn": {"type": "regex", "pattern": "\"acct\"\\s*:\\s*(?:\"(?:[^\"\\\\]|\\\\.)*\"|-?\\d+(?:\\.\\d+)?|true|false|null)\\s*,\\s*\"fqn\"\\s*:\\s*\"([^\"\\\\]*)\""},
-    "is_admin": {"type": "regex", "pattern": "\"pleroma\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*?\"is_admin\"\\s*:\\s*(true|false)"},
-    "is_moderator": {"type": "regex", "pattern": "\"pleroma\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*?\"is_moderator\"\\s*:\\s*(true|false)"},
-    "note_plain": {"type": "regex", "pattern": "\"source\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*?\"note\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"}
-  }
+    "is_admin": {"type": "regex", "pattern": "\"pleroma\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*?\"is_admin\"\\s*:\\s*(true|false)"}
 },
 "dmoj.ca": {
   "url_template": "https://dmoj.ca/api/v2/user/{username}",
@@ -375,7 +369,6 @@
     "user_id": {"type": "regex", "pattern": "\\\\?\"blog\\\\?\"\\s*:\\s*\\{\\s*\\\\?\"id\\\\?\"\\s*:\\s*\\\\?\"[^\"\\\\]*\\\\?\"\\s*,\\s*\\\\?\"userId\\\\?\"\\s*:\\s*\\\\?\"([^\"\\\\]+)\\\\?\""},
     "blog_name": {"type": "regex", "pattern": "\\\\?\"blog\\\\?\"\\s*:\\s*\\{\\s*\\\\?\"id\\\\?\"\\s*:\\s*\\\\?\"[^\"\\\\]*\\\\?\"\\s*,\\s*\\\\?\"userId\\\\?\"\\s*:\\s*\\\\?\"[^\"\\\\]*\\\\?\"\\s*,\\s*\\\\?\"name\\\\?\"\\s*:\\s*\\\\?\"((?:[^\"\\\\]|\\\\(?!\"))*)\\\\?\""},
     "handle": {"type": "regex", "pattern": "\\\\?\"lowercase_url\\\\?\"\\s*:\\s*\\\\?\"@?([^\"\\\\]*)\\\\?\""},
-    "url": {"type": "regex", "pattern": "\\\\?\"url\\\\?\"\\s*:\\s*\\\\?\"(@[^\"\\\\]*)\\\\?\"\\s*,\\s*\\\\?\"lowercase_url"},
     "created_at": {"type": "regex", "pattern": "\\\\?\"lowercase_url\\\\?\"\\s*:\\s*\\\\?\"@?[^\"\\\\]*\\\\?\"\\s*,\\s*\\\\?\"createdAt\\\\?\"\\s*:\\s*(\\d+)"},
     "updated_at": {"type": "regex", "pattern": "\\\\?\"createdAt\\\\?\"\\s*:\\s*\\d+\\s*,\\s*\\\\?\"updatedAt\\\\?\"\\s*:\\s*(\\d+)"},
     "wallet_address": {"type": "regex", "pattern": "\\\\?\"wallet_address\\\\?\"\\s*:\\s*\\\\?\"(0x[0-9a-fA-F]+)\\\\?\""},
@@ -396,7 +389,6 @@
     "freelancer_reviews_count": {"type": "regex", "pattern": "\\\\?\"user\\\\?\"\\s*:\\s*\\{\\s*\\\\?\"id\\\\?\"\\s*:\\s*\\d+\\s*,\\s*\\\\?\"last_name\\\\?\"(?:[^{}]|\\{[^{}]*\\})*?\\\\?\"freelancer_reviews_count\\\\?\"\\s*:\\s*\\\\?\"((?:[^\"\\\\]|\\\\(?!\"))*)\\\\?\""},
     "created_time": {"type": "regex", "pattern": "\\\\?\"user\\\\?\"\\s*:\\s*\\{\\s*\\\\?\"id\\\\?\"\\s*:\\s*\\d+\\s*,\\s*\\\\?\"last_name\\\\?\"(?:[^{}]|\\{[^{}]*\\})*?\\\\?\"created_time\\\\?\"\\s*:\\s*(\\d+)"},
     "last_online_time": {"type": "regex", "pattern": "\\\\?\"user\\\\?\"\\s*:\\s*\\{\\s*\\\\?\"id\\\\?\"\\s*:\\s*\\d+\\s*,\\s*\\\\?\"last_name\\\\?\"(?:[^{}]|\\{[^{}]*\\})*?\\\\?\"last_online_time\\\\?\"\\s*:\\s*(\\d+)"},
-    "userpic_file": {"type": "regex", "pattern": "\\\\?\"user\\\\?\"\\s*:\\s*\\{\\s*\\\\?\"id\\\\?\"\\s*:\\s*\\d+\\s*,\\s*\\\\?\"last_name\\\\?\"(?:[^{}]|\\{[^{}]*\\})*?\\\\?\"userpic_file\\\\?\"\\s*:\\s*\\\\?\"((?:[^\"\\\\]|\\\\(?!\"))*)\\\\?\""},
     "verified": {"type": "regex", "pattern": "\\\\?\"user\\\\?\"\\s*:\\s*\\{\\s*\\\\?\"id\\\\?\"\\s*:\\s*\\d+\\s*,\\s*\\\\?\"last_name\\\\?\"(?:[^{}]|\\{[^{}]*\\})*?\\\\?\"verified\\\\?\"\\s*:\\s*(true|false)"},
     "country_code": {"type": "regex", "pattern": "\\\\?\"user\\\\?\"\\s*:\\s*\\{\\s*\\\\?\"id\\\\?\"\\s*:\\s*\\d+\\s*,\\s*\\\\?\"last_name\\\\?\"(?:[^{}]|\\{[^{}]*\\})*?\\\\?\"country_code\\\\?\"\\s*:\\s*\\\\?\"((?:[^\"\\\\]|\\\\(?!\"))*)\\\\?\""},
     "description": {"type": "regex", "pattern": "\\\\?\"user\\\\?\"\\s*:\\s*\\{\\s*\\\\?\"id\\\\?\"\\s*:\\s*\\d+\\s*,\\s*\\\\?\"last_name\\\\?\"(?:[^{}]|\\{[^{}]*\\})*?\\\\?\"description\\\\?\"\\s*:\\s*\\\\?\"((?:[^\"\\\\]|\\\\(?!\"))*)\\\\?\""},
@@ -447,8 +439,6 @@
     "api_id": {"type": "regex", "pattern": "\"user\"\\s*:\\s*\\{\\s*\"api_id\"\\s*:\\s*\"(usr-[^\"\\\\]*)\""},
     "username": {"type": "regex", "pattern": "\"user\"\\s*:\\s*\\{\\s*\"api_id\"(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"username\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
     "name": {"type": "regex", "pattern": "\"user\"\\s*:\\s*\\{\\s*\"api_id\"(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"name\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
-    "first_name": {"type": "regex", "pattern": "\"user\"\\s*:\\s*\\{\\s*\"api_id\"(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"first_name\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
-    "last_name": {"type": "regex", "pattern": "\"user\"\\s*:\\s*\\{\\s*\"api_id\"(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"last_name\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
     "bio_short": {"type": "regex", "pattern": "\"user\"\\s*:\\s*\\{\\s*\"api_id\"(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"bio_short\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
     "avatar_url": {"type": "regex", "pattern": "\"user\"\\s*:\\s*\\{\\s*\"api_id\"(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"avatar_url\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
     "timezone": {"type": "regex", "pattern": "\"user\"\\s*:\\s*\\{\\s*\"api_id\"(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"timezone\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
