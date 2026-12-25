@@ -429,20 +429,6 @@
     "event_together_count": {"type": "regex", "pattern": "\"initialData\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"event_together_count\"\\s*:\\s*(\\d+)"}
   }
 },
-"wiki.openstreetmap.org": {
-  "url_template": "https://wiki.openstreetmap.org/w/api.php?action=query&list=users&ususers={username}&usprop=editcount|registration|groups&format=json",
-  "profile_url_template": "https://wiki.openstreetmap.org/wiki/User:{username}",
-  "check_type": "status_code",
-  "must_contain": "\"userid\"",
-  "verify_field": "name",
-  "fields": {
-    "userid": {"type": "regex", "pattern": "\"users\"\\s*:\\s*\\[\\s*\\{\\s*\"userid\"\\s*:\\s*(\\d+)"},
-    "name": {"type": "regex", "pattern": "\"userid\"\\s*:\\s*\\d+\\s*,\\s*\"name\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\""},
-    "editcount": {"type": "regex", "pattern": "\"editcount\"\\s*:\\s*(\\d+)"},
-    "registration": {"type": "regex", "pattern": "\"registration\"\\s*:\\s*\"([^\"\\\\]*)\""},
-    "groups": {"type": "regex", "pattern": "\"groups\"\\s*:\\s*\\[([^\\]]*)\\]"}
-  }
-},
 "wakelet.com": {
   "url_template": "https://wakelet.com/@{username}",
   "profile_url_template": "https://wakelet.com/@{username}",
@@ -500,7 +486,6 @@
     "user_id": {"type": "regex", "pattern": "id=\"lately_user_(\\d+)\""},
     "following": {"type": "regex", "pattern": "href=\"/@[^\"/]*/following\">\\s*<span[^>]*>(\\d+)</span>\\s*Following"},
     "followers": {"type": "regex", "pattern": "href=\"/@[^\"/]*/followers\">\\s*<span[^>]*>(\\d+)</span>"},
-    "lately": {"type": "regex", "pattern": "aria-label=\"Lately\">(?:(?!</section>)[\\s\\S])*?<p [^>]*>((?:(?!</p>)[\\s\\S])*)</p>", "strip_html": true},
     "description": {"type": "meta", "attr": "property", "key": "og:description"}
   }
 },
