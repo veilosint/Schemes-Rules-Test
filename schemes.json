@@ -278,11 +278,8 @@
     "points": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"points\"\\s*:\\s*(-?\\d+(?:\\.\\d+)?)"},
     "performance_points": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"performance_points\"\\s*:\\s*(-?\\d+(?:\\.\\d+)?)"},
     "problem_count": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"problem_count\"\\s*:\\s*(\\d+)"},
-    "solved_problems": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"solved_problems\"\\s*:\\s*\\[([^\\]]*)\\]"},
     "rank": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"rank\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
-    "rating": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"rating\"\\s*:\\s*(?:null|(-?\\d+(?:\\.\\d+)?))"},
-    "organizations": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"organizations\"\\s*:\\s*\\[([^\\]]*)\\]"},
-    "contests": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"contests\"\\s*:\\s*\\[([^\\]]*)\\]"}
+    "rating": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"rating\"\\s*:\\s*(?:null|(-?\\d+(?:\\.\\d+)?))"}
   }
 },
 "rawg.io": {
@@ -290,14 +287,13 @@
   "profile_url_template": "https://rawg.io/@{username}",
   "check_type": "status_code",
   "must_contain": "\"games_wishlist_count\"",
-  "verify_field": "slug",
+  "verify_field": "username",
   "fields": {
     "id": {"type": "regex", "pattern": "\"id\"\\s*:\\s*(\\d+)\\s*,\\s*\"username\"\\s*:\\s*\"(?:[^\"\\\\]|\\\\.)*\"\\s*,\\s*\"full_name\""},
     "username": {"type": "regex", "pattern": "\"username\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"\\s*,\\s*\"full_name\""},
     "full_name": {"type": "regex", "pattern": "\"full_name\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
     "bio": {"type": "regex", "pattern": "\"username\"\\s*:\\s*\"(?:[^\"\\\\]|\\\\.)*\"\\s*,\\s*\"full_name\"\\s*:\\s*\"(?:[^\"\\\\]|\\\\.)*\"\\s*,\\s*\"bio\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")", "strip_html": true},
     "avatar": {"type": "regex", "pattern": "\"username\"\\s*:\\s*\"(?:[^\"\\\\]|\\\\.)*\"\\s*,\\s*\"full_name\"(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"avatar\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
-    "slug": {"type": "regex", "pattern": "\"username\"\\s*:\\s*\"(?:[^\"\\\\]|\\\\.)*\"\\s*,\\s*\"full_name\"(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"slug\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\""},
     "games_count": {"type": "regex", "pattern": "\"username\"\\s*:\\s*\"(?:[^\"\\\\]|\\\\.)*\"\\s*,\\s*\"full_name\"(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"games_count\"\\s*:\\s*(\\d+)"},
     "games_wishlist_count": {"type": "regex", "pattern": "\"username\"\\s*:\\s*\"(?:[^\"\\\\]|\\\\.)*\"\\s*,\\s*\"full_name\"(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"games_wishlist_count\"\\s*:\\s*(\\d+)"},
     "collections_count": {"type": "regex", "pattern": "\"username\"\\s*:\\s*\"(?:[^\"\\\\]|\\\\.)*\"\\s*,\\s*\"full_name\"(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"collections_count\"\\s*:\\s*(\\d+)"},
@@ -325,7 +321,7 @@
   "url_template": "https://stackblitz.com/@{username}",
   "profile_url_template": "https://stackblitz.com/@{username}",
   "check_type": "status_code",
-  "must_contain": "\"personalDefaultOrg\"",
+  "must_contain": "\"reallocatableSeatsCount\"",
   "verify_field": "slug",
   "fields": {
     "avatar": {"type": "regex", "pattern": "\"avatar\"\\s*:\\s*\"([^\"\\\\]*)\"\\s*,\\s*\"canManageSSO\""},
