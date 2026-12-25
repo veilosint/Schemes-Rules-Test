@@ -259,6 +259,7 @@
     "created_at": {"type": "regex", "pattern": "\"created_at\"\\s*:\\s*\"([^\"\\\\]*)\"\\s*,\\s*\"bot\""},
     "fqn": {"type": "regex", "pattern": "\"acct\"\\s*:\\s*(?:\"(?:[^\"\\\\]|\\\\.)*\"|-?\\d+(?:\\.\\d+)?|true|false|null)\\s*,\\s*\"fqn\"\\s*:\\s*\"([^\"\\\\]*)\""},
     "is_admin": {"type": "regex", "pattern": "\"pleroma\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*?\"is_admin\"\\s*:\\s*(true|false)"}
+  }
 },
 "dmoj.ca": {
   "url_template": "https://dmoj.ca/api/v2/user/{username}",
