@@ -238,6 +238,7 @@
     "website": {"type": "regex", "pattern": "^\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"website\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
     "avatar": {"type": "regex", "pattern": "^\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"avatar\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
     "header": {"type": "regex", "pattern": "^\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"header\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"}
+  }
 },
 "social.kernel.org": {
   "url_template": "https://social.kernel.org/api/v1/accounts/lookup?acct={username}",
