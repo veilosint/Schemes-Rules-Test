@@ -130,10 +130,6 @@
 "gitlab": {
   "hosts": [
     "gitlab.com",
-    "salsa.debian.org",
-    "invent.kde.org",
-    "gitlab.gnome.org",
-    "gitlab.freedesktop.org"
   ],
   "url_template": "https://{host}/api/v4/users?username={username}",
   "profile_url_template": "https://{host}/{username}",
