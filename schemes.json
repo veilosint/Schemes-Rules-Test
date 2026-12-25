@@ -317,7 +317,6 @@
   "url_template": "https://stackblitz.com/@{username}",
   "profile_url_template": "https://stackblitz.com/@{username}",
   "check_type": "status_code",
-  "must_contain": "\"personalDefaultOrg\"",
   "verify_field": "slug",
   "fields": {
     "avatar": {"type": "regex", "pattern": "\"avatar\"\\s*:\\s*\"([^\"\\\\]*)\"\\s*,\\s*\"canManageSSO\""},
