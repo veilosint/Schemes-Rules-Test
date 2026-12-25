@@ -101,8 +101,8 @@
 "lemmy": {
   "hosts": [
     "sh.itjust.works",
-    "lemmy.dbzer0.com",
-    "lemmy.blahaj.zone",
+    "dbzer0.com",
+    "blahaj.zone",
     "programming.dev",
     "beehaw.org"
   ],
