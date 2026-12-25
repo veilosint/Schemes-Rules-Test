@@ -4,6 +4,7 @@ import html as html_lib
 import json
 import re
 import time
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote, unquote
 
@@ -27,250 +28,21 @@ app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_methods=
 BASE_DIR = Path(__file__).parent
 SCHEMES_FILE = BASE_DIR / "schemes.json"   # your big file (optional)
 SCHEMES_DIR = BASE_DIR / "schemes"         # drop one .json per site in here
-CONCURRENCY = 20                           # parallel requests
-TIMEOUT = 12                               # seconds per request
+# Speed knobs. Change them in Render -> Environment (no code edit needed):
+#   CONCURRENCY = how many sites are requested at the same time (default 20; try 250 on a paid instance)
+#   TIMEOUT     = max seconds to wait per site (default 12; try 5-6 to cut off slow sites sooner)
+# A single scheme can override TIMEOUT with its own  "timeout": 4  line.
+CONCURRENCY = int(os.getenv("CONCURRENCY", "20"))
+TIMEOUT = float(os.getenv("TIMEOUT", "12"))
 IMPERSONATE = "chrome"                     # curl_cffi TLS fingerprint
 
 # "Test set" checkbox in the UI scans only these (keys must match scheme names)
 TEST_SITES = [
- "mastodon.social",
-    "gitlab.torproject.org",
-    "fosstodon.org",
+    "en.wikipedia.org",
+    "mojang.com",
+    "mastodon.social",
     "audius.co",
     "learn.microsoft.com",
-    "infosec.exchange",
-    "techhub.social",
-    "mas.to",
-    "c.im",
-    "pawoo.net",
-    "chaos.social",
-    "geoguessr.com",
-    "netlify.com",
-    "vrchat.com",
-    "cockroachlabs.com",
-    "atlassian.com",
-    "fastly.com",
-    "frame.work",
-    "grafana.com",
-    "jenkins.io",
-    "monzo.com",
-    "ovhcloud.com",
-    "perplexity.ai",
-    "shopify.dev",
-    "trading212.com",
-    "kde.org",
-    "rubyonrails.org"
-    "fool.com",
-    "flightaware.com",
-    "supermarket.chef.io",
-    "www.camsoda.com",
-    "beacons.ai",
-    "betalist.com",
-    "coda.io",
-    "cosmos.so",
-    "hachyderm.io",
-    "listenbrainz.org",
-    "bearblog.dev",
-    "gamejolt.com",
-    "wordpress.com",
-    "mixcloud.com",
-    "gitee.com",
-    "fansly.com",
-    "hearthis.at",
-    "codeforces.com",
-    "neocities.org",
-    "are.na",
-    "kick.com",
-    "swapd.co",
-    "codeberg.org",
-    "itaku.ee",
-    "tistory.com",
-    "zenn.dev",
-    "note.com",
-    "hackerrank.com",
-    "coderwall.com",
-    "ktsu.io",
-    "sketchfab.com",
-    "picarto.tv",
-    "stocktwits.com",
-    "flipboard.com",
-    "news.ycombinator.com",
-    "credly.com",
-    "hatenablog.com",
-    "medium.com",
-    "depop.com",
-    "soundcloud.com",
-    "dribbble.com",
-    "sharechat.com",
-    "hellopoetry.com",
-    "vero.co",
-    "domestika.org",
-    "tango.me",
-    "wear.jp",
-    "teepublic.com",
-    "creativemarket.com",
-    "artbreeder.com",
-    "clapperapp.com",
-    "ultimate-guitar.com",
-    "beatsaver.com",
-    "qiita.com",
-    "mozilla.org",
-    "lemmy.ml",
-    "vine.co",
-    "discords.com",
-    "mixlr.com",
-    "pollev.com",
-    "sports-tracker.com",
-    "warframe.market",
-    "sooplive.co.kr",
-    "topcoder.com",
-    "hex.pm",
-    "bulbapedia.bulbagarden.net",
-    "openlibrary.org",
-    "webtoons.com",
-    "community.openai.com",
-    "bubble.io",
-    "meta.discourse.org",
-    "pytorch.org",
-    "obsidian.md",
-    "cursor.com",
-    "brave.app",
-    "rust-lang.org",
-    "python.org",
-    "nixos.org",
-    "godotengine.org",
-    "blender.org",
-    "kubernetes.io",
-    "julialang.org",
-    "auth0.com",
-    "letsencrypt.org",
-    "endeavouros.com",
-    "fedoraproject.org",
-    "ubuntu.com",
-    "streamlit.io",
-    "monkeytype.com",
-    "boosty.to",
-    "diigo.com",
-    "picsart.com",
-    "mojang.com",
-    "zora.engineering",
-    "whop.com",
-    "cara.app",
-    "wanderlog.com",
-    "behance.net",
-    "hackster.io",
-    "wikidot.com",
-    "aryion.com",
-    "giantbomb.com",
-    "direct.me",
-    "backstage.com",
-    "traktrain.com",
-    "kattis.com",
-    "padlet.com",
-    "vocal.media",
-    "solo.to",
-    "ko-fi.com",
-    "fiverr.com",
-    "bio.site",
-    "typeracer.com",
-    "danbooru.donmai.us",
-    "anaconda.org",
-    "gravatar.com",
-    "dev.to",
-    "streamelements.com",
-    "speedrun.com",
-    "sleeper.app",
-    "rubygems.org",
-    "podbean.com",
-    "ameblo.jp",
-    "freelancehunt.com",
-    "passes.com",
-    "gitbook.io",
-    "mix.com",
-    "cssbattle.dev",
-    "link.me",
-    "hackernoon.com",
-    "bible.com",
-    "platzi.com",
-    "vgen.co",
-    "udio.com",
-    "twitch.tv",
-    "hey.xyz",
-    "github.com",
-    "roblox.com",
-    "etsy.com",
-    "bsky.app",
-    "minds.com",
-    "substack.com",
-    "civitai.com",
-    "artstation.com",
-    "chess.com",
-    "biggerpockets.com",
-    "rive.app",
-    "gofundme.com",
-    "daily.dev",
-    "dailykos.com",
-    "liberapay.com",
-    "wakatime.com",
-    "codesandbox.io",
-    "forum.cfx.re",
-    "ch.tetr.io",
-    "nationstates.net",
-    "leetcode.com",
-    "sourceforge.net",
-    "tryhackme.com",
-    "lyricstranslate.com",
-    "kwork.ru",
-    "community.spline.design",
-    "calendly.com",
-    "linktr.ee",
-    "freelance.ru",
-    "codecademy.com",
-    "paypal.com",
-    "fishbrain.com",
-    "my.mail.ru",
-    "themoviedb.org",
-    "qbn.com",
-    "flickr.com",
-    "patched.to",
-    "digitalocean.com",
-    "polymarket.com",
-    "myanimelist.net",
-    "lichess.org",
-    "v2ex.com",
-    "forum.sublimetext.com",
-    "codewars.com",
-    "modrinth.com",
-    "lemmy.world",
-    "cryptohack.org",
-    "stats.fm",
-    "en.wikipedia.org",
-    "zepeto.me",
-    "9gag.com",
-    "poe.com",
-    "aparat.com",
-    "webtoons.com",
-    "medal.tv",
-    "clubhouse.com",
-    "musicboard.app",
-    "lemon8-app.com",
-    "guns.lol",
-    "bandlab.com",
-    "w3spaces.com",
-    "fandom.com",
-    "whatnot.com",
-    "fotka.com",
-    "poshmark.com",
-    "coddy.tech",
-    "geeksforgeeks.org",
-    "myminifactory.com",
-    "pi.fyi",
-    "redbubble.com",
-    "about.me",
-    "plurk.com",
-    "justpaste.it",
-    "community.spotify.com",
-    "pexels.com",
 ]
 
 # Strong Cloudflare challenge-page markers (not the harmless injected scripts)
@@ -298,10 +70,24 @@ def _parse_fragment(text: str) -> dict:
     return obj
 
 
+_SCHEME_CACHE: dict = {"sig": None, "value": None}
+
+
 def load_schemes() -> tuple[dict, list[str]]:
+    """Cached: only re-reads the files when one of them changes."""
+    files = ([SCHEMES_FILE] if SCHEMES_FILE.exists() else []) + (sorted(SCHEMES_DIR.glob("*.json")) if SCHEMES_DIR.is_dir() else [])
+    sig = tuple((str(f), f.stat().st_mtime_ns, f.stat().st_size) for f in files)
+    if _SCHEME_CACHE["sig"] != sig:
+        _SCHEME_CACHE["value"] = _load_schemes_uncached()
+        _SCHEME_CACHE["sig"] = sig
+    return _SCHEME_CACHE["value"]
+
+
+def _load_schemes_uncached() -> tuple[dict, list[str]]:
     """Returns (schemes, warnings). Never raises on a bad file."""
     schemes: dict = {}
     warnings: list[str] = []
+    families: list = []   # one shared scheme that fans out to many hosts (see "hosts")
     sources = []
     if SCHEMES_FILE.exists():
         sources.append(SCHEMES_FILE)
@@ -318,12 +104,37 @@ def load_schemes() -> tuple[dict, list[str]]:
         if isinstance(obj.get("fields"), dict):
             obj = {path.stem: obj}
         for site, scheme in obj.items():
+            if isinstance(scheme, dict) and "hosts" in scheme:
+                families.append((site, path.name, scheme))
+                continue
             problem = validate_scheme(scheme)
             if problem:
                 warnings.append(f"{site} ({path.name}): {problem}")
                 scheme = dict(scheme) if isinstance(scheme, dict) else {}
                 scheme["_problem"] = problem
             schemes[site] = scheme
+
+    # Shared schemes: {"hosts": [...], "url_template": "https://{host}/...", ...} becomes one scheme per host.
+    # A scheme you wrote for a host yourself always wins, so adding a host here never changes an existing site.
+    for family, fname, base in families:
+        hosts = base.get("hosts")
+        if not isinstance(hosts, list) or not hosts:
+            warnings.append(f"{family} ({fname}): 'hosts' must be a non-empty list")
+            continue
+        shared = {k: v for k, v in base.items() if k != "hosts"}
+        for host in hosts:
+            host = str(host).strip().lower()
+            if not re.fullmatch(r"[a-z0-9]([a-z0-9.-]*[a-z0-9])?", host):
+                warnings.append(f"{family} ({fname}): '{host}' is not a plain host name, skipped")
+                continue
+            if host in schemes:
+                continue
+            scheme = json.loads(json.dumps(shared).replace("{host}", host))
+            problem = validate_scheme(scheme)
+            if problem:
+                warnings.append(f"{host} ({family} in {fname}): {problem}")
+                scheme["_problem"] = problem
+            schemes[host] = scheme
     return schemes, warnings
 
 
@@ -339,6 +150,8 @@ def validate_scheme(scheme) -> str | None:
         return "url_template has no {username} (site skipped)"
     if not re.match(r"^https?://(?:\{username\}\.)?[^/{]+/", tpl):
         return "url_template has no '/' after the domain, looks truncated (site skipped)"
+    if "timeout" in scheme and not isinstance(scheme["timeout"], (int, float)):
+        return "timeout must be a number of seconds"
     ptpl = scheme.get("profile_url_template")
     if ptpl and "{username}" not in ptpl:
         return "profile_url_template has no {username} (site skipped)"
@@ -353,6 +166,11 @@ def usable(scheme) -> bool:
 
 
 # ---------------------------------------------------------------- extraction
+@lru_cache(maxsize=None)
+def rx(pattern: str):
+    return re.compile(pattern)
+
+
 def get_nested_value(data, path: str):
     current = data
     for part in path.split("."):
@@ -413,7 +231,7 @@ def extract_fields(scheme: dict, html: str, unescaped: str) -> dict:
                 val = tag["content"].strip() if tag and tag.get("content") else None
 
             elif t == "regex":
-                m = re.search(rule["pattern"], unescaped)
+                m = rx(rule["pattern"]).search(unescaped)
                 if m and m.lastindex:
                     val = unescape_json_string(m.group(1).strip())
 
@@ -477,19 +295,24 @@ async def check_site(session, sem, site: str, scheme: dict, username: str) -> di
     url = build_url(scheme["url_template"], username)
     profile_url = build_url(scheme["profile_url_template"], username) if scheme.get("profile_url_template") else url
     base = {"site": site, "url": url, "profile_url": profile_url}
+    t_req = None
     try:
         async with sem:
+            t_req = time.perf_counter()
             r = await session.get(
                 url,
-                timeout=TIMEOUT,
+                timeout=scheme.get("timeout", TIMEOUT),
                 allow_redirects=True,
                 headers={"Accept": "application/json, text/html;q=0.9, */*;q=0.8"},
             )
+        base["ms"] = int((time.perf_counter() - t_req) * 1000)
         status = r.status_code
         body = r.content.decode("utf-8", errors="ignore")
         headers = {k.lower(): v for k, v in r.headers.items()}
         final_url = str(getattr(r, "url", url) or url)
     except Exception as e:
+        if t_req is not None:
+            base["ms"] = int((time.perf_counter() - t_req) * 1000)
         if "resolve host" in str(e).lower():  # {username}.site.com does not exist
             return {**base, "status": "not_found", "reason": "no such host (subdomain does not exist)"}
         return {**base, "status": "error", "reason": f"{type(e).__name__}: {str(e)[:120]}"}
@@ -562,13 +385,17 @@ async def scan(request: Request, username: str = Query(..., min_length=1, max_le
                             "unknown_sites": missing, "warnings": warnings})
         sem = asyncio.Semaphore(CONCURRENCY)
         tasks = []
+        timings = []
         try:
             async with AsyncSession(impersonate=IMPERSONATE) as session:
                 tasks = [asyncio.create_task(check_site(session, sem, s, schemes[s], username)) for s in run]
                 for fut in asyncio.as_completed(tasks):
                     res = await fut
+                    if res.get("ms") is not None:
+                        timings.append((res["ms"], res["site"]))
                     yield sse(res["status"], res)
-            yield sse("done", {"seconds": round(time.time() - t0, 1)})
+            slowest = [{"site": n, "ms": m} for m, n in sorted(timings, reverse=True)[:8]]
+            yield sse("done", {"seconds": round(time.time() - t0, 1), "slowest": slowest})
         finally:
             for t in tasks:
                 t.cancel()
