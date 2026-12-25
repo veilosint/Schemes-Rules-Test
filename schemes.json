@@ -313,22 +313,6 @@
     "member_since": {"type": "regex", "pattern": "Member since\\s*(\\d{4})"}
   }
 },
-"stackblitz.com": {
-  "url_template": "https://stackblitz.com/@{username}",
-  "profile_url_template": "https://stackblitz.com/@{username}",
-  "check_type": "status_code",
-  "verify_field": "slug",
-  "fields": {
-    "avatar": {"type": "regex", "pattern": "\"avatar\"\\s*:\\s*\"([^\"\\\\]*)\"\\s*,\\s*\"canManageSSO\""},
-    "id": {"type": "regex", "pattern": "\"githubOrganization\"\\s*:\\s*(?:\"(?:[^\"\\\\]|\\\\.)*\"|-?\\d+(?:\\.\\d+)?|true|false|null)\\s*,\\s*\"id\"\\s*:\\s*(\\d+)\\s*,\\s*\"isDefault\""},
-    "description": {"type": "regex", "pattern": "\"deletedPaidMembersCount\"\\s*:\\s*\\d+\\s*,\\s*\"description\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
-    "name": {"type": "regex", "pattern": "\"microsoftIntegrationAvailable\"\\s*:\\s*(?:true|false)\\s*,\\s*\"name\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
-    "owner": {"type": "regex", "pattern": "\"organizationSettings\"\\s*:\\s*\\{[^{}]*\\}\\s*,\\s*\"owner\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\""},
-    "provider": {"type": "regex", "pattern": "\"provider\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"\\s*,\\s*\"providerUid\""},
-    "slug": {"type": "regex", "pattern": "\"reallocatableSeatsCount\"\\s*:\\s*\\d+\\s*,\\s*\"role\"\\s*:\\s*(?:\"(?:[^\"\\\\]|\\\\.)*\"|-?\\d+(?:\\.\\d+)?|true|false|null)\\s*,\\s*\"slug\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\""},
-    "website_url": {"type": "regex", "pattern": "\"slug\"\\s*:\\s*\"(?:[^\"\\\\]|\\\\.)*\"\\s*,\\s*\"websiteUrl\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"}
-  }
-},
 "suno.com": {
   "url_template": "https://suno.com/@{username}",
   "profile_url_template": "https://suno.com/@{username}",
