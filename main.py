@@ -38,25 +38,9 @@ IMPERSONATE = "chrome"                     # curl_cffi TLS fingerprint
 
 # "Test set" checkbox in the UI scans only these (keys must match scheme names)
 TEST_SITES = [
-   "discuss.huggingface.co",
-    "community.grafana.com",
-    "discuss.rubyonrails.org",
-    "discuss.gradle.org",
-    "forum.opencv.org",
     "forum.processing.org",
-    "discourse.pymc.io",
-    "discourse.matplotlib.org",
-    "discuss.scientific-python.org",
-    "discuss.d2l.ai",
-    "discuss.ray.io",
-    "forums.docker.com",
-    "community.postman.com",
-    "community.jenkins.io",
-    "community.sonarsource.com",
     "discuss.istio.io",
     "community.hetzner.com",
-    "forum.openframeworks.cc",
-    "discourse.holoviz.org"
 ]
 
 # Strong Cloudflare challenge-page markers (not the harmless injected scripts)
