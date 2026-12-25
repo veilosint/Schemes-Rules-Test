@@ -270,7 +270,6 @@
   "fields": {
     "id": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{\\s*\"id\"\\s*:\\s*(\\d+)"},
     "username": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"username\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\""},
-    "about": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"about\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
     "points": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"points\"\\s*:\\s*(-?\\d+(?:\\.\\d+)?)"},
     "performance_points": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"performance_points\"\\s*:\\s*(-?\\d+(?:\\.\\d+)?)"},
     "problem_count": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"problem_count\"\\s*:\\s*(\\d+)"},
