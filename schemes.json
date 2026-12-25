@@ -274,11 +274,8 @@
     "points": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"points\"\\s*:\\s*(-?\\d+(?:\\.\\d+)?)"},
     "performance_points": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"performance_points\"\\s*:\\s*(-?\\d+(?:\\.\\d+)?)"},
     "problem_count": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"problem_count\"\\s*:\\s*(\\d+)"},
-    "solved_problems": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"solved_problems\"\\s*:\\s*\\[([^\\]]*)\\]"},
     "rank": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"rank\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
-    "rating": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"rating\"\\s*:\\s*(?:null|(-?\\d+(?:\\.\\d+)?))"},
-    "organizations": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"organizations\"\\s*:\\s*\\[([^\\]]*)\\]"},
-    "contests": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"contests\"\\s*:\\s*\\[([^\\]]*)\\]"}
+    "rating": {"type": "regex", "pattern": "\"object\"\\s*:\\s*\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"rating\"\\s*:\\s*(?:null|(-?\\d+(?:\\.\\d+)?))"}
   }
 },
 "rawg.io": {
