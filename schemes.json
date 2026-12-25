@@ -129,7 +129,7 @@
 },
 "gitlab": {
   "hosts": [
-    "gitlab.com",
+    "gitlab.com"
   ],
   "url_template": "https://{host}/api/v4/users?username={username}",
   "profile_url_template": "https://{host}/{username}",
@@ -1613,28 +1613,6 @@
       "last_status_at": { "type": "regex", "pattern": "\"last_status_at\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
     }
   },
-  "mastodon.social": {
-    "url_template": "https://mastodon.social/api/v1/accounts/lookup?acct={username}",
-    "profile_url_template": "https://mastodon.social/@{username}",
-    "check_type": "status_code",
-    "must_contain": "\"acct\":",
-    "verify_field": "username",
-    "fields": {
-      "user_id": { "type": "regex", "pattern": "\"id\"\\s*:\\s*\"([^\"]*)\"" },
-      "username": { "type": "regex", "pattern": "\"username\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
-      "acct": { "type": "regex", "pattern": "\"acct\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
-      "display_name": { "type": "regex", "pattern": "\"display_name\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
-      "locked": { "type": "regex", "pattern": "\"locked\"\\s*:\\s*(true|false|null)" },
-      "created_at": { "type": "regex", "pattern": "\"created_at\"\\s*:\\s*\"([^\"]*)\"" },
-      "note": { "type": "regex", "pattern": "\"note\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"", "strip_html": true },
-      "profile_url": { "type": "regex", "pattern": "\"url\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
-      "avatar": { "type": "regex", "pattern": "\"avatar\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"" },
-      "followers_count": { "type": "regex", "pattern": "\"followers_count\"\\s*:\\s*(\\d+)" },
-      "following_count": { "type": "regex", "pattern": "\"following_count\"\\s*:\\s*(\\d+)" },
-      "statuses_count": { "type": "regex", "pattern": "\"statuses_count\"\\s*:\\s*(\\d+)" },
-      "last_status_at": { "type": "regex", "pattern": "\"last_status_at\"\\s*:\\s*(?:\"([^\"]*)\"|(null))" }
-    }
-  },
   "c.im": {
     "url_template": "https://c.im/api/v1/accounts/lookup?acct={username}",
     "profile_url_template": "https://c.im/@{username}",
@@ -1903,19 +1881,6 @@
       "created_at": { "type": "regex", "pattern": "\"created\"\\s*:\\s*\\{[^}]*\"value\"\\s*:\\s*\"([^\"]+)\"" },
       "updated_at": { "type": "regex", "pattern": "\"last_modified\"\\s*:\\s*\\{[^}]*\"value\"\\s*:\\s*\"([^\"]+)\"" },
       "revision": { "type": "regex", "pattern": "\"revision\"\\s*:\\s*(\\d+)" }
-     }
-   },
-  "webtoons.com": {
-    "url_template": "https://www.webtoons.com/p/community/en/u/{username}",
-    "check_type": "status_code",
-    "must_contain": "followerCount",
-    "verify_field": "nickname",
-    "fields": {
-      "nickname": { "type": "regex", "pattern": "\\\\?\"nickname\\\\?\"\\s*:\\s*\\\\?\"((?:[^\"\\\\]|\\\\.)*)" },
-      "language": { "type": "regex", "pattern": "\\\\?\"language\\\\?\"\\s*:\\s*\\\\?\"([^\"]+)" },
-      "follower_count": { "type": "regex", "pattern": "\\\\?\"followerCount\\\\?\"\\s*:\\s*(\\d+)" },
-      "support_languages": { "type": "regex", "pattern": "\\\\?\"supportLanguages\\\\?\"\\s*:\\s*\\[([^\\]]*)\\]" },
-      "bio": { "type": "regex", "pattern": "\\\\?\"bio\\\\?\"\\s*:\\s*\\\\?\"((?:[^\"\\\\]|\\\\.)*)" }
     }
   },
   "commaful.com": {
@@ -3463,20 +3428,6 @@
       "pronouns": { "type": "regex", "pattern": "\"pronouns\"\\s*:\\s*\"([^\"]*)\"" },
       "timezone": { "type": "regex", "pattern": "\"timezone\"\\s*:\\s*\"([^\"]*)\"" },
       "joined": { "type": "regex", "pattern": "\"createdAt\"\\s*:\\s*\"([^\"]*)\"" }
-    }
-  },
-   "fandom.com": {
-    "url_template": "https://community.fandom.com/api.php?action=query&list=users&ususers={username}&usprop=blockinfo|groups|editcount|registration|gender&format=json",
-     "profile_url_template": "https://community.fandom.com/wiki/User:{username}",
-    "check_type": "message",
-    "must_contain": "\"userid\":",
-    "absence_strs": ["\"missing\":", "\"invalid\":"],
-    "fields": {
-      "uid": { "type": "regex", "pattern": "\"userid\"\\s*:\\s*(\\d+)" },
-      "username": { "type": "regex", "pattern": "\"name\"\\s*:\\s*\"([^\"]*)\"" },
-      "joined": { "type": "regex", "pattern": "\"registration\"\\s*:\\s*\"([^\"]*)\"" },
-      "edit_count": { "type": "regex", "pattern": "\"editcount\"\\s*:\\s*(\\d+)" },
-      "gender": { "type": "regex", "pattern": "\"gender\"\\s*:\\s*\"([^\"]*)\"" }
     }
   },
    "whatnot.com": {
