@@ -39,15 +39,11 @@ IMPERSONATE = "chrome"                     # curl_cffi TLS fingerprint
 # "Test set" checkbox in the UI scans only these (keys must match scheme names)
 TEST_SITES = [
    "discuss.huggingface.co",
-    "discussions.unity.com",
     "community.grafana.com",
-    "discuss.elastic.co",
-    "forum.seeedstudio.com",
     "discuss.rubyonrails.org",
     "discuss.gradle.org",
     "forum.opencv.org",
     "forum.processing.org",
-    "forum.image.sc",
     "discourse.pymc.io",
     "discourse.matplotlib.org",
     "discuss.scientific-python.org",
@@ -55,7 +51,6 @@ TEST_SITES = [
     "discuss.ray.io",
     "forums.docker.com",
     "community.postman.com",
-    "community.openhab.org",
     "community.jenkins.io",
     "community.sonarsource.com",
     "discuss.istio.io",
