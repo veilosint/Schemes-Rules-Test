@@ -405,7 +405,6 @@
     "collections": {"type": "regex", "pattern": "<a class=\"user-nav-with-count\\s*\" href=\"/collections/[^\"]*\">\\s*<span class=\"user-nav-label\">Collections</span>\\s*<span class=\"user-nav-count\">(\\d+)</span>"},
     "characters": {"type": "regex", "pattern": "<a class=\"user-nav-with-count\\s*\" href=\"/characters/[^\"]*\">\\s*<span class=\"user-nav-label\">Characters</span>\\s*<span class=\"user-nav-count\">(\\d+)</span>"},
     "profile": {"type": "regex", "pattern": "<div id=\"user-profile\"[^>]*>\\s*<h3>Profile</h3>\\s*<div class=\"formatted-content\">((?:(?!</div>)[\\s\\S])*)</div>", "strip_html": true},
-    "contact": {"type": "regex", "pattern": "<div id=\"user-contact\"[^>]*>\\s*<h3>Contact</h3>\\s*<dl class=\"leaders\">((?:(?!</dl>)[\\s\\S])*)</dl>", "strip_html": true},
     "joined": {"type": "regex", "pattern": "<p>Joined <time datetime=\"([^\"]*)\""}
   }
 },
