@@ -140,7 +140,8 @@
 },
 "gitlab": {
   "hosts": [
-    "gitlab.com"
+    "gitlab.com",
+    "gitlab.archlinux.org"
   ],
   "url_template": "https://{host}/api/v4/users?username={username}",
   "profile_url_template": "https://{host}/{username}",
