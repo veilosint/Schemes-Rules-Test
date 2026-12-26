@@ -38,10 +38,8 @@ IMPERSONATE = "chrome"                     # curl_cffi TLS fingerprint
 
 # "Test set" checkbox in the UI scans only these (keys must match scheme names)
 TEST_SITES = [
-    "privacyguides.net",
     "community.bunpro.jp",
-    "ilgmforum.com",
-    "gitlab.archlinux.org",
+    "ilgmforum.com"
 ]
 
 # Strong Cloudflare challenge-page markers (not the harmless injected scripts)
