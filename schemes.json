@@ -75,7 +75,14 @@
   "hosts": [
     "mastodon.online",
     "mstdn.social",
-    "mstdn.jp"
+    "mstdn.jp",
+    "101010.pl",
+    "defcon.social",
+    "meow.social",
+    "rigcz.club",
+    "social.tchncs.de",
+    "pravda.me",
+    "social.bund.de"
   ],
   "url_template": "https://{host}/api/v1/accounts/lookup?acct={username}",
   "profile_url_template": "https://{host}/@{username}",
