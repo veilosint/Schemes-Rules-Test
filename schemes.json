@@ -593,21 +593,6 @@
     "tumblr": {"type": "regex", "pattern": "\\\\\"user\\\\\"\\s*:\\s*\\{[^{}]*?\\\\\"tumblr_url\\\\\"\\s*:\\s*(?:null|\\\\\"((?:[^\"\\\\]|\\\\(?!\"))*)\\\\\")"}
   }
 },
-"gloria.tv": {
-  "url_template": "https://gloria.tv/{username}",
-  "profile_url_template": "https://gloria.tv/{username}",
-  "check_type": "status_code",
-  "must_contain": "og:profile:username",
-  "verify_field": "username",
-  "allow_redirect": true,
-  "fields": {
-    "username": {"type": "regex", "pattern": "<meta\\b(?=[^>]*?\\b(?:property|name|itemprop)\\s*=\\s*[\"']og:profile:username[\"'])[^>]*?\\bcontent\\s*=\\s*\"([^\"]*)\""},
-    "id": {"type": "regex", "pattern": "<meta\\b(?=[^>]*?\\b(?:property|name|itemprop)\\s*=\\s*[\"']og:url[\"'])[^>]*?\\bcontent\\s*=\\s*\"https?://[^/\"]+/user/([^\"/?#]+)"},
-    "avatar": {"type": "regex", "pattern": "<meta\\b(?=[^>]*?\\b(?:property|name|itemprop)\\s*=\\s*[\"']og:image[\"'])[^>]*?\\bcontent\\s*=\\s*\"([^\"?]*)"},
-    "joined": {"type": "regex", "pattern": ">\\s*Joined\\s*</div>\\s*<time\\b[^>]*?\\bdatetime=[\"']([^\"\\']+)"},
-    "last_online": {"type": "regex", "pattern": ">\\s*Last online\\s*</div>\\s*<time\\b[^>]*?\\bdatetime=[\"']([^\"\\']+)"}
-  }
-},
 "gog.com": {
   "url_template": "https://www.gog.com/u/{username}",
   "profile_url_template": "https://www.gog.com/u/{username}",
