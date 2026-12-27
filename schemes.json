@@ -749,7 +749,6 @@
   "verify_field": "username",
   "fields": {
     "username": {"type": "regex", "pattern": "\\\\\"owner\\\\\"\\s*:\\s*\\{\\\\\"username\\\\\"\\s*:\\s*\\\\\"([^\"\\\\]*)\\\\\""},
-    "membership": {"type": "regex", "pattern": "\\\\\"owner\\\\\"\\s*:\\s*\\{\\\\\"username\\\\\"\\s*:\\s*\\\\\"[^\"\\\\]*\\\\\"\\s*,\\s*\\\\\"avatar\\\\\"\\s*:\\s*\\{[^{}]*\\}\\s*,\\s*\\\\\"membership\\\\\"\\s*:\\s*(?:null|\\\\\"((?:[^\"\\\\]|\\\\(?!\"))*)\\\\\")"},
     "featured_photographer": {"type": "regex", "pattern": "\\\\\"owner\\\\\"\\s*:\\s*\\{\\\\\"username\\\\\"\\s*:\\s*\\\\\"[^\"\\\\]*\\\\\"\\s*,\\s*\\\\\"avatar\\\\\"\\s*:\\s*\\{[^{}]*\\}\\s*,[^{}]*?\\\\\"featured_photographer\\\\\"\\s*:\\s*(true|false)"}
   }
 },
