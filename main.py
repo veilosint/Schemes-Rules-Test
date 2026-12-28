@@ -354,6 +354,7 @@ async def _check_site(session, sem, site: str, scheme: dict, username: str, debu
             total_ms += int((time.perf_counter() - t_req) * 1000)
             base["ms"] = total_ms
             status = r.status_code
+            _log(f"FETCHED {site} http={status} {len(r.content)//1000}KB type={r.headers.get('content-type', '')[:40]}")
             body = r.content.decode("utf-8", errors="ignore")
             headers = {k.lower(): v for k, v in r.headers.items()}
             final_url = str(getattr(r, "url", url) or url)
