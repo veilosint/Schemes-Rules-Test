@@ -417,6 +417,7 @@
   }
 },
 "teletype.in": {
+  "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
   "url_template": "https://teletype.in/@{username}",
   "profile_url_template": "https://teletype.in/@{username}",
   "check_type": "status_code",
@@ -433,8 +434,7 @@
     "verified": {"type": "regex", "pattern": "\"id\"\\s*:\\s*\\d+\\s*,\\s*\"uri\"\\s*:\\s*\"[^\"]+\"(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"verified\"\\s*:\\s*(true|false)"},
     "joined": {"type": "regex", "pattern": "\"id\"\\s*:\\s*\\d+\\s*,\\s*\"uri\"\\s*:\\s*\"[^\"]+\"(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*?\"join_date\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
     "followers": {"type": "regex", "pattern": "<span[^>]*>\\s*(\\d[\\d\\s.,]*?)\\s*</span>\\s*<span[^>]*>followers</span>"},
-    "following": {"type": "regex", "pattern": "<span[^>]*>\\s*(\\d[\\d\\s.,]*?)\\s*</span>\\s*<span[^>]*>following</span>"},
-    "posts": {"type": "regex", "pattern": "<span[^>]*>\\s*(\\d[\\d\\s.,]*?)\\s*</span>\\s*<span[^>]*>posts</span>"}
+    "following": {"type": "regex", "pattern": "<span[^>]*>\\s*(\\d[\\d\\s.,]*?)\\s*</span>\\s*<span[^>]*>following</span>"}
   }
 },
 "hashnode.com": {
