@@ -550,14 +550,14 @@ function go(){const u=$('u').value.trim();if(!u)return;if(es)es.close();
   if(s.unknown_sites.length)row($('warns'),'Not in schemes: '+s.unknown_sites.join(', '));
   s.warnings.forEach(w=>row($('warns'),w))});
  for(const ev of ['hit','blocked','found_no_metadata','not_found','error']){
-  es.addEventListener(ev,e=>{const r=JSON.parse(e.data);c.done++;c[ev]++;
+  es.addEventListener(ev,e=>{if(e.data===undefined)return;const r=JSON.parse(e.data);c.done++;c[ev]++;
    if(ev==='hit')card(r);
    else if(ev==='blocked')row($('blocked'),`${r.site}: ${r.reason} (HTTP ${r.http})`);
    else if(ev==='found_no_metadata')row($('nometa'),`${r.site}: ${r.url}`);
    else if(ev==='error')row($('errors'),`${r.site}: ${r.reason}`);
    upd()})}
  es.addEventListener('done',e=>{es.close();$('stat').textContent+=` · done in ${JSON.parse(e.data).seconds}s`});
- es.onerror=()=>{es.close()}}
+ es.onerror=e=>{if(e.data!==undefined)return;es.close()}}  // a site result named 'error' is also a data event: only a real connection error (no data) closes the stream
 $('u').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
 </script></body></html>"""
 
