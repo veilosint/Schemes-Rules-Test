@@ -28,9 +28,6 @@
     "forum.opencv.org",
     "forum.image.sc",
     "discourse.pymc.io",
-    "universeodon.com",
-    "ioc.exchange",
-    "mathstodon.xyz",
     "discourse.matplotlib.org",
     "forums.fast.ai",
     "community.deeplearning.ai",
@@ -88,6 +85,10 @@
     "defcon.social",
     "meow.social",
     "vkl.world",
+    "universeodon.com",
+    "ioc.exchange",
+    "mathstodon.xyz",
+    "scholar.social",
     "tilde.zone",
     "nitecrew.rip",
     "tooting.ch",
@@ -300,7 +301,7 @@
     "tiktok": {"type": "regex", "pattern": "\"value\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"\\s*,\\s*\"type\"\\s*:\\s*\"tiktok\""},
     "website": {"type": "regex", "pattern": "\"value\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"\\s*,\\s*\"type\"\\s*:\\s*\"website\""}
   }
-}, 
+},
 "etoro.com": {
   "url_template": "https://www.etoro.com/api/logininfo/v1.1/users/{username}",
   "profile_url_template": "https://www.etoro.com/people/{username}",
