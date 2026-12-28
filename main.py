@@ -35,9 +35,16 @@ SCHEMES_DIR = BASE_DIR / "schemes"         # drop one .json per site in here
 CONCURRENCY = int(os.getenv("CONCURRENCY", "20"))
 TIMEOUT = float(os.getenv("TIMEOUT", "12"))
 IMPERSONATE = "chrome"                     # curl_cffi TLS fingerprint
+API_ACCEPT = "application/json, text/html;q=0.9, */*;q=0.8"
+BROWSER_ACCEPT = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"
 
 # "Test set" checkbox in the UI scans only these (keys must match scheme names)
 TEST_SITES = [
+    "en.wikipedia.org",
+    "mojang.com",
+    "mastodon.social",
+    "audius.co",
+    "learn.microsoft.com",
 ]
 
 # Strong Cloudflare challenge-page markers (not the harmless injected scripts)
@@ -286,69 +293,94 @@ def detect_block(status: int, body_lower: str, headers: dict) -> str | None:
     return None
 
 
-async def check_site(session, sem, site: str, scheme: dict, username: str) -> dict:
+async def _fetch(session, sem, url: str, scheme: dict, accept: str):
+    headers = {"Accept": accept}
+    headers.update({str(k): str(v) for k, v in (scheme.get("headers") or {}).items()})  # optional per-scheme headers
+    async with sem:
+        return await session.get(url, timeout=scheme.get("timeout", TIMEOUT), allow_redirects=True, headers=headers)
+
+
+async def check_site(session, sem, site: str, scheme: dict, username: str, debug: bool = False) -> dict:
     url = build_url(scheme["url_template"], username)
     profile_url = build_url(scheme["profile_url_template"], username) if scheme.get("profile_url_template") else url
     base = {"site": site, "url": url, "profile_url": profile_url}
-    t_req = None
-    try:
-        async with sem:
-            t_req = time.perf_counter()
-            r = await session.get(
-                url,
-                timeout=scheme.get("timeout", TIMEOUT),
-                allow_redirects=True,
-                headers={"Accept": "application/json, text/html;q=0.9, */*;q=0.8"},
-            )
-        base["ms"] = int((time.perf_counter() - t_req) * 1000)
-        status = r.status_code
-        body = r.content.decode("utf-8", errors="ignore")
-        headers = {k.lower(): v for k, v in r.headers.items()}
-        final_url = str(getattr(r, "url", url) or url)
-    except Exception as e:
-        if t_req is not None:
-            base["ms"] = int((time.perf_counter() - t_req) * 1000)
-        if "resolve host" in str(e).lower():  # {username}.site.com does not exist
-            return {**base, "status": "not_found", "reason": "no such host (subdomain does not exist)"}
-        return {**base, "status": "error", "reason": f"{type(e).__name__}: {str(e)[:120]}"}
-
-    unescaped = html_lib.unescape(body)
-    must = scheme.get("must_contain")
-    has_must = (not must) or must in body or must in unescaped
-    has_absent = any(a in body or a in unescaped for a in scheme.get("absence_strs", []))
-    if scheme.get("check_type", "status_code") == "status_code":
-        status_ok = 200 <= status < 300
-    else:
-        status_ok = status < 400
-
-    # redirected somewhere that no longer contains the username = soft 404 (e.g. bounced to homepage)
     uname = username.lower()
-    redirected_away = (
-        final_url != url
-        and uname not in final_url.lower()
-        and uname not in unquote(final_url).lower()
-        and not scheme.get("allow_redirect")   # set true for sites that redirect /name -> /user/show/123-name
-    )
 
-    if has_must and not has_absent and status_ok and not redirected_away:
-        fields = await asyncio.to_thread(extract_fields, scheme, body, unescaped)
-        vf = scheme.get("verify_field")
-        if vf:  # the page must report the same username we searched for
-            got = str(fields.get(vf, "")).lstrip("@").lower()
-            if got != uname.lstrip("@"):
-                return {**base, "status": "not_found", "http": status,
-                        "reason": f"verify_field '{vf}' did not match ({got or 'empty'})"}
-        if fields:
-            return {**base, "status": "hit", "http": status, "fields": fields}
-        return {**base, "status": "found_no_metadata", "http": status,
-                "reason": "profile exists but no field matched, check the scheme"}
+    # Accept header: JSON-first for APIs. If a page answers 200 but our must_contain text is missing, the site probably
+    # served a different variant for that header, so we retry once with a browser-style Accept.
+    # A scheme can pin its own with  "accept": "..."  (then there is no retry).
+    if scheme.get("accept"):
+        accepts = [scheme["accept"]]
+    else:
+        accepts = [API_ACCEPT, BROWSER_ACCEPT]
 
-    reason = detect_block(status, body.lower(), headers)
-    if redirected_away and not reason:
-        return {**base, "status": "not_found", "http": status, "reason": f"redirected away to {final_url}"}
-    if reason:
-        return {**base, "status": "blocked", "http": status, "reason": reason}
-    return {**base, "status": "not_found", "http": status}
+    total_ms = 0
+    for attempt, accept in enumerate(accepts):
+        t_req = None
+        try:
+            t_req = time.perf_counter()
+            r = await _fetch(session, sem, url, scheme, accept)
+            total_ms += int((time.perf_counter() - t_req) * 1000)
+            base["ms"] = total_ms
+            status = r.status_code
+            body = r.content.decode("utf-8", errors="ignore")
+            headers = {k.lower(): v for k, v in r.headers.items()}
+            final_url = str(getattr(r, "url", url) or url)
+        except Exception as e:
+            if t_req is not None:
+                base["ms"] = total_ms + int((time.perf_counter() - t_req) * 1000)
+            if "resolve host" in str(e).lower():  # {username}.site.com does not exist
+                return {**base, "status": "not_found", "reason": "no such host (subdomain does not exist)"}
+            return {**base, "status": "error", "reason": f"{type(e).__name__}: {str(e)[:120]}"}
+
+        unescaped = html_lib.unescape(body)
+        must = scheme.get("must_contain")
+        has_must = (not must) or must in body or must in unescaped
+        has_absent = any(a in body or a in unescaped for a in scheme.get("absence_strs", []))
+        if scheme.get("check_type", "status_code") == "status_code":
+            status_ok = 200 <= status < 300
+        else:
+            status_ok = status < 400
+
+        # redirected somewhere that no longer contains the username = soft 404 (e.g. bounced to homepage)
+        redirected_away = (
+            final_url != url
+            and uname not in final_url.lower()
+            and uname not in unquote(final_url).lower()
+            and not scheme.get("allow_redirect")   # set true for sites that redirect /name -> /user/show/123-name
+        )
+
+        dbg = {}
+        if debug:  # /scan?debug=1 : shows what the server really received
+            dbg = {"debug": {"attempt": attempt + 1, "accept": accept, "http": status, "final_url": final_url,
+                             "content_type": headers.get("content-type"), "body_len": len(body),
+                             "must_contain_found": has_must, "absence_found": has_absent,
+                             "redirected_away": redirected_away, "head": body[:300]}}
+
+        if has_must and not has_absent and status_ok and not redirected_away:
+            fields = await asyncio.to_thread(extract_fields, scheme, body, unescaped)
+            vf = scheme.get("verify_field")
+            if vf:  # the page must report the same username we searched for
+                got = str(fields.get(vf, "")).lstrip("@").lower()
+                if got != uname.lstrip("@"):
+                    return {**base, "status": "not_found", "http": status, **dbg,
+                            "reason": f"verify_field '{vf}' did not match ({got or 'empty'})"}
+            if fields:
+                return {**base, "status": "hit", "http": status, "fields": fields, **dbg}
+            return {**base, "status": "found_no_metadata", "http": status, **dbg,
+                    "reason": "profile exists but no field matched, check the scheme"}
+
+        reason = detect_block(status, body.lower(), headers)
+        if reason:
+            return {**base, "status": "blocked", "http": status, "reason": reason, **dbg}
+        if redirected_away:
+            return {**base, "status": "not_found", "http": status, "reason": f"redirected away to {final_url}", **dbg}
+        if status_ok and not has_must and not has_absent and attempt + 1 < len(accepts):
+            continue  # 200 but the profile marker is missing: retry with the browser Accept header
+        why = {"reason": "page answered but must_contain text is missing (different page served?)"} \
+            if (status_ok and not has_must and not has_absent) else {}
+        return {**base, "status": "not_found", "http": status, **why, **dbg}
+
 
 
 def sse(event: str, data: dict) -> str:
@@ -357,7 +389,7 @@ def sse(event: str, data: dict) -> str:
 
 @app.get("/scan")
 async def scan(request: Request, username: str = Query(..., min_length=1, max_length=64),
-               test: bool = True, sites: str = "", key: str = ""):
+               test: bool = True, sites: str = "", key: str = "", debug: bool = False):
     if API_KEY and API_KEY not in (key, request.headers.get("x-api-key", "")):
         raise HTTPException(status_code=401, detail="missing or wrong API key")
     schemes, warnings = load_schemes()
