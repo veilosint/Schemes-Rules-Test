@@ -553,8 +553,8 @@
   }
 },
 "voice123.com": {
-  "url_template": "https://voice123.com/{username}",
-  "profile_url_template": "https://voice123.com/{username}",
+  "url_template": "https://voice123.com/voice-actor/{username}",
+  "profile_url_template": "https://voice123.com/voice-actor/{username}",
   "check_type": "status_code",
   "must_contain": "\"ProfilePage\"",
   "verify_field": "username",
