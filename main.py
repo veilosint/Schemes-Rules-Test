@@ -1,4 +1,5 @@
 import asyncio
+import faulthandler
 import threading
 import sys
 import os
@@ -317,13 +318,34 @@ def _log(msg):
     print(msg, file=sys.stderr, flush=True)
 
 
+def _mem():
+    try:
+        rss = int(open("/proc/self/status").read().split("VmRSS:")[1].split()[0]) // 1024
+    except Exception:
+        rss = -1
+    cg = -1
+    for p in ("/sys/fs/cgroup/memory.current", "/sys/fs/cgroup/memory/memory.usage_in_bytes"):
+        try:
+            cg = int(open(p).read().strip()) // 1048576
+            break
+        except Exception:
+            pass
+    return f"mem rss={rss}MB container={cg}MB"
+
+
+def _arm_stall_dump():
+    """If no site finishes for 15 s, print the stack of EVERY thread (works even if Python is stuck in a regex)."""
+    faulthandler.cancel_dump_traceback_later()
+    faulthandler.dump_traceback_later(15, repeat=False, file=sys.stderr)
+
+
 def _watchdog():
     while True:
         time.sleep(5)
         if INFLIGHT:
             now = time.time()
             items = sorted(INFLIGHT.items(), key=lambda kv: kv[1][1])
-            _log("INFLIGHT " + " | ".join(f"{k}:{ph}:{now - t:.0f}s" for k, (ph, t) in items[:12]) + f" (total {len(INFLIGHT)})")
+            _log("INFLIGHT " + " | ".join(f"{k}:{ph}:{now - t:.0f}s" for k, (ph, t) in items[:12]) + f" (total {len(INFLIGHT)}) " + _mem())
 
 
 threading.Thread(target=_watchdog, daemon=True).start()
@@ -432,7 +454,9 @@ async def _check_site(session, sem, site: str, scheme: dict, username: str, debu
         if has_must and not has_absent and status_ok and not redirected_away:
             async with _extract_sem():  # only a few pages are parsed at once (memory + a tiny CPU)
                 INFLIGHT[site] = (f"EXTRACT{len(body)//1000}KB", time.time())
+            _log(f"EXTRACT-START {site} {len(body)}B")
             fields = await asyncio.to_thread(extract_fields, scheme, body, unescaped)
+            _log(f"EXTRACT-END {site}")
             vf = scheme.get("verify_field")
             if vf:  # the page must report the same username we searched for
                 got = str(fields.get(vf, "")).lstrip("@").lower()
@@ -486,6 +510,7 @@ async def scan(request: Request, username: str = Query(..., min_length=1, max_le
         global _ACTIVE_SCANS
         _ACTIVE_SCANS += 1
         t0 = time.time()
+        _arm_stall_dump()
         yield sse("start", {"total": len(run), "skipped": skipped,
                             "unknown_sites": missing, "warnings": warnings})
         sem = asyncio.Semaphore(CONCURRENCY)
@@ -510,11 +535,13 @@ async def scan(request: Request, username: str = Query(..., min_length=1, max_le
                                    "reason": f"{type(e).__name__}: {str(e)[:120]}"}
                         if res.get("ms") is not None:
                             timings.append((res["ms"], res["site"]))
+                        _arm_stall_dump()
                         yield sse(res["status"], res)
             slowest = [{"site": n, "ms": m} for m, n in sorted(timings, reverse=True)[:8]]
             yield sse("done", {"seconds": round(time.time() - t0, 1), "slowest": slowest})
         finally:
             _ACTIVE_SCANS -= 1
+            faulthandler.cancel_dump_traceback_later()
             for t in tasks:
                 t.cancel()
 
