@@ -42,11 +42,6 @@ BROWSER_ACCEPT = "text/html,application/xhtml+xml,application/xml;q=0.9,image/av
 
 # "Test set" checkbox in the UI scans only these (keys must match scheme names)
 TEST_SITES = [
-    "en.wikipedia.org",
-    "mojang.com",
-    "mastodon.social",
-    "audius.co",
-    "learn.microsoft.com",
 ]
 
 # Strong Cloudflare challenge-page markers (not the harmless injected scripts)
