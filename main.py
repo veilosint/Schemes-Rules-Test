@@ -1,4 +1,6 @@
 import asyncio
+import threading
+import sys
 import os
 import html as html_lib
 import json
@@ -293,6 +295,26 @@ def detect_block(status: int, body_lower: str, headers: dict) -> str | None:
     return None
 
 
+# ---- DIAGNOSTIC: shows in Render Logs which site each worker is on (remove when the freeze is solved)
+INFLIGHT: dict = {}
+
+
+def _log(msg):
+    print(msg, file=sys.stderr, flush=True)
+
+
+def _watchdog():
+    while True:
+        time.sleep(5)
+        if INFLIGHT:
+            now = time.time()
+            items = sorted(INFLIGHT.items(), key=lambda kv: kv[1][1])
+            _log("INFLIGHT " + " | ".join(f"{k}:{ph}:{now - t:.0f}s" for k, (ph, t) in items[:12]) + f" (total {len(INFLIGHT)})")
+
+
+threading.Thread(target=_watchdog, daemon=True).start()
+
+
 async def _fetch(session, sem, url: str, scheme: dict, accept: str):
     headers = {"Accept": accept}
     headers.update({str(k): str(v) for k, v in (scheme.get("headers") or {}).items()})  # optional per-scheme headers
@@ -301,6 +323,13 @@ async def _fetch(session, sem, url: str, scheme: dict, accept: str):
 
 
 async def check_site(session, sem, site: str, scheme: dict, username: str, debug: bool = False) -> dict:
+    try:
+        return await _check_site(session, sem, site, scheme, username, debug)
+    finally:
+        INFLIGHT.pop(site, None)
+
+
+async def _check_site(session, sem, site: str, scheme: dict, username: str, debug: bool = False) -> dict:
     url = build_url(scheme["url_template"], username)
     profile_url = build_url(scheme["profile_url_template"], username) if scheme.get("profile_url_template") else url
     base = {"site": site, "url": url, "profile_url": profile_url}
@@ -315,10 +344,12 @@ async def check_site(session, sem, site: str, scheme: dict, username: str, debug
         accepts = [API_ACCEPT, BROWSER_ACCEPT]
 
     total_ms = 0
+    INFLIGHT[site] = ("wait", time.time())
     for attempt, accept in enumerate(accepts):
         t_req = None
         try:
             t_req = time.perf_counter()
+            INFLIGHT[site] = ("fetch", time.time())
             r = await _fetch(session, sem, url, scheme, accept)
             total_ms += int((time.perf_counter() - t_req) * 1000)
             base["ms"] = total_ms
@@ -333,6 +364,7 @@ async def check_site(session, sem, site: str, scheme: dict, username: str, debug
                 return {**base, "status": "not_found", "reason": "no such host (subdomain does not exist)"}
             return {**base, "status": "error", "reason": f"{type(e).__name__}: {str(e)[:120]}"}
 
+        INFLIGHT[site] = ("check", time.time())
         unescaped = html_lib.unescape(body)
         must = scheme.get("must_contain")
         has_must = (not must) or must in body or must in unescaped
@@ -358,6 +390,8 @@ async def check_site(session, sem, site: str, scheme: dict, username: str, debug
                              "redirected_away": redirected_away, "head": body[:300]}}
 
         if has_must and not has_absent and status_ok and not redirected_away:
+            INFLIGHT[site] = (f"EXTRACT{len(body)//1000}KB", time.time())
+            _log(f"EXTRACT {site} {len(body)} bytes")
             fields = await asyncio.to_thread(extract_fields, scheme, body, unescaped)
             vf = scheme.get("verify_field")
             if vf:  # the page must report the same username we searched for
