@@ -415,7 +415,7 @@ async def scan(request: Request, username: str = Query(..., min_length=1, max_le
         timings = []
         try:
             async with AsyncSession(impersonate=IMPERSONATE) as session:
-                tasks = [asyncio.create_task(check_site(session, sem, s, schemes[s], username)) for s in run]
+                tasks = [asyncio.create_task(check_site(session, sem, s, schemes[s], username, debug)) for s in run]
                 for fut in asyncio.as_completed(tasks):
                     res = await fut
                     if res.get("ms") is not None:
