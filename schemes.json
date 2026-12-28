@@ -321,8 +321,6 @@
     "avatar": {"type": "regex", "pattern": "\"url\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"\\s*,\\s*\"width\"\\s*:\\s*150\\b"}
   }
 },
-  }
-},
 "smugmug.com": {
   "url_template": "https://{username}.smugmug.com/",
   "profile_url_template": "https://{username}.smugmug.com/",
