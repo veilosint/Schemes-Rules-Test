@@ -34,7 +34,10 @@ SCHEMES_DIR = BASE_DIR / "schemes"         # drop one .json per site in here
 #   CONCURRENCY = how many sites are requested at the same time (default 20; try 250 on a paid instance)
 #   TIMEOUT     = max seconds to wait per site (default 12; try 5-6 to cut off slow sites sooner)
 # A single scheme can override TIMEOUT with its own  "timeout": 4  line.
-CONCURRENCY = int(os.getenv("CONCURRENCY", "20"))
+CONCURRENCY = int(os.getenv("CONCURRENCY", "10"))          # free plan (512 MB, 0.1 CPU): keep this at 10 or lower
+MAX_BODY = int(os.getenv("MAX_BODY", "2000000"))           # bytes of each page we keep; the rest is thrown away (saves memory)
+EXTRACT_CONCURRENCY = int(os.getenv("EXTRACT_CONCURRENCY", "2"))  # pages being parsed at the same time
+MAX_SCANS = int(os.getenv("MAX_SCANS", "1"))               # scans allowed at the same time (a 2nd one gets HTTP 429)
 TIMEOUT = float(os.getenv("TIMEOUT", "12"))
 IMPERSONATE = "chrome"                     # curl_cffi TLS fingerprint
 API_ACCEPT = "application/json, text/html;q=0.9, */*;q=0.8"
@@ -42,6 +45,11 @@ BROWSER_ACCEPT = "text/html,application/xhtml+xml,application/xml;q=0.9,image/av
 
 # "Test set" checkbox in the UI scans only these (keys must match scheme names)
 TEST_SITES = [
+    "en.wikipedia.org",
+    "mojang.com",
+    "mastodon.social",
+    "audius.co",
+    "learn.microsoft.com",
 ]
 
 # Strong Cloudflare challenge-page markers (not the harmless injected scripts)
@@ -290,7 +298,18 @@ def detect_block(status: int, body_lower: str, headers: dict) -> str | None:
     return None
 
 
-# ---- DIAGNOSTIC: shows in Render Logs which site each worker is on (remove when the freeze is solved)
+_EXTRACT_SEM = None
+_ACTIVE_SCANS = 0
+
+
+def _extract_sem():
+    global _EXTRACT_SEM
+    if _EXTRACT_SEM is None:
+        _EXTRACT_SEM = asyncio.Semaphore(max(1, EXTRACT_CONCURRENCY))
+    return _EXTRACT_SEM
+
+
+# ---- DIAGNOSTIC LOGGING (shows in Render Logs which site each worker is on; remove once the freeze is solved)
 INFLIGHT: dict = {}
 
 
@@ -310,11 +329,35 @@ def _watchdog():
 threading.Thread(target=_watchdog, daemon=True).start()
 
 
+class _Capped:
+    """Response whose body was read only up to MAX_BODY bytes (a huge download can never fill the memory)."""
+    def __init__(self, r, content: bytes):
+        self.status_code, self.headers, self.url, self.content = r.status_code, r.headers, r.url, content
+
+
+async def _read_capped(r):
+    buf = bytearray()
+    try:
+        async for chunk in r.aiter_content():
+            buf += chunk
+            if len(buf) >= MAX_BODY:
+                break
+    finally:
+        await r.aclose()
+    return bytes(buf[:MAX_BODY])
+
+
 async def _fetch(session, sem, url: str, scheme: dict, accept: str):
     headers = {"Accept": accept}
     headers.update({str(k): str(v) for k, v in (scheme.get("headers") or {}).items()})  # optional per-scheme headers
+    limit = scheme.get("timeout", TIMEOUT)
     async with sem:
-        return await session.get(url, timeout=scheme.get("timeout", TIMEOUT), allow_redirects=True, headers=headers)
+        async def go():
+            r = await session.get(url, timeout=limit, allow_redirects=True, headers=headers, stream=True)
+            if not hasattr(r, "aiter_content"):  # (test doubles) already fully read
+                return r
+            return _Capped(r, await _read_capped(r))
+        return await asyncio.wait_for(go(), timeout=limit + 3)  # hard total deadline, also for slow-drip downloads
 
 
 async def check_site(session, sem, site: str, scheme: dict, username: str, debug: bool = False) -> dict:
@@ -339,7 +382,6 @@ async def _check_site(session, sem, site: str, scheme: dict, username: str, debu
         accepts = [API_ACCEPT, BROWSER_ACCEPT]
 
     total_ms = 0
-    INFLIGHT[site] = ("wait", time.time())
     for attempt, accept in enumerate(accepts):
         t_req = None
         try:
@@ -349,18 +391,20 @@ async def _check_site(session, sem, site: str, scheme: dict, username: str, debu
             total_ms += int((time.perf_counter() - t_req) * 1000)
             base["ms"] = total_ms
             status = r.status_code
-            _log(f"FETCHED {site} http={status} {len(r.content)//1000}KB type={r.headers.get('content-type', '')[:40]}")
-            body = r.content.decode("utf-8", errors="ignore")
+            _log(f"FETCHED {site} http={status} {len(r.content)//1000}KB")
+            body = r.content[:MAX_BODY].decode("utf-8", errors="ignore")
             headers = {k.lower(): v for k, v in r.headers.items()}
             final_url = str(getattr(r, "url", url) or url)
+            del r  # free the raw page right away
         except Exception as e:
             if t_req is not None:
                 base["ms"] = total_ms + int((time.perf_counter() - t_req) * 1000)
             if "resolve host" in str(e).lower():  # {username}.site.com does not exist
                 return {**base, "status": "not_found", "reason": "no such host (subdomain does not exist)"}
+            if isinstance(e, asyncio.TimeoutError):
+                return {**base, "status": "error", "reason": "timeout (no complete answer in time)"}
             return {**base, "status": "error", "reason": f"{type(e).__name__}: {str(e)[:120]}"}
 
-        INFLIGHT[site] = ("check", time.time())
         unescaped = html_lib.unescape(body)
         must = scheme.get("must_contain")
         has_must = (not must) or must in body or must in unescaped
@@ -386,8 +430,8 @@ async def _check_site(session, sem, site: str, scheme: dict, username: str, debu
                              "redirected_away": redirected_away, "head": body[:300]}}
 
         if has_must and not has_absent and status_ok and not redirected_away:
-            INFLIGHT[site] = (f"EXTRACT{len(body)//1000}KB", time.time())
-            _log(f"EXTRACT {site} {len(body)} bytes")
+            async with _extract_sem():  # only a few pages are parsed at once (memory + a tiny CPU)
+                INFLIGHT[site] = (f"EXTRACT{len(body)//1000}KB", time.time())
             fields = await asyncio.to_thread(extract_fields, scheme, body, unescaped)
             vf = scheme.get("verify_field")
             if vf:  # the page must report the same username we searched for
@@ -400,7 +444,7 @@ async def _check_site(session, sem, site: str, scheme: dict, username: str, debu
             return {**base, "status": "found_no_metadata", "http": status, **dbg,
                     "reason": "profile exists but no field matched, check the scheme"}
 
-        reason = detect_block(status, body.lower(), headers)
+        reason = detect_block(status, body[:200000].lower(), headers)
         if reason:
             return {**base, "status": "blocked", "http": status, "reason": reason, **dbg}
         if redirected_away:
@@ -422,6 +466,8 @@ async def scan(request: Request, username: str = Query(..., min_length=1, max_le
                test: bool = True, sites: str = "", key: str = "", debug: bool = False):
     if API_KEY and API_KEY not in (key, request.headers.get("x-api-key", "")):
         raise HTTPException(status_code=401, detail="missing or wrong API key")
+    if _ACTIVE_SCANS >= MAX_SCANS:
+        raise HTTPException(status_code=429, detail="a scan is already running, wait for it to finish")
     schemes, warnings = load_schemes()
     username = username.strip()
 
@@ -437,6 +483,8 @@ async def scan(request: Request, username: str = Query(..., min_length=1, max_le
     run = [s for s in wanted if s in schemes and usable(schemes[s])]
 
     async def gen():
+        global _ACTIVE_SCANS
+        _ACTIVE_SCANS += 1
         t0 = time.time()
         yield sse("start", {"total": len(run), "skipped": skipped,
                             "unknown_sites": missing, "warnings": warnings})
@@ -446,14 +494,27 @@ async def scan(request: Request, username: str = Query(..., min_length=1, max_le
         try:
             async with AsyncSession(impersonate=IMPERSONATE) as session:
                 tasks = [asyncio.create_task(check_site(session, sem, s, schemes[s], username, debug)) for s in run]
-                for fut in asyncio.as_completed(tasks):
-                    res = await fut
-                    if res.get("ms") is not None:
-                        timings.append((res["ms"], res["site"]))
-                    yield sse(res["status"], res)
+                names = {t: s for t, s in zip(tasks, run)}
+                pending = set(tasks)
+                while pending:
+                    done, pending = await asyncio.wait(pending, timeout=8, return_when=asyncio.FIRST_COMPLETED)
+                    if not done:
+                        yield ": ping\n\n"  # keeps the connection alive while slow sites are still running
+                        continue
+                    for fut in done:
+                        try:
+                            res = fut.result()
+                        except Exception as e:
+                            site = names.get(fut, "?")
+                            res = {"site": site, "url": "", "profile_url": "", "status": "error",
+                                   "reason": f"{type(e).__name__}: {str(e)[:120]}"}
+                        if res.get("ms") is not None:
+                            timings.append((res["ms"], res["site"]))
+                        yield sse(res["status"], res)
             slowest = [{"site": n, "ms": m} for m, n in sorted(timings, reverse=True)[:8]]
             yield sse("done", {"seconds": round(time.time() - t0, 1), "slowest": slowest})
         finally:
+            _ACTIVE_SCANS -= 1
             for t in tasks:
                 t.cancel()
 
@@ -506,7 +567,7 @@ function upd(){$('stat').textContent=`checked ${c.done}/${c.total} · ${c.hit} h
  $('sb').textContent=`Blocked (${c.blocked})`;$('sn').textContent=`Found but no metadata (${c.found_no_metadata})`;$('se').textContent=`Errors (${c.error})`}
 function card(r){const d=document.createElement('div');d.className='card';
  const h=document.createElement('h3');h.textContent=r.site;d.append(h);
- const a=document.createElement('a');a.textContent=r.profile_url||r.url;a.href=r.profile_url||r.url;a.target='_blank';a.rel='noopener';d.append(a);
+ const a=document.createElement('a');a.textContent=r.profile_url||r.url;a.href=r.profile_url||r.url;a.target='_blank';a.rel='noopener noreferrer';a.referrerPolicy='no-referrer';d.append(a);
  const t=document.createElement('table');
  for(const [k,v] of Object.entries(r.fields)){const tr=t.insertRow();tr.insertCell().textContent=k;tr.insertCell().textContent=typeof v==='object'?JSON.stringify(v):v}
  d.append(t);$('hits').append(d)}
