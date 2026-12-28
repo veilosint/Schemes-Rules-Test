@@ -229,7 +229,6 @@
   }
 },
   "smugmug.com": {
-  "url_template": "https://www.smugmug.com/api/v2/user/{username}!profile",
   "profile_url_template": "https://{username}.smugmug.com/",
   "check_type": "status_code",
   "must_contain": "UserProfile",
