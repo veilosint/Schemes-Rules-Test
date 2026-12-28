@@ -415,6 +415,7 @@
 },
 "vndb.org": {
   "url_template": "https://api.vndb.org/kana/user?q={username}&fields=lengthvotes,lengthvotes_sum",
+    "profile_url_template": "vndb.org/{username}",
   "check_type": "status_code",
   "must_contain": "\"username\"",
   "verify_field": "username",
