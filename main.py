@@ -40,7 +40,11 @@ BROWSER_ACCEPT = "text/html,application/xhtml+xml,application/xml;q=0.9,image/av
 
 # "Test set" checkbox in the UI scans only these (keys must match scheme names)
 TEST_SITES = [
-
+    "en.wikipedia.org",
+    "mojang.com",
+    "mastodon.social",
+    "audius.co",
+    "learn.microsoft.com",
 ]
 
 # Strong Cloudflare challenge-page markers (not the harmless injected scripts)
@@ -472,7 +476,7 @@ function upd(){$('stat').textContent=`checked ${c.done}/${c.total} · ${c.hit} h
  $('sb').textContent=`Blocked (${c.blocked})`;$('sn').textContent=`Found but no metadata (${c.found_no_metadata})`;$('se').textContent=`Errors (${c.error})`}
 function card(r){const d=document.createElement('div');d.className='card';
  const h=document.createElement('h3');h.textContent=r.site;d.append(h);
- const a=document.createElement('a');a.textContent=r.profile_url||r.url;a.href=r.profile_url||r.url;a.target='_blank';a.rel='noopener noreferrer';a.referrerPolicy='no-referrer';d.append(a);
+ const a=document.createElement('a');a.textContent=r.profile_url||r.url;a.href=r.profile_url||r.url;a.target='_blank';a.rel='noopener';d.append(a);
  const t=document.createElement('table');
  for(const [k,v] of Object.entries(r.fields)){const tr=t.insertRow();tr.insertCell().textContent=k;tr.insertCell().textContent=typeof v==='object'?JSON.stringify(v):v}
  d.append(t);$('hits').append(d)}
