@@ -441,10 +441,6 @@
     "bio": {"type": "regex", "pattern": "(?s)\"profile\"\\s*:\\s*\\{\\s*\"name\"\\s*:\\s*\"(?:[^\"\\\\]|\\\\.)*\"\\s*,\\s*\"avatarAsset\"\\s*:\\s*.*?\"audio\"\\s*:\\s*null\\s*\\}\\s*\\}\\s*,\\s*\"description\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"", "strip_html": true},
     "avatar": {"type": "regex", "pattern": "(?s)\"profile\"\\s*:\\s*\\{\\s*\"name\"\\s*:\\s*\"(?:[^\"\\\\]|\\\\.)*\"\\s*,\\s*\"avatarAsset\"\\s*:\\s*\\{.*?\"image\"\\s*:\\s*\\{\\s*\"url\"\\s*:\\s*\"([^\"]+)\""},
     "user_id": {"type": "regex", "pattern": "\"creatorLink\"\\s*:\\s*\\{(?=\"id\")(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*?\"owner\"\\s*:\\s*\\{\\s*\"databaseId\"\\s*:\\s*\"([^\"]+)\""},
-    "creator_link_id": {"type": "regex", "pattern": "\"creatorLink\"\\s*:\\s*\\{(?=\"id\")(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*?\"id\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\""},
-    "creator_id": {"type": "regex", "pattern": "\"creatorLink\"\\s*:\\s*\\{(?=\"id\")(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*?\"creatorId\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\""},
-    "is_upgraded": {"type": "regex", "pattern": "\"creatorLink\"\\s*:\\s*\\{(?=\"id\")(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*?\"isUpgraded\"\\s*:\\s*(true|false)"},
-    "is_vip": {"type": "regex", "pattern": "\"creatorLink\"\\s*:\\s*\\{(?=\"id\")(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*?\"isVip\"\\s*:\\s*(true|false)"},
     "is_disabled": {"type": "regex", "pattern": "\"creatorLink\"\\s*:\\s*\\{(?=\"id\")(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*?\"isDisabled\"\\s*:\\s*(true|false)"},
     "custom_domain": {"type": "regex", "pattern": "\"mainCustomDomainName\"\\s*:\\s*\"([^\"]+)\""},
     "main_link": {"type": "regex", "pattern": "\"significantLink\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\""}
