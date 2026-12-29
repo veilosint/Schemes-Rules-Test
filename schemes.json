@@ -515,8 +515,8 @@
   }
 },
 "limetorrents.fun": {
-  "url_template": "https://www.limetorrents.fun/user/{username}/",
-  "profile_url_template": "https://www.limetorrents.fun/user/{username}/",
+  "url_template": "https://www.limetorrents.fun/profile/{username}/",
+  "profile_url_template": "https://www.limetorrents.fun/profile/{username}/",
   "check_type": "status_code",
   "must_contain": "Send a PM to this member",
   "verify_field": "username",
