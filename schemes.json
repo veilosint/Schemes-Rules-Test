@@ -573,7 +573,7 @@
   }
 },
 "g2g.com": {
-  "url_template": "https://sls.g2g.com/user/profile/{username}",
+  "url_template": "https://www.g2g.com/{username}",
   "profile_url_template": "https://sls.g2g.com/user/profile/{username}",
   "check_type": "status_code",
   "must_contain": "signup_at",
