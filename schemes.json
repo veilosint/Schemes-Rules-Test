@@ -782,7 +782,7 @@
   }
 },
 "misskey.io": {
-  "url_template": "https://misskey.io/api/users/show?username={username}",
+  "url_template": "https://misskey.io/@{username}",
   "profile_url_template": "https://misskey.io/@{username}",
   "check_type": "status_code",
   "must_contain": "followersCount",
