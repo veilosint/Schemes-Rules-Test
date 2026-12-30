@@ -564,7 +564,11 @@ function row(parent,text){const d=document.createElement('div');d.className='mut
 function upd(){$('stat').textContent=`checked ${c.done}/${c.total} · ${c.hit} hits · ${c.blocked} blocked · ${c.not_found} not found`;
  $('sb').textContent=`Blocked (${c.blocked})`;$('sn').textContent=`Found but no metadata (${c.found_no_metadata})`;$('se').textContent=`Errors (${c.error})`}
 function card(r){const d=document.createElement('div');d.className='card';
- const h=document.createElement('h3');h.textContent=r.site;d.append(h);
+ const h=document.createElement('h3');
+ if(r.logo){const i=document.createElement('img');i.src=r.logo;i.width=20;i.height=20;i.referrerPolicy='no-referrer';i.style.cssText='vertical-align:middle;margin-right:8px;border-radius:4px;background:#fff';i.onerror=()=>i.remove();h.append(i)}
+ h.append(r.name||r.site);
+ if(r.name&&r.name!==r.site){const m=document.createElement('span');m.className='muted';m.style.cssText='font-size:12px;font-weight:normal;margin-left:8px';m.textContent=r.site;h.append(m)}
+ d.append(h);
  const a=document.createElement('a');a.textContent=r.profile_url||r.url;a.href=r.profile_url||r.url;a.target='_blank';a.rel='noopener noreferrer';a.referrerPolicy='no-referrer';d.append(a);
  const t=document.createElement('table');
  for(const [k,v] of Object.entries(r.fields)){const tr=t.insertRow();tr.insertCell().textContent=k;tr.insertCell().textContent=typeof v==='object'?JSON.stringify(v):v}
@@ -581,9 +585,9 @@ function go(){const u=$('u').value.trim();if(!u)return;if(es)es.close();
  for(const ev of ['hit','blocked','found_no_metadata','not_found','error']){
   es.addEventListener(ev,e=>{if(e.data===undefined)return;const r=JSON.parse(e.data);c.done++;c[ev]++;
    if(ev==='hit')card(r);
-   else if(ev==='blocked')row($('blocked'),`${r.site}: ${r.reason} (HTTP ${r.http})`);
-   else if(ev==='found_no_metadata')row($('nometa'),`${r.site}: ${r.url}`);
-   else if(ev==='error')row($('errors'),`${r.site}: ${r.reason}`);
+   else if(ev==='blocked')row($('blocked'),`${r.name||r.site}: ${r.reason} (HTTP ${r.http})`);
+   else if(ev==='found_no_metadata')row($('nometa'),`${r.name||r.site}: ${r.url}`);
+   else if(ev==='error')row($('errors'),`${r.name||r.site}: ${r.reason}`);
    upd()})}
  es.addEventListener('done',e=>{es.close();$('stat').textContent+=` · done in ${JSON.parse(e.data).seconds}s`});
  es.onerror=e=>{if(e.data!==undefined)return;es.close()}}  // a site result named 'error' is also a data event: only a real connection error (no data) closes the stream
