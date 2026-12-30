@@ -25,8 +25,49 @@ function fromEpoch(n: number): string | null {
   return full(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
 }
 
-/** Returns "Mar 5, 2021" (or "Mar 2021" / "2021" for partial dates), or null when the value is not clearly a date. */
-export function formatDate(value: unknown): string | null {
+const WEEKDAYS = "(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?";
+
+/** "19 years ago", "Joined myLot 3 months ago", "an hour ago", "yesterday" -> a date (years/months are approximate and get a "~"). */
+function fromRelative(s: string, now: Date): string | null {
+  const low = s.toLowerCase();
+  const day = (offset: number) => {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - offset));
+    return full(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  };
+  if (/\btoday\b|\bjust now\b/.test(low)) return day(0);
+  if (/\byesterday\b/.test(low)) return day(1);
+  const m = low.match(/\b(\d+|an?|one)\s+(second|minute|hour|day|week|month|year)s?\s+ago\b/);
+  if (!m) return null;
+  const n = /^\d+$/.test(m[1]) ? +m[1] : 1;
+  const unit = m[2];
+  if (unit === "year") { const y = now.getUTCFullYear() - n; return inYears(y) ? `~${y}` : null; }
+  if (unit === "month") {
+    const t = now.getUTCFullYear() * 12 + now.getUTCMonth() - n;
+    const y = Math.floor(t / 12);
+    return inYears(y) ? `~${MONTHS[t - y * 12]} ${y}` : null;
+  }
+  if (unit === "week") return day(n * 7);
+  if (unit === "day") return day(n);
+  return day(0); // seconds / minutes / hours ago
+}
+
+/** Removes decoration around a date: weekday, "of", ordinals, clock time, time zone, and a leading label such as "Joined". */
+function cleanDateText(s: string): string {
+  return s
+    .replace(/^\s*(?:joined|member since|registered|registered on|created|created on|since|on|date)\b[:\s]*/i, "")
+    .replace(new RegExp(`\\b${WEEKDAYS}\\b[,.]?`, "ig"), "")
+    .replace(/\bat\b/gi, " ")
+    .replace(/\b(\d{1,2})(?:st|nd|rd|th)\b/gi, "$1")
+    .replace(/\bof\b/gi, " ")
+    .replace(/\b\d{1,2}:\d{2}(?::\d{2})?(?:\.\d+)?\s*(?:[ap]\.?m\.?)?/gi, " ")
+    .replace(/\b(?:UTC|GMT|[A-Z]{2,4}T)\b|[+-]\d{2}:?\d{2}\b/g, " ")
+    .replace(/,/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Returns "Mar 5, 2021" (or "Mar 2021" / "Mar 5" / "2021" for partial dates), or null when the value is not clearly a date. */
+export function formatDate(value: unknown, now: Date = new Date()): string | null {
   if (value === null || value === undefined || typeof value === "boolean") return null;
 
   if (typeof value === "number") return Number.isFinite(value) ? fromEpoch(value) : null;
@@ -35,6 +76,15 @@ export function formatDate(value: unknown): string | null {
 
   const s = value.trim();
   if (!s) return null;
+  const direct = parseClean(s);
+  if (direct) return direct;
+  const rel = fromRelative(s, now);
+  if (rel) return rel;
+  const cleaned = cleanDateText(s);
+  return cleaned && cleaned !== s ? parseClean(cleaned) : null;
+}
+
+function parseClean(s: string): string | null {
   let m: RegExpMatchArray | null;
 
   // plain digits: a 4-digit year, or an epoch
