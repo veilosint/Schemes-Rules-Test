@@ -1,0 +1,2241 @@
+{
+ "about.me": {
+  "name": "About.me",
+  "domain": "about.me"
+ },
+ "ok.ru": {
+  "name": "OK.ru",
+  "domain": "ok.ru"
+ },
+ "discuss.huggingface.co": {
+  "name": "Hugging Face Forum",
+  "domain": "discuss.huggingface.co"
+ },
+ "community.cloudflare.com": {
+  "name": "Cloudflare",
+  "domain": "community.cloudflare.com"
+ },
+ "forum.freecodecamp.org": {
+  "name": "freeCodeCamp",
+  "domain": "forum.freecodecamp.org"
+ },
+ "community.home-assistant.io": {
+  "name": "Home Assistant",
+  "domain": "community.home-assistant.io"
+ },
+ "discussions.unity.com": {
+  "name": "Unity",
+  "domain": "discussions.unity.com"
+ },
+ "discuss.elastic.co": {
+  "name": "Elastic",
+  "domain": "discuss.elastic.co"
+ },
+ "forum.seeedstudio.com": {
+  "name": "Seeed Studio",
+  "domain": "forum.seeedstudio.com"
+ },
+ "forums.swift.org": {
+  "name": "Swift",
+  "domain": "forums.swift.org"
+ },
+ "discuss.gradle.org": {
+  "name": "Gradle",
+  "domain": "discuss.gradle.org"
+ },
+ "forum.opencv.org": {
+  "name": "OpenCV",
+  "domain": "forum.opencv.org"
+ },
+ "forum.image.sc": {
+  "name": "Image.sc",
+  "domain": "forum.image.sc"
+ },
+ "discourse.pymc.io": {
+  "name": "PyMC",
+  "domain": "discourse.pymc.io"
+ },
+ "discourse.matplotlib.org": {
+  "name": "Matplotlib",
+  "domain": "discourse.matplotlib.org"
+ },
+ "forums.fast.ai": {
+  "name": "fast.ai",
+  "domain": "forums.fast.ai"
+ },
+ "community.deeplearning.ai": {
+  "name": "DeepLearning.AI",
+  "domain": "community.deeplearning.ai"
+ },
+ "discuss.d2l.ai": {
+  "name": "D2L",
+  "domain": "discuss.d2l.ai"
+ },
+ "discuss.ray.io": {
+  "name": "Ray",
+  "domain": "discuss.ray.io"
+ },
+ "discuss.tvm.apache.org": {
+  "name": "Apache TVM",
+  "domain": "discuss.tvm.apache.org",
+  "review": "shares \"Apache\" brand"
+ },
+ "discuss.circleci.com": {
+  "name": "CircleCI",
+  "domain": "discuss.circleci.com"
+ },
+ "community.bunpro.jp": {
+  "name": "Bunpro",
+  "domain": "community.bunpro.jp"
+ },
+ "forums.babypips.com": {
+  "name": "BabyPips",
+  "domain": "forums.babypips.com"
+ },
+ "privacyguides.net": {
+  "name": "Privacy Guides",
+  "domain": "privacyguides.net"
+ },
+ "ilgmforum.com": {
+  "name": "ILGM Forum",
+  "domain": "ilgmforum.com",
+  "review": "name guessed"
+ },
+ "forums.docker.com": {
+  "name": "Docker",
+  "domain": "forums.docker.com"
+ },
+ "community.postman.com": {
+  "name": "Postman",
+  "domain": "community.postman.com"
+ },
+ "community.openhab.org": {
+  "name": "openHAB",
+  "domain": "community.openhab.org"
+ },
+ "community.sonarsource.com": {
+  "name": "SonarSource",
+  "domain": "community.sonarsource.com"
+ },
+ "community.temporal.io": {
+  "name": "Temporal",
+  "domain": "community.temporal.io"
+ },
+ "forum.openframeworks.cc": {
+  "name": "openFrameworks",
+  "domain": "forum.openframeworks.cc"
+ },
+ "discourse.holoviz.org": {
+  "name": "HoloViz",
+  "domain": "discourse.holoviz.org"
+ },
+ "mastodon.online": {
+  "name": "Mastodon.online",
+  "domain": "mastodon.online",
+  "review": "fediverse instance"
+ },
+ "mstdn.social": {
+  "name": "Mstdn.social",
+  "domain": "mstdn.social",
+  "review": "fediverse instance"
+ },
+ "expressional.social": {
+  "name": "Expressional.social",
+  "domain": "expressional.social",
+  "review": "fediverse instance"
+ },
+ "mstdn.jp": {
+  "name": "Mstdn.jp",
+  "domain": "mstdn.jp",
+  "review": "fediverse instance"
+ },
+ "101010.pl": {
+  "name": "101010.pl",
+  "domain": "101010.pl",
+  "review": "fediverse instance"
+ },
+ "defcon.social": {
+  "name": "Defcon.social",
+  "domain": "defcon.social",
+  "review": "fediverse instance"
+ },
+ "meow.social": {
+  "name": "Meow.social",
+  "domain": "meow.social",
+  "review": "fediverse instance"
+ },
+ "vkl.world": {
+  "name": "Vkl.world",
+  "domain": "vkl.world",
+  "review": "fediverse instance"
+ },
+ "universeodon.com": {
+  "name": "Universeodon",
+  "domain": "universeodon.com"
+ },
+ "ioc.exchange": {
+  "name": "Ioc.exchange",
+  "domain": "ioc.exchange",
+  "review": "fediverse instance"
+ },
+ "mathstodon.xyz": {
+  "name": "Mathstodon",
+  "domain": "mathstodon.xyz",
+  "review": "fediverse instance"
+ },
+ "scholar.social": {
+  "name": "Scholar.social",
+  "domain": "scholar.social",
+  "review": "fediverse instance"
+ },
+ "tilde.zone": {
+  "name": "Tilde.zone",
+  "domain": "tilde.zone",
+  "review": "fediverse instance"
+ },
+ "nitecrew.rip": {
+  "name": "Nitecrew",
+  "domain": "nitecrew.rip",
+  "review": "fediverse instance"
+ },
+ "tooting.ch": {
+  "name": "Tooting.ch",
+  "domain": "tooting.ch",
+  "review": "fediverse instance"
+ },
+ "hostux.social": {
+  "name": "Hostux",
+  "domain": "hostux.social"
+ },
+ "mapstodon.space": {
+  "name": "Mapstodon",
+  "domain": "mapstodon.space",
+  "review": "fediverse instance"
+ },
+ "graphics.social": {
+  "name": "Graphics.social",
+  "domain": "graphics.social",
+  "review": "fediverse instance"
+ },
+ "poweredbygay.social": {
+  "name": "PoweredByGay",
+  "domain": "poweredbygay.social"
+ },
+ "hcommons.social": {
+  "name": "Humanities Commons",
+  "domain": "hcommons.social"
+ },
+ "hometech.social": {
+  "name": "Hometech.social",
+  "domain": "hometech.social",
+  "review": "fediverse instance"
+ },
+ "masto.nyc": {
+  "name": "Masto.nyc",
+  "domain": "masto.nyc",
+  "review": "fediverse instance"
+ },
+ "masto.ai": {
+  "name": "Masto.ai",
+  "domain": "masto.ai",
+  "review": "fediverse instance"
+ },
+ "rigcz.club": {
+  "name": "Rigcz.club",
+  "domain": "rigcz.club",
+  "review": "fediverse instance"
+ },
+ "social.tchncs.de": {
+  "name": "Tchncs",
+  "domain": "social.tchncs.de",
+  "review": "name guessed"
+ },
+ "pravda.me": {
+  "name": "Pravda",
+  "domain": "pravda.me",
+  "review": "name guessed"
+ },
+ "social.bund.de": {
+  "name": "Bund Social",
+  "domain": "social.bund.de",
+  "review": "German government Mastodon, name guessed"
+ },
+ "sh.itjust.works": {
+  "name": "Itjust.works",
+  "domain": "sh.itjust.works",
+  "review": "Lemmy instance"
+ },
+ "lemmy.dbzer0.com": {
+  "name": "Lemmy.dbzer0",
+  "domain": "lemmy.dbzer0.com",
+  "review": "Lemmy instance"
+ },
+ "lemmy.blahaj.zone": {
+  "name": "Blahaj Zone",
+  "domain": "lemmy.blahaj.zone",
+  "review": "Lemmy instance"
+ },
+ "programming.dev": {
+  "name": "Programming.dev",
+  "domain": "programming.dev",
+  "review": "Lemmy instance"
+ },
+ "beehaw.org": {
+  "name": "Beehaw",
+  "domain": "beehaw.org",
+  "review": "Lemmy instance"
+ },
+ "gitlab.com": {
+  "name": "GitLab",
+  "domain": "gitlab.com"
+ },
+ "gitea.com": {
+  "name": "Gitea",
+  "domain": "gitea.com"
+ },
+ "truthsocial.com": {
+  "name": "Truth Social",
+  "domain": "truthsocial.com"
+ },
+ "cash.app": {
+  "name": "Cash App",
+  "domain": "cash.app"
+ },
+ "reddit.com": {
+  "name": "Reddit",
+  "domain": "reddit.com"
+ },
+ "tiktok.com": {
+  "name": "TikTok",
+  "domain": "tiktok.com"
+ },
+ "snapchat.com": {
+  "name": "Snapchat",
+  "domain": "snapchat.com"
+ },
+ "youtube.com": {
+  "name": "YouTube",
+  "domain": "youtube.com"
+ },
+ "framagit.org": {
+  "name": "Framagit",
+  "domain": "framagit.org"
+ },
+ "mastodonapp.uk": {
+  "name": "Mastodon App UK",
+  "domain": "mastodonapp.uk"
+ },
+ "tumblr.com": {
+  "name": "Tumblr",
+  "domain": "tumblr.com"
+ },
+ "pinterest.com": {
+  "name": "Pinterest",
+  "domain": "pinterest.com"
+ },
+ "telegram.org": {
+  "name": "Telegram",
+  "domain": "telegram.org"
+ },
+ "dune.com": {
+  "name": "Dune",
+  "domain": "dune.com"
+ },
+ "tapitag.co": {
+  "name": "Tapitag",
+  "domain": "tapitag.co"
+ },
+ "torre.ai": {
+  "name": "Torre",
+  "domain": "torre.ai"
+ },
+ "issuu.com": {
+  "name": "Issuu",
+  "domain": "issuu.com"
+ },
+ "opensea.io": {
+  "name": "OpenSea",
+  "domain": "opensea.io"
+ },
+ "younow.com": {
+  "name": "YouNow",
+  "domain": "younow.com"
+ },
+ "sheezy.art": {
+  "name": "Sheezy",
+  "domain": "sheezy.art"
+ },
+ "campsite.bio": {
+  "name": "Campsite",
+  "domain": "campsite.bio"
+ },
+ "metal-archives.com": {
+  "name": "Metal Archives",
+  "domain": "metal-archives.com"
+ },
+ "planoly.store": {
+  "name": "Planoly",
+  "domain": "planoly.store"
+ },
+ "tenor.com": {
+  "name": "Tenor",
+  "domain": "tenor.com"
+ },
+ "producthunt.com": {
+  "name": "Product Hunt",
+  "domain": "producthunt.com"
+ },
+ "kongregate.com": {
+  "name": "Kongregate",
+  "domain": "kongregate.com"
+ },
+ "strava.com": {
+  "name": "Strava",
+  "domain": "strava.com"
+ },
+ "limetorrents.fun": {
+  "name": "LimeTorrents",
+  "domain": "limetorrents.fun"
+ },
+ "stats.cc": {
+  "name": "Stats.cc",
+  "domain": "stats.cc"
+ },
+ "codolio.com": {
+  "name": "Codolio",
+  "domain": "codolio.com"
+ },
+ "tinder.com": {
+  "name": "Tinder",
+  "domain": "tinder.com"
+ },
+ "g2g.com": {
+  "name": "G2G",
+  "domain": "g2g.com"
+ },
+ "imgflip.com": {
+  "name": "Imgflip",
+  "domain": "imgflip.com"
+ },
+ "openstreetmap.org": {
+  "name": "OpenStreetMap",
+  "domain": "openstreetmap.org"
+ },
+ "itemfix.com": {
+  "name": "Itemfix",
+  "domain": "itemfix.com"
+ },
+ "write.as": {
+  "name": "Writeas",
+  "domain": "write.as"
+ },
+ "matrix.org": {
+  "name": "Matrix",
+  "domain": "matrix.org"
+ },
+ "hackmd.io": {
+  "name": "HackMD",
+  "domain": "hackmd.io"
+ },
+ "jsfiddle.net": {
+  "name": "JSFiddle",
+  "domain": "jsfiddle.net"
+ },
+ "hardcover.app": {
+  "name": "Hardcover",
+  "domain": "hardcover.app"
+ },
+ "allpoetry.com": {
+  "name": "AllPoetry",
+  "domain": "allpoetry.com"
+ },
+ "inkitt.com": {
+  "name": "Inkitt",
+  "domain": "inkitt.com"
+ },
+ "ficwad.com": {
+  "name": "FicWad",
+  "domain": "ficwad.com"
+ },
+ "tapas.io": {
+  "name": "Tapas",
+  "domain": "tapas.io"
+ },
+ "mydramalist.com": {
+  "name": "MyDramaList",
+  "domain": "mydramalist.com"
+ },
+ "nitrotype.com": {
+  "name": "Nitro Type",
+  "domain": "nitrotype.com"
+ },
+ "taplink.cc": {
+  "name": "Taplink",
+  "domain": "taplink.cc"
+ },
+ "oshwlab.com": {
+  "name": "OSHWLab",
+  "domain": "oshwlab.com"
+ },
+ "topmate.io": {
+  "name": "Topmate",
+  "domain": "topmate.io"
+ },
+ "globalcomix.com": {
+  "name": "Global Comix",
+  "domain": "globalcomix.com"
+ },
+ "thenounproject.com": {
+  "name": "Noun Project",
+  "domain": "thenounproject.com"
+ },
+ "fanbox.cc": {
+  "name": "Fanbox",
+  "domain": "fanbox.cc"
+ },
+ "beehiiv.com": {
+  "name": "Beehiiv",
+  "domain": "beehiiv.com"
+ },
+ "beatstars.com": {
+  "name": "BeatStars",
+  "domain": "beatstars.com"
+ },
+ "ngl.link": {
+  "name": "NGL",
+  "domain": "ngl.link"
+ },
+ "savee.com": {
+  "name": "Savee",
+  "domain": "savee.com"
+ },
+ "thingiverse.com": {
+  "name": "Thingiverse",
+  "domain": "thingiverse.com"
+ },
+ "curseforge.com": {
+  "name": "CurseForge",
+  "domain": "curseforge.com"
+ },
+ "msha.ke": {
+  "name": "Msha.ke",
+  "domain": "msha.ke",
+  "review": "domain hack"
+ },
+ "laylo.com": {
+  "name": "Laylo",
+  "domain": "laylo.com"
+ },
+ "chub.ai": {
+  "name": "Chub",
+  "domain": "chub.ai"
+ },
+ "linkin.bio": {
+  "name": "Linkin.bio",
+  "domain": "linkin.bio"
+ },
+ "misskey.io": {
+  "name": "Misskey",
+  "domain": "misskey.io"
+ },
+ "throne.com": {
+  "name": "Throne",
+  "domain": "throne.com"
+ },
+ "superprofile.bio": {
+  "name": "SuperProfile",
+  "domain": "superprofile.bio"
+ },
+ "tipeestream.com": {
+  "name": "Tipeee Stream",
+  "domain": "tipeestream.com"
+ },
+ "etoro.com": {
+  "name": "eToro",
+  "domain": "etoro.com"
+ },
+ "smugmug.com": {
+  "name": "SmugMug",
+  "domain": "smugmug.com"
+ },
+ "instructables.com": {
+  "name": "Instructables",
+  "domain": "instructables.com"
+ },
+ "packagist.org": {
+  "name": "Packagist",
+  "domain": "packagist.org"
+ },
+ "viewbug.com": {
+  "name": "ViewBug",
+  "domain": "viewbug.com"
+ },
+ "pastebin.com": {
+  "name": "Pastebin",
+  "domain": "pastebin.com"
+ },
+ "launchpad.net": {
+  "name": "Launchpad",
+  "domain": "launchpad.net"
+ },
+ "scratch.mit.edu": {
+  "name": "Scratch",
+  "domain": "scratch.mit.edu",
+  "review": "subdomain is its own brand (domain is MIT)"
+ },
+ "huggingface.co": {
+  "name": "Hugging Face",
+  "domain": "huggingface.co"
+ },
+ "crates.io": {
+  "name": "Crates.io",
+  "domain": "crates.io"
+ },
+ "lobste.rs": {
+  "name": "Lobsters",
+  "domain": "lobste.rs",
+  "review": "domain hack"
+ },
+ "sofurry.com": {
+  "name": "SoFurry",
+  "domain": "sofurry.com"
+ },
+ "teletype.in": {
+  "name": "Teletype",
+  "domain": "teletype.in"
+ },
+ "hashnode.com": {
+  "name": "Hashnode",
+  "domain": "hashnode.com"
+ },
+ "holopin.io": {
+  "name": "Holopin",
+  "domain": "holopin.io"
+ },
+ "lcwo.net": {
+  "name": "LCWO",
+  "domain": "lcwo.net"
+ },
+ "mylot.com": {
+  "name": "myLot",
+  "domain": "mylot.com"
+ },
+ "quizlet.com": {
+  "name": "Quizlet",
+  "domain": "quizlet.com"
+ },
+ "scribd.com": {
+  "name": "Scribd",
+  "domain": "scribd.com"
+ },
+ "steemit.com": {
+  "name": "Steemit",
+  "domain": "steemit.com"
+ },
+ "voice123.com": {
+  "name": "Voice123",
+  "domain": "voice123.com"
+ },
+ "wishlistr.com": {
+  "name": "Wishlistr",
+  "domain": "wishlistr.com"
+ },
+ "claude.ai": {
+  "name": "Claude",
+  "domain": "claude.ai"
+ },
+ "manifold.markets": {
+  "name": "Manifold",
+  "domain": "manifold.markets"
+ },
+ "mql5.com": {
+  "name": "MQL5",
+  "domain": "mql5.com"
+ },
+ "opencollective.com": {
+  "name": "Open Collective",
+  "domain": "opencollective.com"
+ },
+ "revolut.me": {
+  "name": "Revolut",
+  "domain": "revolut.me"
+ },
+ "bgm.tv": {
+  "name": "Bangumi",
+  "domain": "bgm.tv"
+ },
+ "howlongtobeat.com": {
+  "name": "HowLongToBeat",
+  "domain": "howlongtobeat.com"
+ },
+ "shikimori.io": {
+  "name": "Shikimori",
+  "domain": "shikimori.io"
+ },
+ "vndb.org": {
+  "name": "VNDB",
+  "domain": "vndb.org"
+ },
+ "audiomack.com": {
+  "name": "Audiomack",
+  "domain": "audiomack.com"
+ },
+ "freesound.org": {
+  "name": "Freesound",
+  "domain": "freesound.org"
+ },
+ "legacy.reverbnation.com": {
+  "name": "ReverbNation (legacy)",
+  "domain": "legacy.reverbnation.com"
+ },
+ "pokemonshowdown.com": {
+  "name": "Pokémon Showdown",
+  "domain": "pokemonshowdown.com"
+ },
+ "robertsspaceindustries.com": {
+  "name": "Roberts Space Industries",
+  "domain": "robertsspaceindustries.com"
+ },
+ "steamcommunity.com": {
+  "name": "Steam Community",
+  "domain": "steamcommunity.com"
+ },
+ "gumroad.com": {
+  "name": "Gumroad",
+  "domain": "gumroad.com"
+ },
+ "mywishboard.com": {
+  "name": "MyWishBoard",
+  "domain": "mywishboard.com"
+ },
+ "streamlabs.com": {
+  "name": "Streamlabs",
+  "domain": "streamlabs.com"
+ },
+ "vimeo.com": {
+  "name": "Vimeo",
+  "domain": "vimeo.com"
+ },
+ "paypal.me": {
+  "name": "PayPal.Me",
+  "domain": "paypal.me"
+ },
+ "farcaster.xyz": {
+  "name": "Farcaster",
+  "domain": "farcaster.xyz"
+ },
+ "atcoder.jp": {
+  "name": "AtCoder",
+  "domain": "atcoder.jp"
+ },
+ "ask.bimpos.com": {
+  "name": "BIMPOS",
+  "domain": "ask.bimpos.com"
+ },
+ "bio.link": {
+  "name": "Bio.link",
+  "domain": "bio.link"
+ },
+ "tradingview.com": {
+  "name": "TradingView",
+  "domain": "tradingview.com"
+ },
+ "buymeacoffee.com": {
+  "name": "Buy Me a Coffee",
+  "domain": "buymeacoffee.com"
+ },
+ "venmo.com": {
+  "name": "Venmo",
+  "domain": "venmo.com"
+ },
+ "booth.pm": {
+  "name": "Booth",
+  "domain": "booth.pm"
+ },
+ "buzzfeed.com": {
+  "name": "BuzzFeed",
+  "domain": "buzzfeed.com"
+ },
+ "carrd.co": {
+  "name": "Carrd",
+  "domain": "carrd.co"
+ },
+ "castingcall.club": {
+  "name": "Casting Call Club",
+  "domain": "castingcall.club"
+ },
+ "chatango.com": {
+  "name": "Chatango",
+  "domain": "chatango.com"
+ },
+ "cheezburger.com": {
+  "name": "Cheezburger",
+  "domain": "cheezburger.com"
+ },
+ "choko.link": {
+  "name": "Choko",
+  "domain": "choko.link"
+ },
+ "cnet.com": {
+  "name": "CNET",
+  "domain": "cnet.com"
+ },
+ "cytoid.io": {
+  "name": "Cytoid",
+  "domain": "cytoid.io"
+ },
+ "designspiration.com": {
+  "name": "Designspiration",
+  "domain": "designspiration.com"
+ },
+ "dojoverse.com": {
+  "name": "Dojoverse",
+  "domain": "dojoverse.com"
+ },
+ "donatello.to": {
+  "name": "Donatello",
+  "domain": "donatello.to"
+ },
+ "donatik.ua": {
+  "name": "Donatik",
+  "domain": "donatik.ua"
+ },
+ "dot.cards": {
+  "name": "Dot.cards",
+  "domain": "dot.cards"
+ },
+ "ebay.com": {
+  "name": "eBay",
+  "domain": "ebay.com"
+ },
+ "my.flightradar24.com": {
+  "name": "Flightradar24",
+  "domain": "my.flightradar24.com"
+ },
+ "flow.page": {
+  "name": "Flow.page",
+  "domain": "flow.page"
+ },
+ "gamerdvr.com": {
+  "name": "GamerDVR",
+  "domain": "gamerdvr.com"
+ },
+ "genius.com": {
+  "name": "Genius",
+  "domain": "genius.com"
+ },
+ "giphy.com": {
+  "name": "GIPHY",
+  "domain": "giphy.com"
+ },
+ "gog.com": {
+  "name": "GOG",
+  "domain": "gog.com"
+ },
+ "hackaday.io": {
+  "name": "Hackaday",
+  "domain": "hackaday.io"
+ },
+ "hackerearth.com": {
+  "name": "HackerEarth",
+  "domain": "hackerearth.com"
+ },
+ "hoo.be": {
+  "name": "Hoobe",
+  "domain": "hoo.be",
+  "review": "domain hack"
+ },
+ "icq.icqchat.co": {
+  "name": "ICQ Chat",
+  "domain": "icq.icqchat.co",
+  "review": "name guessed"
+ },
+ "ifunny.co": {
+  "name": "iFunny",
+  "domain": "ifunny.co"
+ },
+ "imageshack.com": {
+  "name": "ImageShack",
+  "domain": "imageshack.com"
+ },
+ "immunefi.com": {
+  "name": "Immunefi",
+  "domain": "immunefi.com"
+ },
+ "kwai.com": {
+  "name": "Kwai",
+  "domain": "kwai.com"
+ },
+ "cameo.com": {
+  "name": "Cameo",
+  "domain": "cameo.com"
+ },
+ "commudle.com": {
+  "name": "Commudle",
+  "domain": "commudle.com"
+ },
+ "coub.com": {
+  "name": "Coub",
+  "domain": "coub.com"
+ },
+ "cropty.io": {
+  "name": "Cropty",
+  "domain": "cropty.io"
+ },
+ "dailymotion.com": {
+  "name": "Dailymotion",
+  "domain": "dailymotion.com"
+ },
+ "destream.net": {
+  "name": "Destream",
+  "domain": "destream.net"
+ },
+ "disqus.com": {
+  "name": "Disqus",
+  "domain": "disqus.com"
+ },
+ "donate.stream": {
+  "name": "Donate.stream",
+  "domain": "donate.stream",
+  "review": "name guessed"
+ },
+ "donationalerts.com": {
+  "name": "DonationAlerts",
+  "domain": "donationalerts.com"
+ },
+ "duolingo.com": {
+  "name": "Duolingo",
+  "domain": "duolingo.com"
+ },
+ "faceit.com": {
+  "name": "FACEIT",
+  "domain": "faceit.com"
+ },
+ "figma.com": {
+  "name": "Figma",
+  "domain": "figma.com"
+ },
+ "freelancer.com": {
+  "name": "Freelancer",
+  "domain": "freelancer.com"
+ },
+ "gab.com": {
+  "name": "Gab",
+  "domain": "gab.com"
+ },
+ "gdbrowser.com": {
+  "name": "GD Browser",
+  "domain": "gdbrowser.com"
+ },
+ "gettr.com": {
+  "name": "GETTR",
+  "domain": "gettr.com"
+ },
+ "habbo.com": {
+  "name": "Habbo",
+  "domain": "habbo.com"
+ },
+ "habbo.com.br": {
+  "name": "Habbo (BR)",
+  "domain": "habbo.com.br"
+ },
+ "habbo.com.tr": {
+  "name": "Habbo (TR)",
+  "domain": "habbo.com.tr"
+ },
+ "habbo.de": {
+  "name": "Habbo (DE)",
+  "domain": "habbo.de"
+ },
+ "habbo.es": {
+  "name": "Habbo (ES)",
+  "domain": "habbo.es"
+ },
+ "habbo.fi": {
+  "name": "Habbo (FI)",
+  "domain": "habbo.fi"
+ },
+ "habbo.fr": {
+  "name": "Habbo (FR)",
+  "domain": "habbo.fr"
+ },
+ "habbo.it": {
+  "name": "Habbo (IT)",
+  "domain": "habbo.it"
+ },
+ "habbo.nl": {
+  "name": "Habbo (NL)",
+  "domain": "habbo.nl"
+ },
+ "hackadvisor.io": {
+  "name": "HackAdvisor",
+  "domain": "hackadvisor.io"
+ },
+ "imgur.com": {
+  "name": "Imgur",
+  "domain": "imgur.com"
+ },
+ "inaturalist.nz": {
+  "name": "iNaturalist (NZ)",
+  "domain": "inaturalist.nz"
+ },
+ "intigriti.com": {
+  "name": "Intigriti",
+  "domain": "intigriti.com"
+ },
+ "keybase.io": {
+  "name": "Keybase",
+  "domain": "keybase.io"
+ },
+ "komi.io": {
+  "name": "Komi",
+  "domain": "komi.io"
+ },
+ "moxfield.com": {
+  "name": "Moxfield",
+  "domain": "moxfield.com"
+ },
+ "nightbot.tv": {
+  "name": "Nightbot",
+  "domain": "nightbot.tv"
+ },
+ "patriots.win": {
+  "name": "Patriots.win",
+  "domain": "patriots.win",
+  "review": "name guessed"
+ },
+ "peerlist.io": {
+  "name": "Peerlist",
+  "domain": "peerlist.io"
+ },
+ "pr0gramm.com": {
+  "name": "pr0gramm",
+  "domain": "pr0gramm.com"
+ },
+ "pronouns.page": {
+  "name": "Pronouns.page",
+  "domain": "pronouns.page"
+ },
+ "pronouny.xyz": {
+  "name": "Pronouny",
+  "domain": "pronouny.xyz"
+ },
+ "rarible.com": {
+  "name": "Rarible",
+  "domain": "rarible.com"
+ },
+ "smule.com": {
+  "name": "Smule",
+  "domain": "smule.com"
+ },
+ "trello.com": {
+  "name": "Trello",
+  "domain": "trello.com"
+ },
+ "tunefind.com": {
+  "name": "Tunefind",
+  "domain": "tunefind.com"
+ },
+ "tweeta.tiago.zip": {
+  "name": "Tweeta",
+  "domain": "tweeta.tiago.zip",
+  "review": "personal instance, name guessed"
+ },
+ "twitcasting.tv": {
+  "name": "TwitCasting",
+  "domain": "twitcasting.tv"
+ },
+ "vivino.com": {
+  "name": "Vivino",
+  "domain": "vivino.com"
+ },
+ "wattpad.com": {
+  "name": "Wattpad",
+  "domain": "wattpad.com"
+ },
+ "yeswehack.com": {
+  "name": "YesWeHack",
+  "domain": "yeswehack.com"
+ },
+ "filmweb.pl": {
+  "name": "Filmweb",
+  "domain": "filmweb.pl"
+ },
+ "social.kernel.org": {
+  "name": "Kernel Social",
+  "domain": "social.kernel.org",
+  "review": "name guessed"
+ },
+ "dmoj.ca": {
+  "name": "DMOJ",
+  "domain": "dmoj.ca"
+ },
+ "rawg.io": {
+  "name": "RAWG",
+  "domain": "rawg.io"
+ },
+ "threadless.com": {
+  "name": "Threadless",
+  "domain": "threadless.com"
+ },
+ "suno.com": {
+  "name": "Suno",
+  "domain": "suno.com"
+ },
+ "pikabu.ru": {
+  "name": "Pikabu",
+  "domain": "pikabu.ru"
+ },
+ "paragraph.com": {
+  "name": "Paragraph",
+  "domain": "paragraph.com"
+ },
+ "weblancer.net": {
+  "name": "Weblancer",
+  "domain": "weblancer.net"
+ },
+ "travellerspoint.com": {
+  "name": "Travellerspoint",
+  "domain": "travellerspoint.com"
+ },
+ "weasyl.com": {
+  "name": "Weasyl",
+  "domain": "weasyl.com"
+ },
+ "luma.com": {
+  "name": "Luma",
+  "domain": "luma.com"
+ },
+ "wakelet.com": {
+  "name": "Wakelet",
+  "domain": "wakelet.com"
+ },
+ "val.town": {
+  "name": "Val Town",
+  "domain": "val.town"
+ },
+ "wallhaven.cc": {
+  "name": "Wallhaven",
+  "domain": "wallhaven.cc"
+ },
+ "wip.co": {
+  "name": "WIP",
+  "domain": "wip.co",
+  "review": "name guessed"
+ },
+ "netlify.com": {
+  "name": "Netlify",
+  "domain": "netlify.com"
+ },
+ "vrchat.com": {
+  "name": "VRChat",
+  "domain": "vrchat.com"
+ },
+ "cockroachlabs.com": {
+  "name": "Cockroach Labs",
+  "domain": "cockroachlabs.com"
+ },
+ "atlassian.com": {
+  "name": "Atlassian",
+  "domain": "atlassian.com"
+ },
+ "fastly.com": {
+  "name": "Fastly",
+  "domain": "fastly.com"
+ },
+ "frame.work": {
+  "name": "Framework",
+  "domain": "frame.work",
+  "review": "domain hack"
+ },
+ "grafana.com": {
+  "name": "Grafana",
+  "domain": "grafana.com"
+ },
+ "jenkins.io": {
+  "name": "Jenkins",
+  "domain": "jenkins.io"
+ },
+ "monzo.com": {
+  "name": "Monzo",
+  "domain": "monzo.com"
+ },
+ "ovhcloud.com": {
+  "name": "OVHcloud",
+  "domain": "ovhcloud.com"
+ },
+ "perplexity.ai": {
+  "name": "Perplexity",
+  "domain": "perplexity.ai"
+ },
+ "shopify.dev": {
+  "name": "Shopify",
+  "domain": "shopify.dev"
+ },
+ "trading212.com": {
+  "name": "Trading 212",
+  "domain": "trading212.com"
+ },
+ "kde.org": {
+  "name": "KDE",
+  "domain": "kde.org"
+ },
+ "rubyonrails.org": {
+  "name": "Ruby on Rails",
+  "domain": "rubyonrails.org"
+ },
+ "fool.com": {
+  "name": "The Motley Fool",
+  "domain": "fool.com",
+  "review": "name guessed"
+ },
+ "flightaware.com": {
+  "name": "FlightAware",
+  "domain": "flightaware.com"
+ },
+ "supermarket.chef.io": {
+  "name": "Chef Supermarket",
+  "domain": "supermarket.chef.io"
+ },
+ "www.camsoda.com": {
+  "name": "CamSoda",
+  "domain": "camsoda.com"
+ },
+ "beacons.ai": {
+  "name": "Beacons",
+  "domain": "beacons.ai"
+ },
+ "betalist.com": {
+  "name": "BetaList",
+  "domain": "betalist.com"
+ },
+ "coda.io": {
+  "name": "Coda",
+  "domain": "coda.io"
+ },
+ "cosmos.so": {
+  "name": "Cosmos",
+  "domain": "cosmos.so"
+ },
+ "gamejolt.com": {
+  "name": "Game Jolt",
+  "domain": "gamejolt.com"
+ },
+ "b.hatena.ne.jp": {
+  "name": "Hatena Bookmark",
+  "domain": "b.hatena.ne.jp"
+ },
+ "wordpress.com": {
+  "name": "WordPress",
+  "domain": "wordpress.com"
+ },
+ "mixcloud.com": {
+  "name": "Mixcloud",
+  "domain": "mixcloud.com"
+ },
+ "gitee.com": {
+  "name": "Gitee",
+  "domain": "gitee.com"
+ },
+ "fansly.com": {
+  "name": "Fansly",
+  "domain": "fansly.com"
+ },
+ "hearthis.at": {
+  "name": "Hearthis",
+  "domain": "hearthis.at"
+ },
+ "codeforces.com": {
+  "name": "Codeforces",
+  "domain": "codeforces.com"
+ },
+ "neocities.org": {
+  "name": "Neocities",
+  "domain": "neocities.org"
+ },
+ "are.na": {
+  "name": "Are.na",
+  "domain": "are.na",
+  "review": "brand includes the dot"
+ },
+ "kick.com": {
+  "name": "Kick",
+  "domain": "kick.com"
+ },
+ "swapd.co": {
+  "name": "Swapd",
+  "domain": "swapd.co"
+ },
+ "codeberg.org": {
+  "name": "Codeberg",
+  "domain": "codeberg.org"
+ },
+ "itaku.ee": {
+  "name": "Itaku",
+  "domain": "itaku.ee"
+ },
+ "tistory.com": {
+  "name": "Tistory",
+  "domain": "tistory.com"
+ },
+ "zenn.dev": {
+  "name": "Zenn",
+  "domain": "zenn.dev"
+ },
+ "note.com": {
+  "name": "Note",
+  "domain": "note.com"
+ },
+ "hackerrank.com": {
+  "name": "HackerRank",
+  "domain": "hackerrank.com"
+ },
+ "coderwall.com": {
+  "name": "Coderwall",
+  "domain": "coderwall.com"
+ },
+ "kitsu.io": {
+  "name": "Kitsu",
+  "domain": "kitsu.io"
+ },
+ "sketchfab.com": {
+  "name": "Sketchfab",
+  "domain": "sketchfab.com"
+ },
+ "picarto.tv": {
+  "name": "Picarto",
+  "domain": "picarto.tv"
+ },
+ "stocktwits.com": {
+  "name": "StockTwits",
+  "domain": "stocktwits.com"
+ },
+ "flipboard.com": {
+  "name": "Flipboard",
+  "domain": "flipboard.com"
+ },
+ "news.ycombinator.com": {
+  "name": "Hacker News",
+  "domain": "news.ycombinator.com",
+  "review": "subdomain is its own brand"
+ },
+ "credly.com": {
+  "name": "Credly",
+  "domain": "credly.com"
+ },
+ "hatenablog.com": {
+  "name": "Hatena Blog",
+  "domain": "hatenablog.com"
+ },
+ "medium.com": {
+  "name": "Medium",
+  "domain": "medium.com"
+ },
+ "depop.com": {
+  "name": "Depop",
+  "domain": "depop.com"
+ },
+ "soundcloud.com": {
+  "name": "SoundCloud",
+  "domain": "soundcloud.com"
+ },
+ "dribbble.com": {
+  "name": "Dribbble",
+  "domain": "dribbble.com"
+ },
+ "sharechat.com": {
+  "name": "ShareChat",
+  "domain": "sharechat.com"
+ },
+ "hellopoetry.com": {
+  "name": "Hello Poetry",
+  "domain": "hellopoetry.com"
+ },
+ "vero.co": {
+  "name": "Vero",
+  "domain": "vero.co"
+ },
+ "domestika.org": {
+  "name": "Domestika",
+  "domain": "domestika.org"
+ },
+ "tango.me": {
+  "name": "Tango",
+  "domain": "tango.me"
+ },
+ "wear.jp": {
+  "name": "WEAR",
+  "domain": "wear.jp",
+  "review": "name guessed"
+ },
+ "teepublic.com": {
+  "name": "TeePublic",
+  "domain": "teepublic.com"
+ },
+ "creativemarket.com": {
+  "name": "Creative Market",
+  "domain": "creativemarket.com"
+ },
+ "podchaser.com": {
+  "name": "Podchaser",
+  "domain": "podchaser.com"
+ },
+ "artbreeder.com": {
+  "name": "Artbreeder",
+  "domain": "artbreeder.com"
+ },
+ "clapperapp.com": {
+  "name": "Clapper",
+  "domain": "clapperapp.com"
+ },
+ "ultimate-guitar.com": {
+  "name": "Ultimate Guitar",
+  "domain": "ultimate-guitar.com"
+ },
+ "infosec.exchange": {
+  "name": "Infosec.exchange",
+  "domain": "infosec.exchange",
+  "review": "fediverse instance"
+ },
+ "techhub.social": {
+  "name": "TechHub.social",
+  "domain": "techhub.social",
+  "review": "fediverse instance"
+ },
+ "mas.to": {
+  "name": "Mas.to",
+  "domain": "mas.to",
+  "review": "domain hack: Masto? Mas.to?"
+ },
+ "c.im": {
+  "name": "C.im",
+  "domain": "c.im",
+  "review": "domain hack, very short"
+ },
+ "pawoo.net": {
+  "name": "Pawoo",
+  "domain": "pawoo.net"
+ },
+ "chaos.social": {
+  "name": "Chaos.social",
+  "domain": "chaos.social",
+  "review": "fediverse instance"
+ },
+ "geoguessr.com": {
+  "name": "GeoGuessr",
+  "domain": "geoguessr.com"
+ },
+ "hachyderm.io": {
+  "name": "Hachyderm",
+  "domain": "hachyderm.io"
+ },
+ "listenbrainz.org": {
+  "name": "ListenBrainz",
+  "domain": "listenbrainz.org"
+ },
+ "bearblog.dev": {
+  "name": "Bear Blog",
+  "domain": "bearblog.dev"
+ },
+ "beatsaver.com": {
+  "name": "BeatSaver",
+  "domain": "beatsaver.com"
+ },
+ "qiita.com": {
+  "name": "Qiita",
+  "domain": "qiita.com"
+ },
+ "mozilla.org": {
+  "name": "Mozilla",
+  "domain": "mozilla.org"
+ },
+ "lemmy.ml": {
+  "name": "Lemmy.ml",
+  "domain": "lemmy.ml",
+  "review": "Lemmy instance"
+ },
+ "gitlab.torproject.org": {
+  "name": "Tor Project GitLab",
+  "domain": "gitlab.torproject.org",
+  "review": "GitLab instance naming"
+ },
+ "fosstodon.org": {
+  "name": "Fosstodon",
+  "domain": "fosstodon.org"
+ },
+ "hex.pm": {
+  "name": "Hex.pm",
+  "domain": "hex.pm"
+ },
+ "bulbapedia.bulbagarden.net": {
+  "name": "Bulbapedia",
+  "domain": "bulbapedia.bulbagarden.net"
+ },
+ "openlibrary.org": {
+  "name": "Open Library",
+  "domain": "openlibrary.org"
+ },
+ "commaful.com": {
+  "name": "Commaful",
+  "domain": "commaful.com"
+ },
+ "community.openai.com": {
+  "name": "OpenAI",
+  "domain": "community.openai.com"
+ },
+ "bubble.io": {
+  "name": "Bubble",
+  "domain": "bubble.io"
+ },
+ "meta.discourse.org": {
+  "name": "Discourse Meta",
+  "domain": "meta.discourse.org"
+ },
+ "pytorch.org": {
+  "name": "PyTorch",
+  "domain": "pytorch.org"
+ },
+ "obsidian.md": {
+  "name": "Obsidian",
+  "domain": "obsidian.md"
+ },
+ "cursor.com": {
+  "name": "Cursor",
+  "domain": "cursor.com"
+ },
+ "brave.app": {
+  "name": "Brave",
+  "domain": "brave.app"
+ },
+ "rust-lang.org": {
+  "name": "Rust",
+  "domain": "rust-lang.org"
+ },
+ "python.org": {
+  "name": "Python",
+  "domain": "python.org"
+ },
+ "nixos.org": {
+  "name": "NixOS",
+  "domain": "nixos.org"
+ },
+ "godotengine.org": {
+  "name": "Godot Engine",
+  "domain": "godotengine.org"
+ },
+ "blender.org": {
+  "name": "Blender",
+  "domain": "blender.org"
+ },
+ "kubernetes.io": {
+  "name": "Kubernetes",
+  "domain": "kubernetes.io"
+ },
+ "julialang.org": {
+  "name": "Julia",
+  "domain": "julialang.org"
+ },
+ "auth0.com": {
+  "name": "Auth0",
+  "domain": "auth0.com"
+ },
+ "letsencrypt.org": {
+  "name": "Let's Encrypt",
+  "domain": "letsencrypt.org"
+ },
+ "endeavouros.com": {
+  "name": "EndeavourOS",
+  "domain": "endeavouros.com"
+ },
+ "fedoraproject.org": {
+  "name": "Fedora Project",
+  "domain": "fedoraproject.org"
+ },
+ "ubuntu.com": {
+  "name": "Ubuntu",
+  "domain": "ubuntu.com"
+ },
+ "streamlit.io": {
+  "name": "Streamlit",
+  "domain": "streamlit.io"
+ },
+ "learn.microsoft.com": {
+  "name": "Microsoft Learn",
+  "domain": "learn.microsoft.com",
+  "review": "subdomain is its own product"
+ },
+ "community.spline.design": {
+  "name": "Spline",
+  "domain": "community.spline.design"
+ },
+ "vine.co": {
+  "name": "Vine",
+  "domain": "vine.co"
+ },
+ "community.spotify.com": {
+  "name": "Spotify",
+  "domain": "community.spotify.com"
+ },
+ "discords.com": {
+  "name": "Discords",
+  "domain": "discords.com"
+ },
+ "mixlr.com": {
+  "name": "Mixlr",
+  "domain": "mixlr.com"
+ },
+ "pollev.com": {
+  "name": "Poll Everywhere",
+  "domain": "pollev.com"
+ },
+ "fotka.com": {
+  "name": "Fotka",
+  "domain": "fotka.com"
+ },
+ "bandlab.com": {
+  "name": "BandLab",
+  "domain": "bandlab.com"
+ },
+ "cara.app": {
+  "name": "Cara",
+  "domain": "cara.app"
+ },
+ "wanderlog.com": {
+  "name": "Wanderlog",
+  "domain": "wanderlog.com"
+ },
+ "behance.net": {
+  "name": "Behance",
+  "domain": "behance.net"
+ },
+ "hackster.io": {
+  "name": "Hackster",
+  "domain": "hackster.io"
+ },
+ "udio.com": {
+  "name": "Udio",
+  "domain": "udio.com"
+ },
+ "biggerpockets.com": {
+  "name": "BiggerPockets",
+  "domain": "biggerpockets.com"
+ },
+ "rive.app": {
+  "name": "Rive",
+  "domain": "rive.app"
+ },
+ "gofundme.com": {
+  "name": "GoFundMe",
+  "domain": "gofundme.com"
+ },
+ "daily.dev": {
+  "name": "daily.dev",
+  "domain": "daily.dev"
+ },
+ "dailykos.com": {
+  "name": "Daily Kos",
+  "domain": "dailykos.com"
+ },
+ "liberapay.com": {
+  "name": "Liberapay",
+  "domain": "liberapay.com"
+ },
+ "wakatime.com": {
+  "name": "WakaTime",
+  "domain": "wakatime.com"
+ },
+ "codesandbox.io": {
+  "name": "CodeSandbox",
+  "domain": "codesandbox.io"
+ },
+ "forum.cfx.re": {
+  "name": "Cfx.re",
+  "domain": "forum.cfx.re",
+  "review": "FiveM forum, name guessed"
+ },
+ "ch.tetr.io": {
+  "name": "TETR.IO",
+  "domain": "ch.tetr.io"
+ },
+ "nationstates.net": {
+  "name": "NationStates",
+  "domain": "nationstates.net"
+ },
+ "leetcode.com": {
+  "name": "LeetCode",
+  "domain": "leetcode.com"
+ },
+ "sourceforge.net": {
+  "name": "SourceForge",
+  "domain": "sourceforge.net"
+ },
+ "tryhackme.com": {
+  "name": "TryHackMe",
+  "domain": "tryhackme.com"
+ },
+ "lyricstranslate.com": {
+  "name": "LyricsTranslate",
+  "domain": "lyricstranslate.com"
+ },
+ "kwork.ru": {
+  "name": "Kwork",
+  "domain": "kwork.ru"
+ },
+ "sports-tracker.com": {
+  "name": "Sports Tracker",
+  "domain": "sports-tracker.com"
+ },
+ "warframe.market": {
+  "name": "Warframe Market",
+  "domain": "warframe.market"
+ },
+ "sooplive.co.kr": {
+  "name": "SOOP",
+  "domain": "sooplive.co.kr"
+ },
+ "topcoder.com": {
+  "name": "Topcoder",
+  "domain": "topcoder.com"
+ },
+ "monkeytype.com": {
+  "name": "Monkeytype",
+  "domain": "monkeytype.com"
+ },
+ "w3spaces.com": {
+  "name": "W3Spaces",
+  "domain": "w3spaces.com"
+ },
+ "boosty.to": {
+  "name": "Boosty",
+  "domain": "boosty.to"
+ },
+ "diigo.com": {
+  "name": "Diigo",
+  "domain": "diigo.com"
+ },
+ "picsart.com": {
+  "name": "Picsart",
+  "domain": "picsart.com"
+ },
+ "wikidot.com": {
+  "name": "Wikidot",
+  "domain": "wikidot.com"
+ },
+ "aryion.com": {
+  "name": "Aryion",
+  "domain": "aryion.com"
+ },
+ "giantbomb.com": {
+  "name": "Giant Bomb",
+  "domain": "giantbomb.com"
+ },
+ "direct.me": {
+  "name": "Direct.me",
+  "domain": "direct.me"
+ },
+ "backstage.com": {
+  "name": "Backstage",
+  "domain": "backstage.com"
+ },
+ "traktrain.com": {
+  "name": "TrakTrain",
+  "domain": "traktrain.com"
+ },
+ "kattis.com": {
+  "name": "Kattis",
+  "domain": "kattis.com"
+ },
+ "padlet.com": {
+  "name": "Padlet",
+  "domain": "padlet.com"
+ },
+ "vocal.media": {
+  "name": "Vocal",
+  "domain": "vocal.media"
+ },
+ "solo.to": {
+  "name": "Solo",
+  "domain": "solo.to"
+ },
+ "ko-fi.com": {
+  "name": "Ko-fi",
+  "domain": "ko-fi.com"
+ },
+ "fiverr.com": {
+  "name": "Fiverr",
+  "domain": "fiverr.com"
+ },
+ "bio.site": {
+  "name": "Bio.site",
+  "domain": "bio.site"
+ },
+ "typeracer.com": {
+  "name": "TypeRacer",
+  "domain": "typeracer.com"
+ },
+ "fandom.com": {
+  "name": "Fandom",
+  "domain": "fandom.com"
+ },
+ "danbooru.donmai.us": {
+  "name": "Danbooru",
+  "domain": "danbooru.donmai.us"
+ },
+ "anaconda.org": {
+  "name": "Anaconda",
+  "domain": "anaconda.org"
+ },
+ "gravatar.com": {
+  "name": "Gravatar",
+  "domain": "gravatar.com"
+ },
+ "dev.to": {
+  "name": "DEV",
+  "domain": "dev.to",
+  "review": "brand is \"DEV Community\""
+ },
+ "streamelements.com": {
+  "name": "StreamElements",
+  "domain": "streamelements.com"
+ },
+ "speedrun.com": {
+  "name": "Speedrun.com",
+  "domain": "speedrun.com"
+ },
+ "sleeper.app": {
+  "name": "Sleeper",
+  "domain": "sleeper.app"
+ },
+ "rubygems.org": {
+  "name": "RubyGems",
+  "domain": "rubygems.org"
+ },
+ "podbean.com": {
+  "name": "Podbean",
+  "domain": "podbean.com"
+ },
+ "ameblo.jp": {
+  "name": "Ameba Blog",
+  "domain": "ameblo.jp"
+ },
+ "freelancehunt.com": {
+  "name": "Freelancehunt",
+  "domain": "freelancehunt.com"
+ },
+ "passes.com": {
+  "name": "Passes",
+  "domain": "passes.com"
+ },
+ "gitbook.io": {
+  "name": "GitBook",
+  "domain": "gitbook.io"
+ },
+ "mix.com": {
+  "name": "Mix",
+  "domain": "mix.com"
+ },
+ "cssbattle.dev": {
+  "name": "CSSBattle",
+  "domain": "cssbattle.dev"
+ },
+ "link.me": {
+  "name": "Link.me",
+  "domain": "link.me"
+ },
+ "hackernoon.com": {
+  "name": "HackerNoon",
+  "domain": "hackernoon.com"
+ },
+ "bible.com": {
+  "name": "Bible.com",
+  "domain": "bible.com"
+ },
+ "platzi.com": {
+  "name": "Platzi",
+  "domain": "platzi.com"
+ },
+ "vgen.co": {
+  "name": "VGen",
+  "domain": "vgen.co"
+ },
+ "mojang.com": {
+  "name": "Mojang",
+  "domain": "mojang.com"
+ },
+ "zora.engineering": {
+  "name": "Zora",
+  "domain": "zora.engineering"
+ },
+ "calendly.com": {
+  "name": "Calendly",
+  "domain": "calendly.com"
+ },
+ "stats.fm": {
+  "name": "Stats.fm",
+  "domain": "stats.fm"
+ },
+ "whatnot.com": {
+  "name": "Whatnot",
+  "domain": "whatnot.com"
+ },
+ "poshmark.com": {
+  "name": "Poshmark",
+  "domain": "poshmark.com"
+ },
+ "en.wikipedia.org": {
+  "name": "Wikipedia",
+  "domain": "en.wikipedia.org"
+ },
+ "coddy.tech": {
+  "name": "Coddy",
+  "domain": "coddy.tech"
+ },
+ "plurk.com": {
+  "name": "Plurk",
+  "domain": "plurk.com"
+ },
+ "geeksforgeeks.org": {
+  "name": "GeeksforGeeks",
+  "domain": "geeksforgeeks.org"
+ },
+ "linktr.ee": {
+  "name": "Linktree",
+  "domain": "linktr.ee"
+ },
+ "freelance.ru": {
+  "name": "Freelance.ru",
+  "domain": "freelance.ru",
+  "review": "name guessed"
+ },
+ "twitch.tv": {
+  "name": "Twitch",
+  "domain": "twitch.tv"
+ },
+ "hey.xyz": {
+  "name": "Hey",
+  "domain": "hey.xyz"
+ },
+ "github.com": {
+  "name": "GitHub",
+  "domain": "github.com"
+ },
+ "roblox.com": {
+  "name": "Roblox",
+  "domain": "roblox.com"
+ },
+ "etsy.com": {
+  "name": "Etsy",
+  "domain": "etsy.com"
+ },
+ "bsky.app": {
+  "name": "Bluesky",
+  "domain": "bsky.app"
+ },
+ "minds.com": {
+  "name": "Minds",
+  "domain": "minds.com"
+ },
+ "substack.com": {
+  "name": "Substack",
+  "domain": "substack.com"
+ },
+ "civitai.com": {
+  "name": "Civitai",
+  "domain": "civitai.com"
+ },
+ "artstation.com": {
+  "name": "ArtStation",
+  "domain": "artstation.com"
+ },
+ "chess.com": {
+  "name": "Chess.com",
+  "domain": "chess.com"
+ },
+ "codecademy.com": {
+  "name": "Codecademy",
+  "domain": "codecademy.com"
+ },
+ "paypal.com": {
+  "name": "PayPal",
+  "domain": "paypal.com"
+ },
+ "fishbrain.com": {
+  "name": "Fishbrain",
+  "domain": "fishbrain.com"
+ },
+ "my.mail.ru": {
+  "name": "Mail.ru (My World)",
+  "domain": "my.mail.ru",
+  "review": "product name guessed"
+ },
+ "themoviedb.org": {
+  "name": "TMDB",
+  "domain": "themoviedb.org"
+ },
+ "qbn.com": {
+  "name": "QBN",
+  "domain": "qbn.com",
+  "review": "name guessed"
+ },
+ "flickr.com": {
+  "name": "Flickr",
+  "domain": "flickr.com"
+ },
+ "patched.to": {
+  "name": "Patched",
+  "domain": "patched.to"
+ },
+ "digitalocean.com": {
+  "name": "DigitalOcean",
+  "domain": "digitalocean.com"
+ },
+ "polymarket.com": {
+  "name": "Polymarket",
+  "domain": "polymarket.com"
+ },
+ "myanimelist.net": {
+  "name": "MyAnimeList",
+  "domain": "myanimelist.net"
+ },
+ "lichess.org": {
+  "name": "Lichess",
+  "domain": "lichess.org"
+ },
+ "v2ex.com": {
+  "name": "V2EX",
+  "domain": "v2ex.com"
+ },
+ "forum.sublimetext.com": {
+  "name": "Sublime Text",
+  "domain": "forum.sublimetext.com"
+ },
+ "codewars.com": {
+  "name": "Codewars",
+  "domain": "codewars.com"
+ },
+ "modrinth.com": {
+  "name": "Modrinth",
+  "domain": "modrinth.com"
+ },
+ "lemmy.world": {
+  "name": "Lemmy.world",
+  "domain": "lemmy.world",
+  "review": "Lemmy instance"
+ },
+ "cryptohack.org": {
+  "name": "CryptoHack",
+  "domain": "cryptohack.org"
+ },
+ "audius.co": {
+  "name": "Audius",
+  "domain": "audius.co"
+ },
+ "myminifactory.com": {
+  "name": "MyMiniFactory",
+  "domain": "myminifactory.com"
+ },
+ "zepeto.me": {
+  "name": "ZEPETO",
+  "domain": "zepeto.me"
+ },
+ "9gag.com": {
+  "name": "9GAG",
+  "domain": "9gag.com"
+ },
+ "poe.com": {
+  "name": "Poe",
+  "domain": "poe.com"
+ },
+ "aparat.com": {
+  "name": "Aparat",
+  "domain": "aparat.com"
+ },
+ "mastodon.social": {
+  "name": "Mastodon",
+  "domain": "mastodon.social"
+ },
+ "webtoons.com": {
+  "name": "Webtoon",
+  "domain": "webtoons.com"
+ },
+ "redbubble.com": {
+  "name": "Redbubble",
+  "domain": "redbubble.com"
+ },
+ "medal.tv": {
+  "name": "Medal",
+  "domain": "medal.tv"
+ },
+ "clubhouse.com": {
+  "name": "Clubhouse",
+  "domain": "clubhouse.com"
+ },
+ "musicboard.app": {
+  "name": "Musicboard",
+  "domain": "musicboard.app"
+ },
+ "justpaste.it": {
+  "name": "JustPaste.it",
+  "domain": "justpaste.it",
+  "review": "brand includes the dot"
+ },
+ "pi.fyi": {
+  "name": "Pi",
+  "domain": "pi.fyi"
+ },
+ "lemon8-app.com": {
+  "name": "Lemon8",
+  "domain": "lemon8-app.com"
+ },
+ "pexels.com": {
+  "name": "Pexels",
+  "domain": "pexels.com"
+ },
+ "whop.com": {
+  "name": "Whop",
+  "domain": "whop.com"
+ },
+ "guns.lol": {
+  "name": "Guns.lol",
+  "domain": "guns.lol"
+ },
+ "247sports.com": {
+  "name": "247Sports",
+  "domain": "247sports.com"
+ },
+ "backloggd.com": {
+  "name": "Backloggd",
+  "domain": "backloggd.com"
+ },
+ "bandcamp.com": {
+  "name": "Bandcamp",
+  "domain": "bandcamp.com"
+ },
+ "blenderartists.org": {
+  "name": "Blender Artists",
+  "domain": "blenderartists.org"
+ },
+ "cgtrader.com": {
+  "name": "CGTrader",
+  "domain": "cgtrader.com"
+ },
+ "codementor.io": {
+  "name": "Codementor",
+  "domain": "codementor.io"
+ },
+ "community.grafana.com": {
+  "name": "Grafana Community",
+  "domain": "community.grafana.com"
+ },
+ "community.hetzner.com": {
+  "name": "Hetzner",
+  "domain": "community.hetzner.com"
+ },
+ "community.jenkins.io": {
+  "name": "Jenkins Community",
+  "domain": "community.jenkins.io"
+ },
+ "discuss.istio.io": {
+  "name": "Istio",
+  "domain": "discuss.istio.io"
+ },
+ "discuss.rubyonrails.org": {
+  "name": "Ruby on Rails Forum",
+  "domain": "discuss.rubyonrails.org"
+ },
+ "discuss.scientific-python.org": {
+  "name": "Scientific Python",
+  "domain": "discuss.scientific-python.org"
+ },
+ "forum.processing.org": {
+  "name": "Processing",
+  "domain": "forum.processing.org"
+ },
+ "genius.com/artists": {
+  "name": "Genius (Artists)",
+  "domain": "genius.com",
+  "review": "key has a path"
+ },
+ "gitlab.freedesktop.org": {
+  "name": "freedesktop.org GitLab",
+  "domain": "gitlab.freedesktop.org",
+  "review": "GitLab instance naming"
+ },
+ "gitlab.gnome.org": {
+  "name": "GNOME GitLab",
+  "domain": "gitlab.gnome.org",
+  "review": "GitLab instance naming"
+ },
+ "gloria.tv": {
+  "name": "Gloria.tv",
+  "domain": "gloria.tv"
+ },
+ "goodreads.com": {
+  "name": "Goodreads",
+  "domain": "goodreads.com"
+ },
+ "invent.kde.org": {
+  "name": "KDE Invent",
+  "domain": "invent.kde.org",
+  "review": "GitLab instance naming"
+ },
+ "listal.com": {
+  "name": "Listal",
+  "domain": "listal.com"
+ },
+ "mastodon.world": {
+  "name": "Mastodon.world",
+  "domain": "mastodon.world",
+  "review": "fediverse instance"
+ },
+ "nexusmods.com": {
+  "name": "Nexus Mods",
+  "domain": "nexusmods.com"
+ },
+ "npmjs.com": {
+  "name": "npm",
+  "domain": "npmjs.com"
+ },
+ "planetminecraft.com": {
+  "name": "Planet Minecraft",
+  "domain": "planetminecraft.com"
+ },
+ "projecthub.arduino.cc": {
+  "name": "Arduino Project Hub",
+  "domain": "projecthub.arduino.cc"
+ },
+ "quora.com": {
+  "name": "Quora",
+  "domain": "quora.com"
+ },
+ "salsa.debian.org": {
+  "name": "Debian Salsa",
+  "domain": "salsa.debian.org",
+  "review": "GitLab instance naming"
+ },
+ "slashdot.org": {
+  "name": "Slashdot",
+  "domain": "slashdot.org"
+ },
+ "stackblitz.com": {
+  "name": "StackBlitz",
+  "domain": "stackblitz.com"
+ },
+ "tripadvisor.com": {
+  "name": "Tripadvisor",
+  "domain": "tripadvisor.com"
+ },
+ "trueachievements.com": {
+  "name": "TrueAchievements",
+  "domain": "trueachievements.com"
+ },
+ "twpro.jp": {
+  "name": "Twpro",
+  "domain": "twpro.jp"
+ },
+ "wiki.openstreetmap.org": {
+  "name": "OpenStreetMap Wiki",
+  "domain": "wiki.openstreetmap.org",
+  "review": "same brand as openstreetmap.org"
+ }
+}
