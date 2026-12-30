@@ -1,14 +1,14 @@
 {
  "about.me": {
-  "name": "About.me",
+  "name": "AboutMe",
   "domain": "about.me"
  },
  "ok.ru": {
-  "name": "OK.ru",
+  "name": "OKru",
   "domain": "ok.ru"
  },
  "discuss.huggingface.co": {
-  "name": "Hugging Face Forum",
+  "name": "HuggingFaceForum",
   "domain": "discuss.huggingface.co"
  },
  "community.cloudflare.com": {
@@ -20,7 +20,7 @@
   "domain": "forum.freecodecamp.org"
  },
  "community.home-assistant.io": {
-  "name": "Home Assistant",
+  "name": "HomeAssistant",
   "domain": "community.home-assistant.io"
  },
  "discussions.unity.com": {
@@ -32,7 +32,7 @@
   "domain": "discuss.elastic.co"
  },
  "forum.seeedstudio.com": {
-  "name": "Seeed Studio",
+  "name": "SeeedStudio",
   "domain": "forum.seeedstudio.com"
  },
  "forums.swift.org": {
@@ -48,11 +48,11 @@
   "domain": "forum.opencv.org"
  },
  "forum.image.sc": {
-  "name": "Image.sc",
+  "name": "Imagesc",
   "domain": "forum.image.sc"
  },
  "discourse.pymc.io": {
-  "name": "PyMC",
+  "name": "Pymc",
   "domain": "discourse.pymc.io"
  },
  "discourse.matplotlib.org": {
@@ -60,11 +60,11 @@
   "domain": "discourse.matplotlib.org"
  },
  "forums.fast.ai": {
-  "name": "fast.ai",
+  "name": "Fastai",
   "domain": "forums.fast.ai"
  },
  "community.deeplearning.ai": {
-  "name": "DeepLearning.AI",
+  "name": "DeeplearningAI",
   "domain": "community.deeplearning.ai"
  },
  "discuss.d2l.ai": {
@@ -76,7 +76,7 @@
   "domain": "discuss.ray.io"
  },
  "discuss.tvm.apache.org": {
-  "name": "Apache TVM",
+  "name": "ApacheTVM",
   "domain": "discuss.tvm.apache.org",
   "review": "shares \"Apache\" brand"
  },
@@ -93,11 +93,11 @@
   "domain": "forums.babypips.com"
  },
  "privacyguides.net": {
-  "name": "Privacy Guides",
+  "name": "PrivacyGuides",
   "domain": "privacyguides.net"
  },
  "ilgmforum.com": {
-  "name": "ILGM Forum",
+  "name": "ILGMForum",
   "domain": "ilgmforum.com",
   "review": "name guessed"
  },
@@ -122,7 +122,7 @@
   "domain": "community.temporal.io"
  },
  "forum.openframeworks.cc": {
-  "name": "openFrameworks",
+  "name": "Openframeworks",
   "domain": "forum.openframeworks.cc"
  },
  "discourse.holoviz.org": {
@@ -130,42 +130,42 @@
   "domain": "discourse.holoviz.org"
  },
  "mastodon.online": {
-  "name": "Mastodon.online",
+  "name": "MastodonOnline",
   "domain": "mastodon.online",
   "review": "fediverse instance"
  },
  "mstdn.social": {
-  "name": "Mstdn.social",
+  "name": "MstdnSocial",
   "domain": "mstdn.social",
   "review": "fediverse instance"
  },
  "expressional.social": {
-  "name": "Expressional.social",
+  "name": "ExpressionalSocial",
   "domain": "expressional.social",
   "review": "fediverse instance"
  },
  "mstdn.jp": {
-  "name": "Mstdn.jp",
+  "name": "MstdnJP",
   "domain": "mstdn.jp",
   "review": "fediverse instance"
  },
  "101010.pl": {
-  "name": "101010.pl",
+  "name": "101010pl",
   "domain": "101010.pl",
   "review": "fediverse instance"
  },
  "defcon.social": {
-  "name": "Defcon.social",
+  "name": "DefconSocial",
   "domain": "defcon.social",
   "review": "fediverse instance"
  },
  "meow.social": {
-  "name": "Meow.social",
+  "name": "MeowSocial",
   "domain": "meow.social",
   "review": "fediverse instance"
  },
  "vkl.world": {
-  "name": "Vkl.world",
+  "name": "VklWorld",
   "domain": "vkl.world",
   "review": "fediverse instance"
  },
@@ -174,7 +174,7 @@
   "domain": "universeodon.com"
  },
  "ioc.exchange": {
-  "name": "Ioc.exchange",
+  "name": "IocExchange",
   "domain": "ioc.exchange",
   "review": "fediverse instance"
  },
@@ -184,12 +184,12 @@
   "review": "fediverse instance"
  },
  "scholar.social": {
-  "name": "Scholar.social",
+  "name": "ScholarSocial",
   "domain": "scholar.social",
   "review": "fediverse instance"
  },
  "tilde.zone": {
-  "name": "Tilde.zone",
+  "name": "TildeZone",
   "domain": "tilde.zone",
   "review": "fediverse instance"
  },
@@ -199,7 +199,7 @@
   "review": "fediverse instance"
  },
  "tooting.ch": {
-  "name": "Tooting.ch",
+  "name": "Tooting",
   "domain": "tooting.ch",
   "review": "fediverse instance"
  },
@@ -213,7 +213,7 @@
   "review": "fediverse instance"
  },
  "graphics.social": {
-  "name": "Graphics.social",
+  "name": "GraphicsSocial",
   "domain": "graphics.social",
   "review": "fediverse instance"
  },
@@ -222,26 +222,26 @@
   "domain": "poweredbygay.social"
  },
  "hcommons.social": {
-  "name": "Humanities Commons",
+  "name": "HumanitiesCommons",
   "domain": "hcommons.social"
  },
  "hometech.social": {
-  "name": "Hometech.social",
+  "name": "HometechSocial",
   "domain": "hometech.social",
   "review": "fediverse instance"
  },
  "masto.nyc": {
-  "name": "Masto.nyc",
+  "name": "MastoNYC",
   "domain": "masto.nyc",
   "review": "fediverse instance"
  },
  "masto.ai": {
-  "name": "Masto.ai",
+  "name": "MastoAI",
   "domain": "masto.ai",
   "review": "fediverse instance"
  },
  "rigcz.club": {
-  "name": "Rigcz.club",
+  "name": "RigczClub",
   "domain": "rigcz.club",
   "review": "fediverse instance"
  },
@@ -256,27 +256,27 @@
   "review": "name guessed"
  },
  "social.bund.de": {
-  "name": "Bund Social",
+  "name": "BundSocial",
   "domain": "social.bund.de",
   "review": "German government Mastodon, name guessed"
  },
  "sh.itjust.works": {
-  "name": "Itjust.works",
+  "name": "Itjustworks",
   "domain": "sh.itjust.works",
   "review": "Lemmy instance"
  },
  "lemmy.dbzer0.com": {
-  "name": "Lemmy.dbzer0",
+  "name": "Dbzer0",
   "domain": "lemmy.dbzer0.com",
   "review": "Lemmy instance"
  },
  "lemmy.blahaj.zone": {
-  "name": "Blahaj Zone",
+  "name": "BlahajZone",
   "domain": "lemmy.blahaj.zone",
   "review": "Lemmy instance"
  },
  "programming.dev": {
-  "name": "Programming.dev",
+  "name": "ProgrammingDev",
   "domain": "programming.dev",
   "review": "Lemmy instance"
  },
@@ -294,11 +294,11 @@
   "domain": "gitea.com"
  },
  "truthsocial.com": {
-  "name": "Truth Social",
+  "name": "TruthSocial",
   "domain": "truthsocial.com"
  },
  "cash.app": {
-  "name": "Cash App",
+  "name": "CashApp",
   "domain": "cash.app"
  },
  "reddit.com": {
@@ -322,7 +322,7 @@
   "domain": "framagit.org"
  },
  "mastodonapp.uk": {
-  "name": "Mastodon App UK",
+  "name": "MastodonUK",
   "domain": "mastodonapp.uk"
  },
  "tumblr.com": {
@@ -370,7 +370,7 @@
   "domain": "campsite.bio"
  },
  "metal-archives.com": {
-  "name": "Metal Archives",
+  "name": "MetalArchives",
   "domain": "metal-archives.com"
  },
  "planoly.store": {
@@ -382,7 +382,7 @@
   "domain": "tenor.com"
  },
  "producthunt.com": {
-  "name": "Product Hunt",
+  "name": "ProductHunt",
   "domain": "producthunt.com"
  },
  "kongregate.com": {
@@ -398,7 +398,7 @@
   "domain": "limetorrents.fun"
  },
  "stats.cc": {
-  "name": "Stats.cc",
+  "name": "Siege",
   "domain": "stats.cc"
  },
  "codolio.com": {
@@ -466,7 +466,7 @@
   "domain": "mydramalist.com"
  },
  "nitrotype.com": {
-  "name": "Nitro Type",
+  "name": "NitroType",
   "domain": "nitrotype.com"
  },
  "taplink.cc": {
@@ -482,11 +482,11 @@
   "domain": "topmate.io"
  },
  "globalcomix.com": {
-  "name": "Global Comix",
+  "name": "GlobalComix",
   "domain": "globalcomix.com"
  },
  "thenounproject.com": {
-  "name": "Noun Project",
+  "name": "NounProject",
   "domain": "thenounproject.com"
  },
  "fanbox.cc": {
@@ -518,7 +518,7 @@
   "domain": "curseforge.com"
  },
  "msha.ke": {
-  "name": "Msha.ke",
+  "name": "Milkshake",
   "domain": "msha.ke",
   "review": "domain hack"
  },
@@ -531,7 +531,7 @@
   "domain": "chub.ai"
  },
  "linkin.bio": {
-  "name": "Linkin.bio",
+  "name": "Linkin",
   "domain": "linkin.bio"
  },
  "misskey.io": {
@@ -547,7 +547,7 @@
   "domain": "superprofile.bio"
  },
  "tipeestream.com": {
-  "name": "Tipeee Stream",
+  "name": "TipeeeStream",
   "domain": "tipeestream.com"
  },
  "etoro.com": {
@@ -584,11 +584,11 @@
   "review": "subdomain is its own brand (domain is MIT)"
  },
  "huggingface.co": {
-  "name": "Hugging Face",
+  "name": "HuggingFace",
   "domain": "huggingface.co"
  },
  "crates.io": {
-  "name": "Crates.io",
+  "name": "Crates",
   "domain": "crates.io"
  },
  "lobste.rs": {
@@ -653,7 +653,7 @@
   "domain": "mql5.com"
  },
  "opencollective.com": {
-  "name": "Open Collective",
+  "name": "OpenCollective",
   "domain": "opencollective.com"
  },
  "revolut.me": {
@@ -685,19 +685,19 @@
   "domain": "freesound.org"
  },
  "legacy.reverbnation.com": {
-  "name": "ReverbNation (legacy)",
+  "name": "ReverbNation",
   "domain": "legacy.reverbnation.com"
  },
  "pokemonshowdown.com": {
-  "name": "Pokémon Showdown",
+  "name": "PokemonShowdown",
   "domain": "pokemonshowdown.com"
  },
  "robertsspaceindustries.com": {
-  "name": "Roberts Space Industries",
+  "name": "RobertsSpaceIndustries",
   "domain": "robertsspaceindustries.com"
  },
  "steamcommunity.com": {
-  "name": "Steam Community",
+  "name": "Steam",
   "domain": "steamcommunity.com"
  },
  "gumroad.com": {
@@ -733,7 +733,7 @@
   "domain": "ask.bimpos.com"
  },
  "bio.link": {
-  "name": "Bio.link",
+  "name": "BioLink",
   "domain": "bio.link"
  },
  "tradingview.com": {
@@ -741,7 +741,7 @@
   "domain": "tradingview.com"
  },
  "buymeacoffee.com": {
-  "name": "Buy Me a Coffee",
+  "name": "Buymeacoffee",
   "domain": "buymeacoffee.com"
  },
  "venmo.com": {
@@ -761,7 +761,7 @@
   "domain": "carrd.co"
  },
  "castingcall.club": {
-  "name": "Casting Call Club",
+  "name": "CastingCallClub",
   "domain": "castingcall.club"
  },
  "chatango.com": {
@@ -801,7 +801,7 @@
   "domain": "donatik.ua"
  },
  "dot.cards": {
-  "name": "Dot.cards",
+  "name": "DotCards",
   "domain": "dot.cards"
  },
  "ebay.com": {
@@ -813,7 +813,7 @@
   "domain": "my.flightradar24.com"
  },
  "flow.page": {
-  "name": "Flow.page",
+  "name": "FlowPage",
   "domain": "flow.page"
  },
  "gamerdvr.com": {
@@ -846,7 +846,7 @@
   "review": "domain hack"
  },
  "icq.icqchat.co": {
-  "name": "ICQ Chat",
+  "name": "ICQChat",
   "domain": "icq.icqchat.co",
   "review": "name guessed"
  },
@@ -895,7 +895,7 @@
   "domain": "disqus.com"
  },
  "donate.stream": {
-  "name": "Donate.stream",
+  "name": "DonateStream",
   "domain": "donate.stream",
   "review": "name guessed"
  },
@@ -924,7 +924,7 @@
   "domain": "gab.com"
  },
  "gdbrowser.com": {
-  "name": "GD Browser",
+  "name": "GDBrowser",
   "domain": "gdbrowser.com"
  },
  "gettr.com": {
@@ -936,35 +936,35 @@
   "domain": "habbo.com"
  },
  "habbo.com.br": {
-  "name": "Habbo (BR)",
+  "name": "HabboBR",
   "domain": "habbo.com.br"
  },
  "habbo.com.tr": {
-  "name": "Habbo (TR)",
+  "name": "HabboTR",
   "domain": "habbo.com.tr"
  },
  "habbo.de": {
-  "name": "Habbo (DE)",
+  "name": "HabboDE",
   "domain": "habbo.de"
  },
  "habbo.es": {
-  "name": "Habbo (ES)",
+  "name": "HabboES",
   "domain": "habbo.es"
  },
  "habbo.fi": {
-  "name": "Habbo (FI)",
+  "name": "HabboFI",
   "domain": "habbo.fi"
  },
  "habbo.fr": {
-  "name": "Habbo (FR)",
+  "name": "HabboFR",
   "domain": "habbo.fr"
  },
  "habbo.it": {
-  "name": "Habbo (IT)",
+  "name": "HabboIT",
   "domain": "habbo.it"
  },
  "habbo.nl": {
-  "name": "Habbo (NL)",
+  "name": "HabboNL",
   "domain": "habbo.nl"
  },
  "hackadvisor.io": {
@@ -976,7 +976,7 @@
   "domain": "imgur.com"
  },
  "inaturalist.nz": {
-  "name": "iNaturalist (NZ)",
+  "name": "iNaturalist",
   "domain": "inaturalist.nz"
  },
  "intigriti.com": {
@@ -1000,7 +1000,7 @@
   "domain": "nightbot.tv"
  },
  "patriots.win": {
-  "name": "Patriots.win",
+  "name": "PatriotsWin",
   "domain": "patriots.win",
   "review": "name guessed"
  },
@@ -1062,7 +1062,7 @@
   "domain": "filmweb.pl"
  },
  "social.kernel.org": {
-  "name": "Kernel Social",
+  "name": "KernelSocial",
   "domain": "social.kernel.org",
   "review": "name guessed"
  },
@@ -1111,7 +1111,7 @@
   "domain": "wakelet.com"
  },
  "val.town": {
-  "name": "Val Town",
+  "name": "ValTown",
   "domain": "val.town"
  },
  "wallhaven.cc": {
@@ -1132,7 +1132,7 @@
   "domain": "vrchat.com"
  },
  "cockroachlabs.com": {
-  "name": "Cockroach Labs",
+  "name": "CockroachLabs",
   "domain": "cockroachlabs.com"
  },
  "atlassian.com": {
@@ -1173,7 +1173,7 @@
   "domain": "shopify.dev"
  },
  "trading212.com": {
-  "name": "Trading 212",
+  "name": "Trading212",
   "domain": "trading212.com"
  },
  "kde.org": {
@@ -1181,11 +1181,11 @@
   "domain": "kde.org"
  },
  "rubyonrails.org": {
-  "name": "Ruby on Rails",
+  "name": "Rubyonrails",
   "domain": "rubyonrails.org"
  },
  "fool.com": {
-  "name": "The Motley Fool",
+  "name": "Themotleyfool",
   "domain": "fool.com",
   "review": "name guessed"
  },
@@ -1194,7 +1194,7 @@
   "domain": "flightaware.com"
  },
  "supermarket.chef.io": {
-  "name": "Chef Supermarket",
+  "name": "Chefsupermarket",
   "domain": "supermarket.chef.io"
  },
  "www.camsoda.com": {
@@ -1218,11 +1218,11 @@
   "domain": "cosmos.so"
  },
  "gamejolt.com": {
-  "name": "Game Jolt",
+  "name": "GameJolt",
   "domain": "gamejolt.com"
  },
  "b.hatena.ne.jp": {
-  "name": "Hatena Bookmark",
+  "name": "HatenaBookmark",
   "domain": "b.hatena.ne.jp"
  },
  "wordpress.com": {
@@ -1254,7 +1254,7 @@
   "domain": "neocities.org"
  },
  "are.na": {
-  "name": "Are.na",
+  "name": "AreNA",
   "domain": "are.na",
   "review": "brand includes the dot"
  },
@@ -1315,7 +1315,7 @@
   "domain": "flipboard.com"
  },
  "news.ycombinator.com": {
-  "name": "Hacker News",
+  "name": "HackerNews",
   "domain": "news.ycombinator.com",
   "review": "subdomain is its own brand"
  },
@@ -1324,7 +1324,7 @@
   "domain": "credly.com"
  },
  "hatenablog.com": {
-  "name": "Hatena Blog",
+  "name": "HatenaBlog",
   "domain": "hatenablog.com"
  },
  "medium.com": {
@@ -1348,7 +1348,7 @@
   "domain": "sharechat.com"
  },
  "hellopoetry.com": {
-  "name": "Hello Poetry",
+  "name": "HelloPoetry",
   "domain": "hellopoetry.com"
  },
  "vero.co": {
@@ -1373,7 +1373,7 @@
   "domain": "teepublic.com"
  },
  "creativemarket.com": {
-  "name": "Creative Market",
+  "name": "CreativeMarket",
   "domain": "creativemarket.com"
  },
  "podchaser.com": {
@@ -1389,26 +1389,26 @@
   "domain": "clapperapp.com"
  },
  "ultimate-guitar.com": {
-  "name": "Ultimate Guitar",
+  "name": "UltimateGuitar",
   "domain": "ultimate-guitar.com"
  },
  "infosec.exchange": {
-  "name": "Infosec.exchange",
+  "name": "InfosecExchange",
   "domain": "infosec.exchange",
   "review": "fediverse instance"
  },
  "techhub.social": {
-  "name": "TechHub.social",
+  "name": "TechHub",
   "domain": "techhub.social",
   "review": "fediverse instance"
  },
  "mas.to": {
-  "name": "Mas.to",
+  "name": "MasTo",
   "domain": "mas.to",
   "review": "domain hack: Masto? Mas.to?"
  },
  "c.im": {
-  "name": "C.im",
+  "name": "CIM",
   "domain": "c.im",
   "review": "domain hack, very short"
  },
@@ -1417,7 +1417,7 @@
   "domain": "pawoo.net"
  },
  "chaos.social": {
-  "name": "Chaos.social",
+  "name": "ChaosSocial",
   "domain": "chaos.social",
   "review": "fediverse instance"
  },
@@ -1434,7 +1434,7 @@
   "domain": "listenbrainz.org"
  },
  "bearblog.dev": {
-  "name": "Bear Blog",
+  "name": "BearBlog",
   "domain": "bearblog.dev"
  },
  "beatsaver.com": {
@@ -1450,12 +1450,12 @@
   "domain": "mozilla.org"
  },
  "lemmy.ml": {
-  "name": "Lemmy.ml",
+  "name": "LemmyML",
   "domain": "lemmy.ml",
   "review": "Lemmy instance"
  },
  "gitlab.torproject.org": {
-  "name": "Tor Project GitLab",
+  "name": "TorProject",
   "domain": "gitlab.torproject.org",
   "review": "GitLab instance naming"
  },
@@ -1464,7 +1464,7 @@
   "domain": "fosstodon.org"
  },
  "hex.pm": {
-  "name": "Hex.pm",
+  "name": "HexPM",
   "domain": "hex.pm"
  },
  "bulbapedia.bulbagarden.net": {
@@ -1472,7 +1472,7 @@
   "domain": "bulbapedia.bulbagarden.net"
  },
  "openlibrary.org": {
-  "name": "Open Library",
+  "name": "OpenLibrary",
   "domain": "openlibrary.org"
  },
  "commaful.com": {
@@ -1488,7 +1488,7 @@
   "domain": "bubble.io"
  },
  "meta.discourse.org": {
-  "name": "Discourse Meta",
+  "name": "DiscourseMeta",
   "domain": "meta.discourse.org"
  },
  "pytorch.org": {
@@ -1520,7 +1520,7 @@
   "domain": "nixos.org"
  },
  "godotengine.org": {
-  "name": "Godot Engine",
+  "name": "GodotEngine",
   "domain": "godotengine.org"
  },
  "blender.org": {
@@ -1532,7 +1532,7 @@
   "domain": "kubernetes.io"
  },
  "julialang.org": {
-  "name": "Julia",
+  "name": "JuliaLang",
   "domain": "julialang.org"
  },
  "auth0.com": {
@@ -1540,7 +1540,7 @@
   "domain": "auth0.com"
  },
  "letsencrypt.org": {
-  "name": "Let's Encrypt",
+  "name": "LetsEncrypt",
   "domain": "letsencrypt.org"
  },
  "endeavouros.com": {
@@ -1548,7 +1548,7 @@
   "domain": "endeavouros.com"
  },
  "fedoraproject.org": {
-  "name": "Fedora Project",
+  "name": "FedoraProject",
   "domain": "fedoraproject.org"
  },
  "ubuntu.com": {
@@ -1560,7 +1560,7 @@
   "domain": "streamlit.io"
  },
  "learn.microsoft.com": {
-  "name": "Microsoft Learn",
+  "name": "MicrosoftLearn",
   "domain": "learn.microsoft.com",
   "review": "subdomain is its own product"
  },
@@ -1585,7 +1585,7 @@
   "domain": "mixlr.com"
  },
  "pollev.com": {
-  "name": "Poll Everywhere",
+  "name": "Pollev",
   "domain": "pollev.com"
  },
  "fotka.com": {
@@ -1629,11 +1629,11 @@
   "domain": "gofundme.com"
  },
  "daily.dev": {
-  "name": "daily.dev",
+  "name": "dailyDev",
   "domain": "daily.dev"
  },
  "dailykos.com": {
-  "name": "Daily Kos",
+  "name": "DailyKos",
   "domain": "dailykos.com"
  },
  "liberapay.com": {
@@ -1649,12 +1649,12 @@
   "domain": "codesandbox.io"
  },
  "forum.cfx.re": {
-  "name": "Cfx.re",
+  "name": "CfxRE",
   "domain": "forum.cfx.re",
   "review": "FiveM forum, name guessed"
  },
  "ch.tetr.io": {
-  "name": "TETR.IO",
+  "name": "TETR",
   "domain": "ch.tetr.io"
  },
  "nationstates.net": {
@@ -1682,11 +1682,11 @@
   "domain": "kwork.ru"
  },
  "sports-tracker.com": {
-  "name": "Sports Tracker",
+  "name": "SportsTracker",
   "domain": "sports-tracker.com"
  },
  "warframe.market": {
-  "name": "Warframe Market",
+  "name": "WarframeMarket",
   "domain": "warframe.market"
  },
  "sooplive.co.kr": {
@@ -1726,11 +1726,11 @@
   "domain": "aryion.com"
  },
  "giantbomb.com": {
-  "name": "Giant Bomb",
+  "name": "GiantBomb",
   "domain": "giantbomb.com"
  },
  "direct.me": {
-  "name": "Direct.me",
+  "name": "DirectMe",
   "domain": "direct.me"
  },
  "backstage.com": {
@@ -1758,7 +1758,7 @@
   "domain": "solo.to"
  },
  "ko-fi.com": {
-  "name": "Ko-fi",
+  "name": "Kofi",
   "domain": "ko-fi.com"
  },
  "fiverr.com": {
@@ -1766,7 +1766,7 @@
   "domain": "fiverr.com"
  },
  "bio.site": {
-  "name": "Bio.site",
+  "name": "BioSite",
   "domain": "bio.site"
  },
  "typeracer.com": {
@@ -1799,7 +1799,7 @@
   "domain": "streamelements.com"
  },
  "speedrun.com": {
-  "name": "Speedrun.com",
+  "name": "Speedrun",
   "domain": "speedrun.com"
  },
  "sleeper.app": {
@@ -1815,7 +1815,7 @@
   "domain": "podbean.com"
  },
  "ameblo.jp": {
-  "name": "Ameba Blog",
+  "name": "AmebaBlog",
   "domain": "ameblo.jp"
  },
  "freelancehunt.com": {
@@ -1839,7 +1839,7 @@
   "domain": "cssbattle.dev"
  },
  "link.me": {
-  "name": "Link.me",
+  "name": "LinkMe",
   "domain": "link.me"
  },
  "hackernoon.com": {
@@ -1847,7 +1847,7 @@
   "domain": "hackernoon.com"
  },
  "bible.com": {
-  "name": "Bible.com",
+  "name": "Bible",
   "domain": "bible.com"
  },
  "platzi.com": {
@@ -1871,7 +1871,7 @@
   "domain": "calendly.com"
  },
  "stats.fm": {
-  "name": "Stats.fm",
+  "name": "StatsFM",
   "domain": "stats.fm"
  },
  "whatnot.com": {
@@ -1903,7 +1903,7 @@
   "domain": "linktr.ee"
  },
  "freelance.ru": {
-  "name": "Freelance.ru",
+  "name": "FreelanceRu",
   "domain": "freelance.ru",
   "review": "name guessed"
  },
@@ -1948,7 +1948,7 @@
   "domain": "artstation.com"
  },
  "chess.com": {
-  "name": "Chess.com",
+  "name": "Chess",
   "domain": "chess.com"
  },
  "codecademy.com": {
@@ -1964,7 +1964,7 @@
   "domain": "fishbrain.com"
  },
  "my.mail.ru": {
-  "name": "Mail.ru (My World)",
+  "name": "Mail.ru",
   "domain": "my.mail.ru",
   "review": "product name guessed"
  },
@@ -2006,7 +2006,7 @@
   "domain": "v2ex.com"
  },
  "forum.sublimetext.com": {
-  "name": "Sublime Text",
+  "name": "SublimeText",
   "domain": "forum.sublimetext.com"
  },
  "codewars.com": {
@@ -2018,7 +2018,7 @@
   "domain": "modrinth.com"
  },
  "lemmy.world": {
-  "name": "Lemmy.world",
+  "name": "LemmyWorld",
   "domain": "lemmy.world",
   "review": "Lemmy instance"
  },
@@ -2051,7 +2051,7 @@
   "domain": "aparat.com"
  },
  "mastodon.social": {
-  "name": "Mastodon",
+  "name": "MastodonSocial",
   "domain": "mastodon.social"
  },
  "webtoons.com": {
@@ -2075,7 +2075,7 @@
   "domain": "musicboard.app"
  },
  "justpaste.it": {
-  "name": "JustPaste.it",
+  "name": "JustPasteIt",
   "domain": "justpaste.it",
   "review": "brand includes the dot"
  },
@@ -2112,7 +2112,7 @@
   "domain": "bandcamp.com"
  },
  "blenderartists.org": {
-  "name": "Blender Artists",
+  "name": "BlenderArtists",
   "domain": "blenderartists.org"
  },
  "cgtrader.com": {
@@ -2124,7 +2124,7 @@
   "domain": "codementor.io"
  },
  "community.grafana.com": {
-  "name": "Grafana Community",
+  "name": "Grafana",
   "domain": "community.grafana.com"
  },
  "community.hetzner.com": {
@@ -2132,7 +2132,7 @@
   "domain": "community.hetzner.com"
  },
  "community.jenkins.io": {
-  "name": "Jenkins Community",
+  "name": "JenkinsCommunity",
   "domain": "community.jenkins.io"
  },
  "discuss.istio.io": {
@@ -2140,11 +2140,11 @@
   "domain": "discuss.istio.io"
  },
  "discuss.rubyonrails.org": {
-  "name": "Ruby on Rails Forum",
+  "name": "RubyonrailsForum",
   "domain": "discuss.rubyonrails.org"
  },
  "discuss.scientific-python.org": {
-  "name": "Scientific Python",
+  "name": "ScientificPython",
   "domain": "discuss.scientific-python.org"
  },
  "forum.processing.org": {
@@ -2152,22 +2152,22 @@
   "domain": "forum.processing.org"
  },
  "genius.com/artists": {
-  "name": "Genius (Artists)",
+  "name": "Genius",
   "domain": "genius.com",
   "review": "key has a path"
  },
  "gitlab.freedesktop.org": {
-  "name": "freedesktop.org GitLab",
+  "name": "Freedesktop",
   "domain": "gitlab.freedesktop.org",
   "review": "GitLab instance naming"
  },
  "gitlab.gnome.org": {
-  "name": "GNOME GitLab",
+  "name": "GNOME",
   "domain": "gitlab.gnome.org",
   "review": "GitLab instance naming"
  },
  "gloria.tv": {
-  "name": "Gloria.tv",
+  "name": "GloriaTV",
   "domain": "gloria.tv"
  },
  "goodreads.com": {
@@ -2175,7 +2175,7 @@
   "domain": "goodreads.com"
  },
  "invent.kde.org": {
-  "name": "KDE Invent",
+  "name": "KDEInvent",
   "domain": "invent.kde.org",
   "review": "GitLab instance naming"
  },
@@ -2184,24 +2184,24 @@
   "domain": "listal.com"
  },
  "mastodon.world": {
-  "name": "Mastodon.world",
+  "name": "MastodonWorld",
   "domain": "mastodon.world",
   "review": "fediverse instance"
  },
  "nexusmods.com": {
-  "name": "Nexus Mods",
+  "name": "NexusMods",
   "domain": "nexusmods.com"
  },
  "npmjs.com": {
-  "name": "npm",
+  "name": "Npm",
   "domain": "npmjs.com"
  },
  "planetminecraft.com": {
-  "name": "Planet Minecraft",
+  "name": "PlanetMinecraft",
   "domain": "planetminecraft.com"
  },
  "projecthub.arduino.cc": {
-  "name": "Arduino Project Hub",
+  "name": "ArduinoProjectHub",
   "domain": "projecthub.arduino.cc"
  },
  "quora.com": {
@@ -2209,7 +2209,7 @@
   "domain": "quora.com"
  },
  "salsa.debian.org": {
-  "name": "Debian Salsa",
+  "name": "DebianSalsa",
   "domain": "salsa.debian.org",
   "review": "GitLab instance naming"
  },
@@ -2234,7 +2234,7 @@
   "domain": "twpro.jp"
  },
  "wiki.openstreetmap.org": {
-  "name": "OpenStreetMap Wiki",
+  "name": "OpenStreetMapWiki",
   "domain": "wiki.openstreetmap.org",
   "review": "same brand as openstreetmap.org"
  }
