@@ -344,6 +344,13 @@ async def check_site(session, sem, site: str, scheme: dict, username: str, debug
     base = {"site": site, "url": url, "profile_url": profile_url}
     uname = username.lower()
 
+    # {username}.site.com only works when the name is one valid DNS label. A name like "a.b" would build
+    # a.b.site.com, which the wildcard cert (*.site.com) does not cover -> SSL errors that mean nothing.
+    if re.match(r"^https?://\{username\}\.", scheme["url_template"]) and \
+            not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", uname):
+        return {**base, "status": "not_found",
+                "reason": "skipped: username is not a valid subdomain (dots/underscores) for this site"}
+
     # Accept header: JSON-first for APIs. If a page answers 200 but our must_contain text is missing, the site probably
     # served a different variant for that header, so we retry once with a browser-style Accept.
     # A scheme can pin its own with  "accept": "..."  (then there is no retry).
