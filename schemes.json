@@ -14,6 +14,33 @@
     "display_name": {"type": "regex", "pattern": "\"@type\"\\s*:\\s*\"Person\"\\s*,\\s*\"name\"\\s*:\\s*\"([^\"]*)\""}
     }
   },
+  "ok.ru": {
+  "url_template": "https://ok.ru/{username}",
+  "profile_url_template": "https://ok.ru/{username}",
+  "check_type": "status_code",
+  "must_contain": "\"@type\":\"ListItem\",\"position\":3",
+  "verify_field": "username",
+  "fields": {
+    "username": {"type": "regex", "pattern": "\"@id\"\\s*:\\s*\"https://ok\\.ru/(?:profile/|group/)?([^\"/]+)\"\\s*\\}\\s*,\\s*\"@type\"\\s*:\\s*\"ListItem\"\\s*,\\s*\"position\"\\s*:\\s*3"},
+    "display_name": {"type": "regex", "pattern": "property=\"og:title\"\\s+content=\"((?:(?! \\| )[^\"])*)"},
+    "type": {"type": "regex", "pattern": "property=\"og:type\"\\s+content=\"([^\"]*)\""},
+    "id": {"type": "regex", "pattern": "rel=\"canonical\"\\s+href=\"https://ok\\.ru/(?:profile|group)/(\\d+)\""},
+    "profile_url": {"type": "regex", "pattern": "rel=\"canonical\"\\s+href=\"(https://ok\\.ru/(?:profile|group)/\\d+)\""},
+    "description": {"type": "regex", "pattern": "property=\"og:description\"\\s+content=\"([^\"]*)\"", "strip_html": true},
+    "avatar": {"type": "regex", "pattern": "property=\"og:image\"\\s+content=\"([^\"]*)\""},
+    "city": {"type": "regex", "pattern": "<anonym-user-head\\s+data-props=\"\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*\\})*?\"city\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
+    "bio": {"type": "regex", "pattern": "<anonym-user-head\\s+data-props=\"\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*\\})*?\"bio\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")", "strip_html": true},
+    "birthday": {"type": "regex", "pattern": "<anonym-user-head\\s+data-props=\"\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*\\})*?\"birthday\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
+    "last_online": {"type": "regex", "pattern": "<anonym-user-head\\s+data-props=\"\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*\\})*?\"lastOnline\"\\s*:\\s*(?:null|\"((?:[^\"\\\\]|\\\\.)*)\")"},
+    "is_male": {"type": "regex", "pattern": "<anonym-user-head\\s+data-props=\"\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*\\})*?\"isMan\"\\s*:\\s*(?:null|(true|false))"},
+    "is_online": {"type": "regex", "pattern": "<anonym-user-head\\s+data-props=\"\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*\\})*?\"isOnline\"\\s*:\\s*(?:null|(true|false))"},
+    "is_vip": {"type": "regex", "pattern": "<anonym-user-head\\s+data-props=\"\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*\\})*?\"isVip\"\\s*:\\s*(?:null|(true|false))"},
+    "is_star": {"type": "regex", "pattern": "<anonym-user-head\\s+data-props=\"\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*\\})*?\"isStar\"\\s*:\\s*(?:null|(true|false))"},
+    "is_hidden": {"type": "regex", "pattern": "<anonym-user-head\\s+data-props=\"\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*\\})*?\"isUserHidden\"\\s*:\\s*(?:null|(true|false))"},
+    "is_expert": {"type": "regex", "pattern": "<anonym-user-head\\s+data-props=\"\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*\\})*?\"isExpert\"\\s*:\\s*(?:null|(true|false))"},
+    "avatar_private": {"type": "regex", "pattern": "<anonym-user-head\\s+data-props=\"\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\"|\\{(?:[^{}\"]|\"(?:[^\"\\\\]|\\\\.)*\")*\\})*\\})*?\"isAvatarPrivate\"\\s*:\\s*(?:null|(true|false))"}
+  }
+},
   "discourse": {
   "hosts": [
   "discuss.huggingface.co",
