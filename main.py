@@ -28,6 +28,7 @@ app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_methods=
 BASE_DIR = Path(__file__).parent
 SCHEMES_FILE = BASE_DIR / "schemes.json"   # your big file (optional)
 SCHEMES_DIR = BASE_DIR / "schemes"         # drop one .json per site in here
+SITES_FILE = BASE_DIR / "sites.json"       # display name + logo domain per site (optional), shown on every result card
 # Speed knobs. Change them in Render -> Environment (no code edit needed):
 #   CONCURRENCY = how many sites are requested at the same time (default 20; try 250 on a paid instance)
 #   TIMEOUT     = max seconds to wait per site (default 12; try 5-6 to cut off slow sites sooner)
@@ -76,6 +77,27 @@ def _parse_fragment(text: str) -> dict:
 
 
 _SCHEME_CACHE: dict = {"sig": None, "value": None}
+
+
+def load_site_info() -> dict:
+    try:
+        return json.loads(SITES_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+SITE_INFO = load_site_info()
+
+
+def site_card_info(site: str) -> dict:
+    """name / domain / logo for a result card. Falls back to a guess when the site is not in sites.json."""
+    info = SITE_INFO.get(site) or {}
+    host = site.split("/")[0]
+    domain = info.get("domain") or host
+    guess = host.split(".")[-2].capitalize() if "." in host else host
+    logo = info.get("logo") or ("https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL"
+                                f"&url=https://{domain}&size=64")
+    return {"name": info.get("name") or guess, "domain": domain, "logo": logo}
 
 
 def load_schemes() -> tuple[dict, list[str]]:
@@ -341,7 +363,7 @@ async def _fetch(session, sem, url: str, scheme: dict, accept: str):
 async def check_site(session, sem, site: str, scheme: dict, username: str, debug: bool = False) -> dict:
     url = build_url(scheme["url_template"], username)
     profile_url = build_url(scheme["profile_url_template"], username) if scheme.get("profile_url_template") else url
-    base = {"site": site, "url": url, "profile_url": profile_url}
+    base = {"site": site, **site_card_info(site), "url": url, "profile_url": profile_url}
     uname = username.lower()
 
     # {username}.site.com only works when the name is one valid DNS label. A name like "a.b" would build
@@ -482,7 +504,7 @@ async def scan(request: Request, username: str = Query(..., min_length=1, max_le
                             res = fut.result()
                         except Exception as e:
                             site = names.get(fut, "?")
-                            res = {"site": site, "url": "", "profile_url": "", "status": "error",
+                            res = {"site": site, **site_card_info(site), "url": "", "profile_url": "", "status": "error",
                                    "reason": f"{type(e).__name__}: {str(e)[:120]}"}
                         if res.get("ms") is not None:
                             timings.append((res["ms"], res["site"]))
