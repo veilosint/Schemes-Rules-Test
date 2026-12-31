@@ -1,23 +1,23 @@
 // src/lib/socialLinks.ts
-// Turns the raw social field values into safe profile links. Only these 12 platforms are supported.
+// Turns the raw social field values into safe profile links. Supports 12 platforms plus "website" (any personal site).
 // Values are untrusted: a handle must match the platform's allowed characters, and a full URL is only
 // accepted when its host really belongs to that platform. Anything else is ignored.
 
 export type Platform =
   | "twitter" | "instagram" | "facebook" | "youtube" | "github" | "linkedin"
-  | "tiktok" | "discord" | "twitch" | "telegram" | "pinterest" | "tumblr";
+  | "tiktok" | "discord" | "twitch" | "telegram" | "pinterest" | "tumblr" | "website";
 
 /** Display order. The card shows the first 4 platforms (in this order) that have a usable link. */
 export const PLATFORM_ORDER: Platform[] = [
   "twitter", "instagram", "facebook", "youtube", "github", "linkedin",
-  "tiktok", "discord", "twitch", "telegram", "pinterest", "tumblr",
+  "tiktok", "discord", "twitch", "telegram", "pinterest", "tumblr", "website",
 ];
 export const MAX_SOCIAL_ICONS = 4;
 
 export const PLATFORM_LABEL: Record<Platform, string> = {
   twitter: "X / Twitter", instagram: "Instagram", facebook: "Facebook", youtube: "YouTube",
   github: "GitHub", linkedin: "LinkedIn", tiktok: "TikTok", discord: "Discord",
-  twitch: "Twitch", telegram: "Telegram", pinterest: "Pinterest", tumblr: "Tumblr",
+  twitch: "Twitch", telegram: "Telegram", pinterest: "Pinterest", tumblr: "Tumblr", website: "Website",
 };
 
 const HOSTS: Record<Platform, string[]> = {
@@ -25,6 +25,7 @@ const HOSTS: Record<Platform, string[]> = {
   youtube: ["youtube.com", "youtu.be"], github: ["github.com"], linkedin: ["linkedin.com"],
   tiktok: ["tiktok.com"], discord: ["discord.com", "discord.gg"], twitch: ["twitch.tv"],
   telegram: ["t.me", "telegram.me"], pinterest: ["pinterest.com"], tumblr: ["tumblr.com"],
+  website: [],   // any host is allowed (checked separately)
 };
 
 // Allowed handle shapes (without a leading @)
@@ -41,6 +42,7 @@ const HANDLE: Record<Platform, RegExp> = {
   telegram: /^[A-Za-z0-9_]{4,32}$/,
   pinterest: /^[A-Za-z0-9_]{3,30}$/,
   tumblr: /^[A-Za-z0-9-]{1,32}$/,
+  website: /^$/,   // a website is never a handle
 };
 
 const TEMPLATE: Record<Platform, (h: string) => string> = {
@@ -56,6 +58,7 @@ const TEMPLATE: Record<Platform, (h: string) => string> = {
   telegram: h => `https://t.me/${h}`,
   pinterest: h => `https://www.pinterest.com/${h}`,
   tumblr: h => `https://www.tumblr.com/${h}`,
+  website: h => h,
 };
 
 export type SocialLink = {
@@ -63,6 +66,7 @@ export type SocialLink = {
   label: string;
   url: string | null;      // null = no profile URL can be built (e.g. a Discord username)
   copyText?: string;       // when url is null: the handle, so the icon can copy it on click
+  host?: string;           // website only: the site's hostname, for the tooltip
 };
 
 function hostMatches(host: string, platform: Platform): boolean {
@@ -76,6 +80,20 @@ export function buildSocialLink(platform: Platform, raw: unknown): SocialLink | 
   let v = String(raw).trim();
   if (!v || v.length > 300) return null;
   const label = PLATFORM_LABEL[platform];
+
+  // a website: an http(s) URL or a bare domain like "example.com/me". Any host is fine, but only real hostnames.
+  if (platform === "website") {
+    if (/\s/.test(v)) return null;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(v) && !/^https?:\/\//i.test(v)) return null;   // javascript:, data:, mailto: ...
+    try {
+      const u = new URL(/^https?:\/\//i.test(v) ? v : v.startsWith("//") ? "https:" + v : "https://" + v);
+      if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+      if (u.username || u.password) return null;
+      const host = u.hostname.toLowerCase().replace(/^www\./, "");
+      if (!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/.test(host)) return null;   // needs a real domain; no IPs, no localhost
+      return { platform, label, url: u.toString(), host };
+    } catch { return null; }
+  }
 
   // a full URL (also "www.x.com/..." or "x.com/..." without a scheme)
   const looksUrl = /^https?:\/\//i.test(v) || /^\/\//.test(v) || new RegExp(`^(www\\.)?(${HOSTS[platform].map(d => d.replace(/\./g, "\\.")).join("|")})/`, "i").test(v);
