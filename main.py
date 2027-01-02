@@ -38,6 +38,20 @@ MAX_BODY = int(os.getenv("MAX_BODY", "2000000"))           # bytes of each page 
 EXTRACT_CONCURRENCY = int(os.getenv("EXTRACT_CONCURRENCY", "2"))  # pages being parsed at the same time
 MAX_SCANS = int(os.getenv("MAX_SCANS", "1"))               # scans allowed at the same time (a 2nd one gets HTTP 429)
 TIMEOUT = float(os.getenv("TIMEOUT", "12"))
+# Residential proxy (optional). Set PROXY_URL in Render -> Environment, for example  http://USER:PASS@HOST:PORT
+# Only schemes that contain  "proxy": true  use it (residential proxies are billed per GB, so everything else goes direct).
+PROXY_URL = os.getenv("PROXY_URL", "").strip()
+
+
+def _redact(text: str) -> str:
+    """Never let the proxy address or password show up in a result, a log line or an error message."""
+    if not PROXY_URL:
+        return text
+    out = text.replace(PROXY_URL, "[proxy]")
+    m = re.match(r"^[a-z0-9+.-]+://([^:@/]+):([^@/]+)@", PROXY_URL, re.I)
+    if m:
+        out = out.replace(m.group(2), "***").replace(m.group(1), "***")
+    return out
 IMPERSONATE = "chrome"                     # curl_cffi TLS fingerprint
 API_ACCEPT = "application/json, text/html;q=0.9, */*;q=0.8"
 BROWSER_ACCEPT = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"
@@ -179,6 +193,8 @@ def validate_scheme(scheme) -> str | None:
         return "url_template has no '/' after the domain, looks truncated (site skipped)"
     if "timeout" in scheme and not isinstance(scheme["timeout"], (int, float)):
         return "timeout must be a number of seconds"
+    if "proxy" in scheme and not isinstance(scheme["proxy"], bool):
+        return "proxy must be true or false"
     ptpl = scheme.get("profile_url_template")
     if ptpl and "{username}" not in ptpl:
         return "profile_url_template has no {username} (site skipped)"
@@ -353,7 +369,8 @@ async def _fetch(session, sem, url: str, scheme: dict, accept: str):
     limit = scheme.get("timeout", TIMEOUT)
     async with sem:
         async def go():
-            r = await session.get(url, timeout=limit, allow_redirects=True, headers=headers, stream=True)
+            extra = {"proxy": PROXY_URL} if (scheme.get("proxy") and PROXY_URL) else {}
+            r = await session.get(url, timeout=limit, allow_redirects=True, headers=headers, stream=True, **extra)
             if not hasattr(r, "aiter_content"):  # (test doubles) already fully read
                 return r
             return _Capped(r, await _read_capped(r))
@@ -365,6 +382,11 @@ async def check_site(session, sem, site: str, scheme: dict, username: str, debug
     profile_url = build_url(scheme["profile_url_template"], username) if scheme.get("profile_url_template") else url
     base = {"site": site, **site_card_info(site), "url": url, "profile_url": profile_url}
     uname = username.lower()
+
+    if scheme.get("proxy"):
+        if not PROXY_URL:   # never silently go direct: the result would be a misleading "blocked"
+            return {**base, "status": "error", "reason": "this site needs a proxy: set PROXY_URL in Render -> Environment"}
+        base["via_proxy"] = True
 
     # {username}.site.com only works when the name is one valid DNS label. A name like "a.b" would build
     # a.b.site.com, which the wildcard cert (*.site.com) does not cover -> SSL errors that mean nothing.
@@ -401,7 +423,7 @@ async def check_site(session, sem, site: str, scheme: dict, username: str, debug
                 return {**base, "status": "not_found", "reason": "no such host (subdomain does not exist)"}
             if isinstance(e, asyncio.TimeoutError):
                 return {**base, "status": "error", "reason": "timeout (no complete answer in time)"}
-            return {**base, "status": "error", "reason": f"{type(e).__name__}: {str(e)[:120]}"}
+            return {**base, "status": "error", "reason": _redact(f"{type(e).__name__}: {str(e)[:120]}")}
 
         unescaped = html_lib.unescape(body)
         must = scheme.get("must_contain")
@@ -520,6 +542,28 @@ async def scan(request: Request, username: str = Query(..., min_length=1, max_le
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
+@app.get("/proxy-test")
+async def proxy_test():
+    """Shows the IP the internet sees: direct (Render) and through PROXY_URL. Never returns the proxy address or password."""
+    url = "https://api.ipify.org?format=json"
+    out = {"proxy_configured": bool(PROXY_URL)}
+
+    async def ip(proxy):
+        try:
+            async with AsyncSession(impersonate=IMPERSONATE) as sess:
+                kw = {"proxy": proxy} if proxy else {}
+                r = await sess.get(url, timeout=20, **kw)
+                return (r.json() or {}).get("ip") if r.status_code == 200 else f"HTTP {r.status_code}"
+        except Exception as e:
+            return _redact(f"{type(e).__name__}: {str(e)[:120]}")
+
+    out["direct_ip"] = await ip(None)
+    if PROXY_URL:
+        out["proxy_ip"] = await ip(PROXY_URL)
+        out["different"] = bool(out["proxy_ip"]) and out["proxy_ip"] != out["direct_ip"]
+    return out
+
+
 @app.get("/schemes")
 def schemes_status():
     schemes, warnings = load_schemes()
@@ -529,6 +573,56 @@ def schemes_status():
         "warnings": warnings,
         "test_sites": {s: (s in schemes and usable(schemes[s])) for s in TEST_SITES},
     }
+
+
+@app.get("/site-info")
+def site_info():
+    """name / domain / logo for every site that has a scheme (plus anything only listed in sites.json)."""
+    schemes, _ = load_schemes()
+    keys = list(dict.fromkeys(list(schemes) + list(SITE_INFO)))
+    return {k: site_card_info(k) for k in keys}
+
+
+LOGOS_HTML = """<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logo check</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:1100px;margin:20px auto;padding:0 14px;background:#0f1115;color:#e6e6e6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.t{background:#1a1d24;border:1px solid #2a2f3a;border-radius:8px;padding:8px;font-size:12px;text-align:center}
+.t.bad{border-color:#ef4444;background:#2a1717}.t.low{border-color:#f0b429}
+.t .im{height:48px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:6px;margin-bottom:6px}
+.t img{max-width:40px;max-height:40px}.k{color:#8a93a3;word-break:break-all}
+textarea{width:100%;height:160px;background:#1a1d24;color:#eee;border:1px solid #333;border-radius:6px;font-family:monospace;font-size:12px}
+button{padding:6px 12px;border:0;border-radius:6px;background:#3b82f6;color:#fff;cursor:pointer}.muted{color:#8a93a3;font-size:13px}
+</style></head><body>
+<h2>Logo check</h2>
+<p id="sum" class="muted">loading...</p>
+<label class="muted"><input id="only" type="checkbox"> show only problems</label>
+<h3>Problems (paste into sites.json)</h3>
+<textarea id="out" readonly placeholder="Missing / low-res logos will be listed here"></textarea>
+<div class="grid" id="g"></div>
+<script>
+const $=id=>document.getElementById(id);let total=0,done=0,bad=[],low=[];
+function upd(){$('sum').textContent=`${done}/${total} checked - ${bad.length} missing - ${low.length} low-res (under 32px)`;
+ const all=bad.map(x=>[x,'missing']).concat(low.map(x=>[x,'low-res']));
+ $('out').value=all.map(([x,w])=>`"${x.key}": {"name": ${JSON.stringify(x.name)}, "domain": ${JSON.stringify(x.domain)}, "logo": "PASTE_IMAGE_URL"},  // ${w}`).join('\\n')}
+$('only').onchange=()=>$('g').classList.toggle('onlybad',$('only').checked);
+const st=document.createElement('style');st.textContent='.onlybad .t:not(.bad):not(.low){display:none}';document.head.append(st);
+fetch('/site-info').then(r=>r.json()).then(d=>{const keys=Object.keys(d);total=keys.length;upd();
+ for(const k of keys){const v=d[k];const t=document.createElement('div');t.className='t';
+  const im=document.createElement('div');im.className='im';const i=document.createElement('img');i.referrerPolicy='no-referrer';
+  const fin=()=>{done++;upd()};
+  i.onload=()=>{if(i.naturalWidth<32){t.classList.add('low');low.push({key:k,...v})}fin()};
+  i.onerror=()=>{t.classList.add('bad');i.remove();im.textContent='?';im.style.color='#888';bad.push({key:k,...v});fin()};
+  i.src=v.logo;im.append(i);t.append(im);
+  const n=document.createElement('div');n.textContent=v.name;const kk=document.createElement('div');kk.className='k';kk.textContent=k;t.append(n,kk);$('g').append(t)}});
+</script></body></html>"""
+
+
+@app.get("/logos", response_class=HTMLResponse)
+def logos_page():
+    return LOGOS_HTML
 
 
 # ---------------------------------------------------------------- UI
